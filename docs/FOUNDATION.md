@@ -1,105 +1,119 @@
-# RUSTURISTO — Foundation
+# RUSTURISTO — Основа проекта
 
-Status: DRAFT / decision baseline  
-Version: 0.2  
-Jurisdiction: Russian Federation  
-Initial launch region: Sverdlovsk Oblast  
-Commercial architecture: hybrid, with separately gated operating modes
+Статус: ЧЕРНОВИК / основа для принятия решений  
+Версия: 0.2  
+Юрисдикция: Российская Федерация  
+Первоначальный регион запуска: Свердловская область  
+Коммерческая архитектура: гибридная, с отдельными допусками для каждого режима
 
-## Mission
-Build a partner-led travel discovery and coordination platform connecting travellers, schools, enterprises, tourism businesses, accommodation providers, guides and insurers.
+## Миссия
 
-## Product pillars
-1. INDUSTRY — verified visits to factories, food producers, farms, workshops, science and education sites.
-2. MAP — search and discovery of verified travel, recreation and wellness-related places using filters and natural-language queries.
-3. PASSPORT — itinerary, booking references, participant information, documents and trip status in one place.
+Создать туристическую платформу поиска и координации, объединяющую путешественников, школы, предприятия, туристические компании, средства размещения, гидов и страховые организации.
 
-## Approved commercial decisions (2026-11-29)
-- Jurisdiction: Russian Federation.
-- Pilot region: Sverdlovsk Oblast.
-- Commercial architecture: hybrid.
-- For each MVP offer, the named partner/provider is the disclosed seller and contractual supplier, subject to offer-level legal classification.
-- Customer contracts with and pays the provider directly. RusTuristo does not receive, hold, pool, split or refund customer funds in the pilot.
-- RusTuristo may charge partners for separately contracted platform, advertising, SaaS or lead-generation services.
-- The legal entity/IP operating RusTuristo itself is NOT YET DECIDED. This blocks commercial launch and final personal-data configuration.
+## Основные направления продукта
 
-## Meaning of “hybrid”
-Hybrid is a staged product/commercial architecture, not permission to combine legal roles indiscriminately:
-1. Mode A — discovery and lead routing: catalogue, moderation, inquiry routing; provider contracts with and receives payment from customer.
-2. Mode B — partner-paid platform services: subscription, listing, advertising or qualified-lead fee under a separate agreement; no customer funds handled.
-3. Mode C — disclosed agency/travel-agent activity: disabled until counsel classifies the exact transaction and applicable registry, contract, disclosure and fiscal requirements are met.
-4. Mode D — platform as seller, organiser or tour operator: outside MVP; requires separate approval and statutory, financial, insurance and operational readiness.
+1. **ПРОМЫШЛЕННЫЙ ТУРИЗМ** — проверенные посещения заводов, пищевых производств, ферм, мастерских, научных и образовательных площадок.
+2. **КАРТА** — поиск и изучение проверенных туристических, рекреационных и оздоровительных мест с помощью фильтров и запросов на естественном языке.
+3. **ПАСПОРТ ПОЕЗДКИ** — маршрут, сведения о бронированиях и участниках, документы и статус поездки в одном месте.
 
-A UI label or feature flag cannot change the legal nature of actual conduct. Classification follows offer composition, contracts, customer journey, communications, money flow and operational control.
+## Утверждённые коммерческие решения (29.11.2026)
 
-## Operating principles
-- No owned buses, hotels, facilities or inventory in MVP.
-- No unverified availability, prices, safety claims or health claims.
-- Every offer has a named provider, legal identity, source, verification date and status.
-- Provider responsibility for its service does not eliminate RusTuristo's own obligations as platform, advertiser, data operator or contracting party for its own services.
-- Children’s products are disabled until safeguarding, consent, supervision, transport and insurance controls are approved.
-- Customer payment collection, deposits, split settlement and platform-held funds remain disabled.
-- Russia-first legal configuration; other countries require separate jurisdiction packs.
+- Юрисдикция: Российская Федерация.
+- Регион пилота: Свердловская область.
+- Коммерческая архитектура: гибридная.
+- Для каждого предложения MVP названный партнёр/поставщик раскрывается как продавец и договорный исполнитель услуги; роль проверяется отдельно для каждого предложения.
+- Клиент заключает договор и платит поставщику напрямую. В пилоте RusTuristo не принимает, не хранит, не объединяет, не распределяет и не возвращает деньги клиентов.
+- RusTuristo в будущем может взимать с партнёров плату за отдельно оформленные услуги платформы, рекламу, SaaS или привлечение обращений — только после регистрации оператора и прохождения необходимых проверок.
+- Юридическое лицо или ИП, которое будет оператором RusTuristo, **ЕЩЁ НЕ ВЫБРАНО**. Это блокирует коммерческий запуск и окончательную настройку обработки персональных данных.
 
-## MVP boundary
-Public catalogue + provider application + customer inquiry + admin moderation + lead handoff to provider. No instant checkout, automatic booking confirmation, customer-money collection, children’s group trip checkout or medical outcome promises.
+## Что означает «гибридная модель»
 
-## Decision gates
-G0 RusTuristo legal entity/operator identified; data and consumer-facing roles reviewed.
-G1 Legal model and classification of each offer approved.
-G2 Provider due diligence and contract approved.
-G3 Product/offer safety and insurance evidence accepted.
-G4 Partner fee, tax, invoicing and accounting model approved.
-G5 Any agency/payment model separately approved, including KKT and refunds.
-G6 Pilot release approved.
+Гибридность — это поэтапная продуктовая и коммерческая архитектура, а не разрешение произвольно совмещать юридические роли:
 
-## Open items
-- RusTuristo operating entity, registration details and tax regime: OPEN.
-- Future travel-agent activity: NOT APPROVED.
-- Platform as seller/tour operator: NOT APPROVED.
-- First pilot offer category and named providers: OPEN.
+1. **Режим А — поиск и передача обращений:** каталог, модерация, передача запросов; поставщик заключает договор с клиентом и получает оплату.
+2. **Режим Б — услуги платформы для партнёров:** подписка, размещение, реклама или плата за квалифицированное обращение по отдельному договору; деньги клиента не обрабатываются.
+3. **Режим В — раскрытая агентская деятельность / турагент:** отключена до письменной правовой классификации конкретной сделки и выполнения требований к реестрам, договорам, раскрытию информации и кассовым чекам.
+4. **Режим Г — RusTuristo как продавец, организатор или туроператор:** вне MVP; требует отдельного решения, выполнения законодательных, финансовых, страховых и операционных требований.
 
+Название функции в интерфейсе или программный переключатель не меняют юридическую природу фактической деятельности. Классификация определяется составом предложения, договорами, путём клиента, коммуникациями, движением денег и фактическим управлением услугой.
 
-## Pre-incorporation decision (2026-11-29)
-- No RusTuristo operating legal entity currently exists or has been selected.
-- The project is in a pre-incorporation product, research and partner-network preparation phase.
-- No public commercial launch, paid placement, invoicing, agency activity, customer payment collection or production processing of personal data is authorised by this decision.
-- Until an operating entity and responsible data operator are formally identified, development and testing must use synthetic/test data or properly anonymised data. Partner discovery may collect business contact details only through a documented, proportionate process after legal review; do not collect traveller/child/health/passport data.
-- The partner remains the intended seller/provider for MVP offers. This does not make the partner the operator of the RusTuristo website, app, communities or databases.
+## Принципы работы
 
-## Platform channels and delivery strategy
-RusTuristo is planned as one coherent service across:
-- responsive public website and installable PWA;
-- mobile applications for iOS and Android, introduced after product validation and platform-policy review;
-- official communities and channels on social networks and messaging platforms;
-- partner workspace and internal moderation/admin console;
-- future APIs and integrations with maps, analytics, advertising systems, CRM and approved partner systems.
+- В MVP нет собственных автобусов, гостиниц, объектов или товарных запасов.
+- Не публиковать неподтверждённые сведения о доступности, ценах, безопасности и лечебных свойствах.
+- У каждого предложения должны быть указаны поставщик, его юридическая идентичность, источник сведений, дата проверки и статус.
+- Ответственность поставщика за его услугу не отменяет собственных обязанностей RusTuristo как платформы, рекламораспространителя, оператора данных или стороны договора на собственные услуги.
+- Предложения для детей отключены до утверждения мер защиты, согласий, сопровождения, транспортной безопасности и страхования.
+- Приём оплаты клиентов, предоплаты, разделение расчётов и хранение денег платформой отключены.
+- Правовая конфигурация сначала готовится для России; для других стран нужны отдельные пакеты правовой проверки.
 
-The website is the initial canonical product surface. Social communities are distribution and support channels, not substitutes for the platform's legal notices, authoritative offer pages, consent records or transaction records. Do not launch every channel at once: release by measurable stage gates.
+## Границы MVP
 
-## Product and engineering principles
-- One canonical provider/offer data model and one source of truth across web, PWA, apps and social links.
-- API-first modular monolith; versioned API contracts; documented integration ownership.
-- Mobile-first responsive UX, accessible interaction, clear Russian-language content and explicit locale/currency/time-zone handling.
-- Security and privacy by design; least privilege; MFA for privileged users; encryption in transit and at rest where supported; secret management; backups and tested restore.
-- Observability: structured logs, metrics, traces, incident records and audit trail without leaking personal data.
-- Secure SDLC: code review, dependency and secret scanning, threat modelling, automated tests, staging environment and rollback plan.
-- Vendor portability: avoid hard dependency on one map, analytics, ad network, CRM or cloud provider; maintain export and replacement paths.
-- No unverified partner, offer, insurance, availability, review or advertising claim may be presented as verified.
+Публичный каталог + заявка поставщика + запрос клиента + административная модерация + передача обращения поставщику. Нет мгновенной оплаты, автоматического подтверждения бронирования, приёма денег клиентов, оформления поездок детских групп или обещаний медицинского результата.
 
-## Release sequence
-1. Research and partner interviews; no customer personal data.
-2. Public informational website + moderated partner directory using verified business facts and test workflows.
-3. Inquiry capture only after operator, privacy notices, lawful basis, data location, retention and security controls are approved.
-4. PWA and partner workspace after MVP acceptance criteria.
-5. Native apps only after retention/usage evidence and App Store / Google Play policy review.
-6. Advertising integrations only after ad inventory classification, contracts, ERID/ORD/ERIR responsibilities and applicable mandatory contributions are assigned.
-7. Booking, agency and customer payments remain separately gated by ADR-0002.
+## Контрольные этапы допуска
 
-## Open launch blockers
-- Legal entity/IP and platform/data operator: NOT SELECTED.
-- Tax regime, registered address, bank account and signing authority: NOT SELECTED.
-- Data processing map, hosting/data location and Roskomnadzor notification assessment: OPEN.
-- Advertising chain roles, ORD relationship, reporting and 3% contribution applicability: OPEN.
-- Domain ownership, production hosting and security configuration: verify before release.
-- Partner pilot roster and offer-level legal/safety review: OPEN.
+- **G0:** определены юридическое лицо RusTuristo и оператор персональных данных; проверены роли в отношении данных и клиентов.
+- **G1:** утверждены правовая модель и классификация каждого предложения.
+- **G2:** завершены проверка поставщика и согласование договора.
+- **G3:** приняты доказательства безопасности и страхования предложения.
+- **G4:** утверждены плата партнёра, налоги, выставление документов и бухгалтерская модель.
+- **G5:** отдельно утверждена любая агентская модель или приём платежей, включая ККТ и возвраты.
+- **G6:** утверждён выпуск пилота.
+
+## Открытые вопросы
+
+- Оператор RusTuristo, регистрационные сведения и налоговый режим: НЕ ОПРЕДЕЛЕНЫ.
+- Будущая турагентская деятельность: НЕ РАЗРЕШЕНА.
+- RusTuristo как продавец/туроператор: НЕ РАЗРЕШЕНО.
+- Первые предложения пилота и конкретные поставщики: НЕ ОПРЕДЕЛЕНЫ.
+
+## Решение о подготовительном этапе до регистрации (29.11.2026)
+
+- Юридическое лицо или ИП для деятельности RusTuristo пока не создано и не выбрано.
+- Проект находится на этапе подготовки продукта, исследования и формирования партнёрской сети до регистрации оператора.
+- Это решение не разрешает публичный коммерческий запуск, платное размещение, выставление счетов, агентскую деятельность, приём оплаты клиентов или производственную обработку персональных данных.
+- До официального определения оператора и ответственного за персональные данные разработка и тестирование ведутся на синтетических, тестовых или надлежащим образом обезличенных данных. При изучении партнёров допускается собирать только необходимые деловые контактные сведения в документированном и соразмерном объёме после правовой проверки. Нельзя собирать данные путешественников, детей, паспортные или медицинские сведения.
+- Партнёр предполагается продавцом/поставщиком услуг MVP. Это не делает его оператором сайта, приложения, сообществ или баз данных RusTuristo.
+
+## Каналы и стратегия предоставления продукта
+
+RusTuristo планируется как единая система, включающая:
+
+- адаптивный публичный сайт и устанавливаемое PWA-приложение;
+- приложения для iOS и Android после проверки продукта и требований магазинов приложений;
+- официальные сообщества и каналы в социальных сетях и мессенджерах;
+- кабинет партнёра и внутреннюю административную панель модерации;
+- будущие API и интеграции с картами, аналитикой, рекламными системами, CRM и одобренными системами партнёров.
+
+Сайт — первоначальная каноническая поверхность продукта. Сообщества в социальных сетях служат каналами распространения информации и поддержки, но не заменяют юридические уведомления платформы, официальные страницы предложений, записи согласий или документы по сделкам. Не запускать все каналы одновременно: каждый этап должен иметь измеримые критерии допуска.
+
+## Принципы продукта и разработки
+
+- Единая каноническая модель данных поставщиков и предложений — общий источник достоверных сведений для сайта, PWA, приложений и ссылок из социальных сетей.
+- Архитектура API-first на основе модульного монолита; версионируемые контракты API; документированная ответственность за интеграции.
+- Адаптивный интерфейс с приоритетом мобильных устройств, доступное взаимодействие, понятный русский язык, явная обработка локали, валюты и часового пояса.
+- Безопасность и конфиденциальность закладываются в проект изначально; минимально необходимые права; MFA для привилегированных пользователей; шифрование при передаче и хранении, где поддерживается; управление секретами; резервные копии и проверка восстановления.
+- Наблюдаемость: структурированные журналы, метрики, трассировки, записи об инцидентах и аудит без утечки персональных данных.
+- Безопасный жизненный цикл разработки (SDLC): проверка кода, анализ зависимостей и секретов, моделирование угроз, автоматические тесты, тестовая среда и план отката.
+- Независимость от поставщиков: не создавать жёсткую зависимость от одной картографической, аналитической, рекламной, CRM- или облачной платформы; предусмотреть экспорт и замену.
+- Нельзя представлять неподтверждённые сведения о партнёре, предложении, страховке, доступности, отзывах или рекламе как проверенные.
+
+## Последовательность выпуска
+
+1. Исследования и интервью с партнёрами; без персональных данных клиентов.
+2. Публичный информационный сайт и модерируемый каталог партнёров с проверенными деловыми сведениями и тестовыми сценариями.
+3. Сбор запросов только после утверждения оператора, уведомлений о конфиденциальности, правового основания, места хранения данных, сроков хранения и мер безопасности.
+4. PWA и кабинет партнёра после выполнения критериев приёмки MVP.
+5. Нативные приложения — только после подтверждения удержания и использования продукта и проверки правил App Store / Google Play.
+6. Рекламные интеграции — только после классификации рекламных форматов, договоров, распределения ответственности за ERID/ОРД/ЕРИР и применимых обязательных отчислений.
+7. Бронирование, агентская деятельность и платежи клиентов остаются отдельными режимами допуска согласно ADR-0002.
+
+## Открытые блокирующие вопросы запуска
+
+- Юридическое лицо/ИП и оператор платформы/данных: НЕ ВЫБРАНЫ.
+- Налоговый режим, адрес регистрации, банковский счёт и полномочия подписанта: НЕ ОПРЕДЕЛЕНЫ.
+- Карта обработки данных, место размещения/хранения и оценка необходимости уведомления Роскомнадзора: ОТКРЫТЫ.
+- Роли в рекламной цепочке, взаимодействие с ОРД, отчётность и применимость отчисления 3%: ОТКРЫТЫ.
+- Владение доменами, производственный хостинг и настройки безопасности: проверить до выпуска.
+- Состав партнёров пилота и правовая/безопасностная проверка каждого предложения: ОТКРЫТЫ.
