@@ -1,181 +1,195 @@
-# RusTuristo Product and Delivery Roadmap
+# RusTuristo — Дорожная карта продукта и реализации
 
-Status: DRAFT / planning baseline  
-Date: 2026-11-29  
-Jurisdiction target: Russian Federation  
-Pilot: Sverdlovsk Oblast  
-Current stage: pre-incorporation; non-commercial preparation
+Статус: ЧЕРНОВИК / основа планирования  
+Дата: 29.11.2026  
+Целевая юрисдикция: Российская Федерация  
+Пилот: Свердловская область  
+Текущий этап: подготовка до регистрации оператора; коммерческая деятельность не ведётся
 
-## Product north star
-One partner-led travel platform with a canonical web experience, shared provider/offer records, mobile clients and managed audience channels. The platform helps people discover places and experiences, while clearly identifying the actual service provider and keeping legal, safety, insurance and advertising evidence attached to each offer and campaign.
+## Главная цель продукта
 
-## Product pillars
-1. INDUSTRY — industrial, food, agricultural, science and educational visits.
-2. MAP — searchable map and discovery of verified places, recreation and wellness offers.
-3. PASSPORT — itinerary and trip information workspace; no regulated travel/booking functionality until separately approved.
-4. PARTNER NETWORK — onboarding, verification, offer management, lead attribution and partner communication.
-5. DISTRIBUTION — website, PWA, mobile apps and official communities, all linked to canonical content.
+Единая туристическая платформа с основным веб-интерфейсом, общими реестрами поставщиков и предложений, мобильными приложениями и управляемыми каналами взаимодействия с аудиторией. Платформа помогает находить места и впечатления, ясно указывает фактического поставщика услуги и хранит подтверждения правового статуса, безопасности, страхования и рекламных условий для каждого предложения и кампании.
 
-## Delivery stages and acceptance
+## Основные направления продукта
 
-### P0 — Foundation (current)
-Deliverables:
-- product mission, scope, legal and commercial role model;
-- ADR-0001/0002/0003 and open decision log;
-- platform architecture and domain model;
-- standards/compliance register and advertising policy;
-- partner interview script and evidence checklist;
-- risk register, security/privacy threat model and data map template.
+1. **ПРОМЫШЛЕННЫЙ ТУРИЗМ** — посещения промышленных, пищевых, сельскохозяйственных, научных и образовательных объектов.
+2. **КАРТА** — поиск по карте и каталог проверенных мест, отдыха и оздоровительных предложений.
+3. **ПАСПОРТ ПОЕЗДКИ** — рабочее пространство маршрута и сведений о поездке; функции регулируемого туризма и бронирования не включаются без отдельного допуска.
+4. **ПАРТНЁРСКАЯ СЕТЬ** — подключение, проверка, управление предложениями, атрибуция обращений и связь с партнёрами.
+5. **РАСПРОСТРАНЕНИЕ** — сайт, PWA, мобильные приложения и официальные сообщества, связанные с каноническим содержимым сайта.
 
-Acceptance:
-- all unresolved assumptions labelled OPEN/UNKNOWN;
-- no entity or legal role invented;
-- no production personal data, customer money or paid advertising;
-- legal and technical gates documented.
+## Этапы реализации и критерии приёмки
 
-### P1 — Public website / discovery prototype
-Deliverables:
-- responsive Russian-language site;
-- home, catalog, map/search landing, provider profile, offer detail, about, contact and legal-information shells;
-- editorial/CMS workflow with moderation and source tracking;
-- SEO, accessibility and performance baselines;
-- no customer inquiry form until data-operator/privacy gate passes.
+### P0 — Основа проекта (текущий этап)
 
-Acceptance:
-- mobile/desktop smoke tests;
-- keyboard navigation and accessibility review;
-- no broken canonical links or duplicate provider/offer records;
-- factual claims have a source and review date;
-- no personal data in analytics or public page metadata.
+Результаты:
+- миссия продукта, границы и модель правовых/коммерческих ролей;
+- ADR-0001/0002/0003 и открытый журнал решений;
+- архитектура платформы и модель предметной области;
+- реестр стандартов и соответствия, рекламная политика;
+- сценарий интервью с партнёрами и список подтверждений;
+- реестр рисков, модель угроз безопасности/конфиденциальности и шаблон карты данных.
 
-### P2 — Partner network MVP
-Deliverables:
-- partner application and admin review;
-- provider identity and authority evidence;
-- offer submission and offer-level legal/safety/insurance review;
-- partner workspace with least-privilege access;
-- inquiry/lead routing only after operator, lawful basis, notices, contracts and hosting/data-location gates are approved.
+Приёмка:
+- все неразрешённые допущения отмечены ОТКРЫТО / НЕИЗВЕСТНО;
+- юридическое лицо и правовые роли не выдуманы;
+- нет производственных персональных данных, денег клиентов или платной рекламы;
+- правовые и технические контрольные условия документированы.
 
-Acceptance:
-- tenant-isolation tests;
-- audit trail for all verification decisions and changes;
-- unknown/expired/inconclusive evidence blocks publication;
-- lead routing only to the named provider and only within approved purpose.
+### P1 — Публичный сайт и прототип поиска
 
-### P3 — Map, PWA and travel workspace
-Deliverables:
-- geo-search and map provider adapter with licensing/attribution;
-- installable PWA;
-- saved places and trip outline using minimal data;
-- offline mode only for public or explicitly authorised data.
+Результаты:
+- адаптивный сайт на русском языке;
+- главная, каталог, страница поиска/карты, профиль поставщика, карточка предложения, о проекте, контакты и заготовки юридической информации;
+- редакционный процесс/CMS с модерацией и отслеживанием источников;
+- базовые требования SEO, доступности и производительности;
+- форма обращения клиента не включается до прохождения проверки оператора данных и конфиденциальности.
 
-Acceptance:
-- map source/licence documented;
-- no sensitive data in browser/service-worker cache;
-- clear distinction between itinerary information and a confirmed booking.
+Приёмка:
+- базовые проверки на мобильных устройствах и компьютерах;
+- проверка клавиатурной навигации и доступности;
+- нет сломанных канонических ссылок и дублирующих записей поставщиков/предложений;
+- у фактических утверждений есть источник и дата проверки;
+- в аналитике и общедоступных метаданных страниц нет персональных данных.
 
-### P4 — Mobile applications
-Deliverables:
-- native iOS and Android clients only after validated usage;
-- shared API and design system;
-- store listing, privacy disclosures, SDK inventory and account/data deletion controls.
+### P2 — MVP партнёрской сети
 
-Acceptance:
-- app-store policy review;
-- mobile security assessment (OWASP MASVS benchmark);
-- permission minimisation and accessibility tests;
-- app data disclosures match actual telemetry and SDK behaviour.
+Результаты:
+- заявка партнёра и административная проверка;
+- сведения о поставщике и подтверждение полномочий;
+- подача предложения и правовая/безопасностная/страховая проверка каждого предложения;
+- кабинет партнёра с доступом по принципу минимальных полномочий;
+- передача запросов/обращений только после утверждения оператора, правового основания, уведомлений, договоров, хостинга и места хранения данных.
 
-### P5 — Advertising and growth integrations
-Deliverables:
-- advertising inventory and campaign workflow;
-- advertiser verification and contract records;
-- ORD/ERIR integration or documented manual process;
-- ERID and marking controls where applicable;
-- campaign analytics and reconciliation;
-- official communities and approved messaging integrations.
+Приёмка:
+- тесты изоляции партнёров;
+- журнал всех решений о проверке и изменений;
+- неизвестные/просроченные/неопределённые подтверждения блокируют публикацию;
+- обращение передаётся только указанному поставщику и только в рамках утверждённой цели.
 
-Acceptance:
-- each format has a documented legal classification;
-- required advertiser identity, marking, ERID and reporting are present;
-- restricted-resource screening is current;
-- Article 18.2 contribution applicability and accounting owner documented;
-- no ad launches when required data or approvals are UNKNOWN.
+### P3 — Карта, PWA и рабочее пространство поездки
 
-### P6 — Booking, agency and payments (future, separate approval)
-No implementation until a separate ADR and written legal/accounting/acquirer review approves seller/agent roles, 132-FZ, 54-FZ, tax, refunds, chargebacks, settlement and customer support. Tour-operator/seller functionality remains a separate business decision.
+Результаты:
+- адаптер геопоиска и картографического поставщика с проверкой лицензии и указанием источника;
+- устанавливаемое PWA;
+- сохранённые места и черновик поездки с минимальным набором данных;
+- автономный режим только для общедоступных или явно разрешённых данных.
 
+Приёмка:
+- источник карты и лицензия документированы;
+- в кэше браузера/service worker нет чувствительных данных;
+- информация маршрута явно отличается от подтверждённого бронирования.
 
-## People, responsibilities and operating model
+### P4 — Мобильные приложения
 
-The platform is built with a lean core and a network of independent providers and specialists. Do not create a large permanent team before the pilot proves workload and unit economics. See:
-- `docs/OPERATING_MODEL_AND_ROLE_PLAYBOOK.md` — role catalogue, responsibilities, authority limits, RACI, work lifecycle, compensation and escalation.
-- `docs/decisions/ADR-0004-operating-model-and-role-governance.md` — proposed governance decision and activation gates.
-- `docs/templates/ROLE_CARD_TEMPLATE.md` — reusable role description and acceptance/KPI record.
-- `docs/templates/WORK_INSTRUCTION_TEMPLATE.md` — reusable step-by-step process instruction.
-- `docs/templates/REFERRAL_PARTNER_CARD_TEMPLATE.md` — referral partner operating rules and attribution record.
+Результаты:
+- нативные приложения iOS и Android только после подтверждения использования продукта;
+- общий API и дизайн-система;
+- страницы приложений в магазинах, раскрытие сведений о конфиденциальности, реестр SDK и механизмы удаления учётной записи/данных.
 
-### Initial team configuration
-- Founder / Product Owner: product direction, priorities, budget limits, final acceptance and release decisions.
-- Operations & Partner Manager: partner pipeline, onboarding coordination, service consistency, handoffs, overdue work and escalations.
-- Product / Technology Lead: architecture, software delivery, security baseline, tests and release evidence; initially fractional/contracted where appropriate.
-- External legal, tax and accounting specialists: bounded professional reviews before contracts, paid work, data processing and regulated activity.
-- Service-provider partners: supply the actual travel, excursion, accommodation or other service and remain responsible for it under the approved offer model.
+Приёмка:
+- проверка требований магазинов приложений;
+- оценка безопасности мобильных приложений (ориентир OWASP MASVS);
+- минимизация разрешений и проверки доступности;
+- сведения о данных приложения соответствуют фактической телеметрии и поведению SDK.
 
-Regional coordination, referral publishing, content/SEO, safety review, customer support, advertising and finance/reconciliation are added only when a measurable workload justifies them. One person may cover multiple roles, but each task has one accountable owner and documented acceptance criteria.
+### P5 — Реклама и интеграции роста
 
-### Role and payment activation gates
-A role is not commercially active merely because a role card exists. Before engagement or payment, identify the contracting party, classify the actual relationship (employment, independent service, provider, referral publisher, agent or other), approve scope and authority, contract, tax/document process, compensation trigger, access and data permissions.
+Результаты:
+- реестр рекламных форматов и процесс кампаний;
+- проверка рекламодателя и договорные записи;
+- интеграция ОРД/ЕРИР или документированный ручной процесс;
+- контроль ERID и маркировки, где применимо;
+- аналитика кампаний и сверка;
+- официальные сообщества и одобренные интеграции с мессенджерами.
 
-No salary, commission, referral rate or revenue share is approved in this roadmap. Rates are set only after legal/tax review and pilot unit economics. A person performing ongoing managed work under company schedules and control must not be labelled a self-employed contractor merely to reduce cost.
+Приёмка:
+- для каждого формата документирована правовая классификация;
+- указаны необходимые сведения о рекламодателе, маркировка, ERID и отчётность;
+- проверка ограниченных ресурсов актуальна;
+- применимость отчисления по статье 18.2 и ответственный за учёт документированы;
+- реклама не запускается при НЕИЗВЕСТНЫХ обязательных сведениях или согласованиях.
 
-### Referral programme — future gated capability
-Referral links and codes may be prototyped with synthetic data. A paid programme remains disabled until the operating entity is registered and the exact model is reviewed. The referral publisher may share approved links and factual content, but may not negotiate provider terms, promise availability, accept bookings, sign contracts, collect money or act as a representative without separate authority.
+### P6 — Бронирование, агентская деятельность и платежи (будущее, отдельный допуск)
 
-Attribution must define unique referral ID, link/code, attribution window, duplicate and fraud rules, qualified-event definition, evidence source, dispute process and permitted data visibility. Candidate remuneration (fixed qualified introduction fee, fixed content/distribution service fee or success fee) is not interchangeable: a transaction-linked fee may create intermediary/agency classification risk. Do not assume a self-employed person under NPD may act under an agency, commission or mandate agreement; Federal Law 422-FZ generally excludes such activity subject to a narrow statutory exception. Obtain written Russian legal and accounting approval before launch.
+Реализация запрещена до отдельного ADR и письменной проверки юристом, бухгалтером и эквайером: роли продавца/агента, 132-ФЗ, 54-ФЗ, налоги, возвраты, оспаривание платежей, расчёты и поддержка клиентов. Функции туроператора/продавца остаются отдельным бизнес-решением.
 
-### Operational readiness sequence
-1. Approve the operating model and role cards.
-2. Assign named owners for product, operations, technology and external legal/tax review.
-3. Create the first provider pipeline and intake records; use business contact details only through a reviewed, proportionate process.
-4. Pilot the task lifecycle: intake → classification → assignment → execution → review → acceptance/HOLD → handoff → closure.
-5. Define the first provider and offer quality checklists; keep high-risk child, transport and medical activity gated.
-6. Validate referral attribution using synthetic events; do not promise or pay rewards before the commercial gates pass.
-7. Measure workload and unit economics before adding headcount or fixed recurring costs.
-8. Activate each role and any compensation only after the relevant entity, contract, tax, privacy and authority gates pass.
+## Люди, ответственность и операционная модель
 
-### Operating metrics
-Track provider prospects and approval rate; offer evidence completeness and freshness; provider response time; qualified inquiry volume and duplicate/fraud rate once lawful lead capture is enabled; customer complaint and resolution times; acquisition and verification cost; contribution margin per accepted lead/partner; and workload per role. Never reward raw referral or lead volume without quality and fraud guardrails.
+Платформа создаётся небольшой основной командой и сетью независимых поставщиков и специалистов. Не формировать большой постоянный штат, пока пилот не подтвердит нагрузку и экономику. См. документы:
+- `docs/OPERATING_MODEL_AND_ROLE_PLAYBOOK.md` — каталог ролей, обязанности, пределы полномочий, RACI, жизненный цикл задач, вознаграждение и эскалация.
+- `docs/decisions/ADR-0004-operating-model-and-role-governance.md` — предлагаемое решение по управлению и условия допуска ролей.
+- `docs/templates/ROLE_CARD_TEMPLATE.md` — шаблон роли, критериев приёмки и показателей.
+- `docs/templates/WORK_INSTRUCTION_TEMPLATE.md` — шаблон пошаговой рабочей инструкции.
+- `docs/templates/REFERRAL_PARTNER_CARD_TEMPLATE.md` — правила работы партнёра по рекомендациям и учёт атрибуции.
 
-## Cross-cutting workstreams
-- Legal: entity, contracts, consumer disclosures, 132-FZ/152-FZ/38-FZ/54-FZ applicability.
-- Finance: tax regime, invoicing, partner fee design, ad contribution assessment, unit economics.
-- Insurance/safety: activity- and territory-specific provider evidence, children and transport gates.
-- Security/privacy: data inventory, localisation, access control, threat model, incident response and retention.
-- Product quality: accessibility, SEO, performance, reliability, analytics minimisation and support.
-- Operations: provider verification, content moderation, complaint handling, takedown and partner suspension.
+### Начальный состав
 
-## Non-negotiable release rules
-- No public commercial operation without a registered operating entity and approved contracts.
-- No production personal-data collection before the data operator, lawful basis, notices, hosting/localisation and security are approved.
-- No customer-money handling or agency functionality under the current MVP decision.
-- No paid advertising before format classification, advertiser identity, required ERID/marking/reporting and fiscal treatment are ready.
-- No claims of certification, blanket insurance or verification without scope-specific evidence.
-- A missing document or external status is UNKNOWN, not proof of failure or success.
+- Основатель / владелец продукта: направление, приоритеты, бюджетные ограничения, итоговая приёмка и решения о выпуске.
+- Руководитель операций и партнёрской сети: воронка партнёров, подключение, единообразие услуг, передача задач, просроченные работы и эскалации.
+- Руководитель продукта / технологий: архитектура, разработка, базовая безопасность, тесты и доказательства готовности выпуска; на старте — частичная занятость или договорная работа при необходимости.
+- Внешние юристы, налоговые консультанты и бухгалтеры: ограниченные профессиональные проверки до заключения договоров, платной работы, обработки данных и регулируемой деятельности.
+- Поставщики-партнёры: оказывают фактическую туристическую, экскурсионную, гостиничную или иную услугу и несут ответственность за неё в рамках утверждённой модели предложения.
 
+Региональная координация, публикация рекомендаций, контент/SEO, проверка безопасности, поддержка клиентов, реклама и финансовая сверка добавляются только при подтверждённой нагрузке. Один человек может выполнять несколько ролей, но у каждой задачи один ответственный за результат и документированные критерии приёмки.
 
-## First 90-day pilot execution plan
+### Допуск ролей и выплат
 
-The approved scope, budget ceiling and start condition are recorded in ADR-0005. The detailed execution baseline is `docs/PILOT_90_DAY_PLAN.md`.
+Роль не становится коммерчески активной только потому, что создана карточка роли. До привлечения или оплаты определить сторону договора, классифицировать фактические отношения (трудовые, независимая услуга, поставщик, распространитель рекомендаций, агент или иные), утвердить объём и полномочия, договор, налоговый/документальный процесс, основание выплаты, доступ и права на данные.
 
-- **Approved direction:** broad regional discovery catalogue across Sverdlovsk Oblast, including attractions/culture, excursions/guides, industrial visits, accommodation/recreation, nature/outdoor, non-medical wellness, local events and relevant hospitality.
-- **Purpose:** test category coverage, discoverability, provider willingness, information quality and category-level economics. This is not an exhaustive regional directory or a booking marketplace.
-- **Days 1–7:** mobilise role owners, freeze category taxonomy, create task board, catalogue register, discovery scripts, cost ledger and risk register.
-- **Days 8–30:** map 30 candidates across at least 5 categories, document 15 provider/venue conversations, target 8 non-binding interested contacts across 3 categories, create 10 structured listing records and conduct 20 user interviews.
-- **Days 31–60:** expand to 60 candidates, test 5 records across categories, deliver responsive catalogue/map prototype and obtain bounded legal, privacy, content-rights and category-risk reviews.
-- **Days 61–90:** compare category economics, target 30+ reviewable records, 3 providers/venues willing to discuss formal terms across 2+ categories, 5 concrete user-interest signals, 5 usability walkthroughs and a GO / REVISE / STOP decision.
-- **Initial core:** Founder/Product Owner, Operations & Partner Manager, fractional Product/Technology Lead, provider/catalogue research support and external legal/tax/accounting specialists as needed. Additional roles are activated only against measured workload.
-- **Budget:** absolute preparation ceiling 60,000 RUB. First tranche ≤15,000 RUB; second tranche ≤20,000 RUB after G1; third tranche ≤15,000 RUB after G2; contingency ≤10,000 RUB only by separate written approval. These are pre-incorporation preparation limits, not company expenses or reimbursement promises.
-- **Start condition:** the 90-day clock does not begin until named role owners accept their role cards, the work board/catalogue register/cost ledger exist, scope and interview materials are approved, and Founder records the start date.
-- **Commercial boundary:** no referral rewards, commissions, salaries, paid placements, paid ads, live inquiry forms, bookings, customer funds or production traveller data during this validation cycle. Child-group operations, transport arranging/resale, medical services and package tours remain out of scope.
-- **Release gates:** G1 Day 30 supply/demand and category coverage; G2 Day 60 repeatable catalogue quality workflow and plausible legal path; G3 Day 90 evidence-backed GO / REVISE / STOP. GO authorises preparation of a separate incorporation/launch package, not commercial launch.
+В этой дорожной карте не утверждены зарплаты, комиссии, ставки за рекомендации или доли выручки. Ставки определяются только после правовой/налоговой проверки и оценки экономики пилота. Нельзя называть самозанятым подрядчиком человека, который фактически выполняет постоянную работу под графиком и контролем компании.
+
+### Программа рекомендаций — будущая функция с отдельным допуском
+
+Ссылки и коды рекомендаций можно прототипировать на синтетических данных. Платная программа остаётся отключённой до регистрации оператора и проверки конкретной модели. Распространитель рекомендаций может делиться утверждёнными ссылками и фактическими материалами, но не вправе согласовывать условия поставщика, обещать доступность, принимать бронирования, подписывать договоры, собирать деньги или представлять платформу без отдельного полномочия.
+
+Атрибуция должна определять уникальный идентификатор рекомендации, ссылку/код, окно атрибуции, правила дублей и мошенничества, определение квалифицированного события, источник доказательств, порядок споров и допустимую видимость данных. Возможные выплаты (фиксированная плата за квалифицированное знакомство, фиксированная плата за контент/распространение или плата за результат) не взаимозаменяемы: выплата, связанная со сделкой, может повлечь риск посреднической/агентской квалификации. Не считать, что плательщик НПД автоматически вправе работать по агентскому договору, договору комиссии или поручения; 422-ФЗ в общем случае исключает такую деятельность, за узким законодательным исключением. До запуска получить письменное правовое и бухгалтерское заключение в РФ.
+
+### Последовательность операционной готовности
+
+1. Утвердить операционную модель и карточки ролей.
+2. Назначить ответственных за продукт, операции, технологии и внешнюю правовую/налоговую проверку.
+3. Создать первичную воронку поставщиков и записи приёма; деловые контакты собирать только в проверенном и соразмерном порядке.
+4. Проверить жизненный цикл задачи: приём → классификация → назначение → выполнение → проверка → приёмка/ПРИОСТАНОВКА → передача → закрытие.
+5. Определить первые чек-листы качества поставщика и предложения; высокорисковые детские, транспортные и медицинские активности оставить под отдельным допуском.
+6. Проверить атрибуцию рекомендаций на синтетических событиях; не обещать и не выплачивать вознаграждения до прохождения коммерческих допусков.
+7. Измерить нагрузку и экономику до расширения команды или появления постоянных расходов.
+8. Активировать каждую роль и любые выплаты только после прохождения соответствующих проверок оператора, договора, налогов, конфиденциальности и полномочий.
+
+### Операционные показатели
+
+Отслеживать потенциальных поставщиков и долю одобрения; полноту и актуальность подтверждений предложений; время ответа поставщика; объём квалифицированных обращений и долю дублей/мошенничества после законного включения сбора обращений; жалобы и сроки решения; стоимость привлечения и проверки; маржинальный доход на принятое обращение/партнёра; нагрузку по ролям. Не вознаграждать только объём рекомендаций или обращений без контроля качества и мошенничества.
+
+## Сквозные направления работы
+
+- Право: юридическое лицо, договоры, раскрытие информации потребителям, применимость 132-ФЗ/152-ФЗ/38-ФЗ/54-ФЗ.
+- Финансы: налоговый режим, документы и счета, модель платы партнёров, оценка рекламных отчислений, экономика.
+- Страхование/безопасность: подтверждения поставщиков по конкретной активности и территории, отдельные допуски для детей и транспорта.
+- Безопасность/конфиденциальность: инвентаризация данных, локализация, контроль доступа, модель угроз, реагирование на инциденты и сроки хранения.
+- Качество продукта: доступность, SEO, производительность, надёжность, минимизация аналитики и поддержка.
+- Операции: проверка поставщиков, модерация контента, жалобы, снятие публикаций и приостановка партнёров.
+
+## Обязательные правила выпуска
+
+- Никакой публичной коммерческой деятельности без зарегистрированного оператора и утверждённых договоров.
+- Никакого производственного сбора персональных данных до утверждения оператора данных, правового основания, уведомлений, хостинга/локализации и безопасности.
+- Никакой обработки денег клиентов или агентских функций в рамках текущего решения MVP.
+- Никакой платной рекламы до классификации формата, проверки рекламодателя и готовности обязательных ERID/маркировки/отчётности и налогового учёта.
+- Никаких заявлений о сертификации, всеобщем страховании или проверке без доказательств для конкретного объёма.
+- Отсутствующий документ или внешний статус означает НЕИЗВЕСТНО, а не доказательство провала или успеха.
+
+## План исполнения первого 90-дневного пилота
+
+Утверждённые объём, бюджетный потолок и условие старта записаны в ADR-0005. Подробный план — в `docs/PILOT_90_DAY_PLAN.md`.
+
+- **Утверждённое направление:** широкий региональный каталог поиска путешествий по Свердловской области: достопримечательности/культура, экскурсии/гиды, промышленные посещения, размещение/отдых, природа/активности, немедицинский wellness, местные события и подходящие объекты гостеприимства.
+- **Цель:** проверить охват категорий, возможность поиска, готовность поставщиков, качество сведений и экономику категорий. Это не исчерпывающий справочник региона и не площадка бронирования.
+- **Дни 1–7:** назначить ответственных, зафиксировать таксономию категорий, создать доску задач, реестр каталога, сценарии исследований, журнал расходов и реестр рисков.
+- **Дни 8–30:** нанести на карту 30 кандидатов минимум в 5 категориях, задокументировать 15 разговоров с поставщиками/площадками, получить целевые 8 необязывающих заинтересованных контактов в 3 категориях, создать 10 структурированных карточек и провести 20 интервью пользователей.
+- **Дни 31–60:** расширить список до 60 кандидатов, проверить 5 карточек из разных категорий, подготовить адаптивный прототип каталога/карты и получить ограниченные правовые, информационные, контентные и категорийные заключения по рискам.
+- **Дни 61–90:** сравнить экономику категорий; цель — 30+ карточек, пригодных к проверке, 3 поставщика/площадки, готовых обсуждать формальные условия в 2+ категориях, 5 конкретных сигналов интереса пользователей, 5 проверок удобства и решение ПРОДОЛЖАТЬ / ИЗМЕНИТЬ / ОСТАНОВИТЬ.
+- **Начальная команда:** основатель/владелец продукта, руководитель операций и партнёрской сети, руководитель продукта/технологий с частичной занятостью, поддержка исследований поставщиков/каталога и внешние юристы/налоговые специалисты/бухгалтеры по необходимости. Дополнительные роли включаются только при подтверждённой нагрузке.
+- **Бюджет:** абсолютный потолок подготовки — 60 000 ₽. Первый транш ≤15 000 ₽; второй ≤20 000 ₽ после G1; третий ≤15 000 ₽ после G2; резерв ≤10 000 ₽ только по отдельному письменному решению. Это лимиты предрегистрационной подготовки, не расходы компании и не обещание возмещения.
+- **Условие старта:** 90-дневный отсчёт не начинается, пока назначенные ответственные не примут карточки ролей, не будут созданы доска задач/реестр каталога/журнал расходов, не утверждены объём и материалы интервью и основатель не зафиксирует дату старта.
+- **Коммерческие ограничения:** в период проверки нет вознаграждений за рекомендации, комиссий, зарплат, платных размещений, платной рекламы, действующих форм обращений, бронирований, денег клиентов или производственных данных путешественников. Операции с детскими группами, организация/перепродажа транспорта, медицинские услуги и пакетные туры вне объёма.
+- **Контрольные этапы:** G1 — день 30, предложение/спрос и охват категорий; G2 — день 60, повторяемое качество каталога и правовой путь; G3 — день 90, решение ПРОДОЛЖАТЬ / ИЗМЕНИТЬ / ОСТАНОВИТЬ на основе доказательств. Решение ПРОДОЛЖАТЬ разрешает подготовить отдельный пакет регистрации/запуска, но не коммерческий запуск.
