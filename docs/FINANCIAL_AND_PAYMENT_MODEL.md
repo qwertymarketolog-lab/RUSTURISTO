@@ -102,3 +102,28 @@ The financial model must account for:
 - moderation, prohibited-content and restricted-resource checks.
 
 Do not automatically apply 3% to all RusTuristo revenue. Equally, do not assume that calling a placement "listing", "promotion" or "platform service" excludes it. Obtain written accountant/legal classification before pricing or invoicing.
+
+
+## 10. Future referral acquisition cost and money distribution
+
+This section is a design control only; referral payouts are disabled while RusTuristo is pre-incorporation.
+
+Potential separately contracted service chain, after approval:
+1. Customer pays the named service provider directly for the provider's service.
+2. Provider pays RusTuristo for its separately documented platform or lead-generation service.
+3. RusTuristo pays a referral publisher for a separately documented, accepted marketing/information distribution service under a separate contract.
+
+This is not a split of customer funds and must not be represented as one. The referral publisher does not receive customer money and has no authority to bind the provider or RusTuristo.
+
+Before activation, approve:
+- whether the actual activity is advertising/information distribution, lead generation, intermediary or agency activity;
+- the exact legal form and tax regime available to the referral publisher;
+- objective deliverable and acceptance trigger (for example, a valid, unique, non-fraudulent qualified introduction);
+- attribution window, duplicate/self-referral rules, provider acknowledgement and dispute evidence;
+- contract, invoice/act/receipt and withholding/reporting treatment;
+- data access and disclosure limits;
+- unit economics after both acquisition and fulfilment costs.
+
+Do not assume that NPD/self-employed status is compatible with an agency, commission or mandate agreement. If a referral publisher is authorised to represent a principal, negotiate terms, accept bookings or conclude transactions, the workflow must be reclassified and the relevant legal/tax gate repeated.
+
+A referral payout must never be calculated as a percentage of customer funds received by RusTuristo, because the MVP does not receive those funds. Any success-linked formula must be separately reviewed for agency/intermediary, advertising and tax implications.
