@@ -1,62 +1,72 @@
-# Work Instruction — [PROCESS NAME]
+# Рабочая инструкция — [НАЗВАНИЕ ПРОЦЕССА]
 
-Document ID: WI-[AREA]-[NNN]
-Version: 1.0
-Status: DRAFT / ACTIVE / RETIRED
-Process owner: [role]
-Approver: [role]
-Effective date: [YYYY-MM-DD]
-Applies to: [roles]
+Идентификатор документа: WI-[ОБЛАСТЬ]-[NNN]  
+Версия: 1.0  
+Статус: ЧЕРНОВИК / ДЕЙСТВУЕТ / УСТАРЕЛА  
+Владелец процесса: [роль]  
+Утверждающий: [роль]  
+Дата вступления в силу: [ГГГГ-ММ-ДД]  
+Применяется к ролям: [список]
 
-## 1. Expected result
-[What must be true when the process is complete.]
+## 1. Ожидаемый результат
 
-## 2. Start condition
-[Event or request that starts the process.]
+[Что должно быть выполнено к завершению процесса.]
 
-## 3. Required inputs
-- [Input, source and required status]
-- [Input, source and required status]
+## 2. Условие начала
 
-If a required input is missing, expired or contradictory, set HOLD and escalate. Do not invent a value.
+[Событие или запрос, запускающий процесс.]
 
-## 4. Procedure
-1. [Action, system, responsible role]
-2. [Action, system, responsible role]
-3. [Action, system, responsible role]
-4. [Review and approval]
+## 3. Необходимые входные данные
 
-## 5. Handoff
-From role: [role]
-To role: [role]
-Record/ID transferred: [ID]
-Required evidence: [links/files/status]
-Next action and due date: [action/date]
+- [Входные данные, источник и требуемый статус]
+- [Входные данные, источник и требуемый статус]
 
-## 6. Acceptance criteria
-- [Observable criterion]
-- [Observable criterion]
-- [Audit record exists and identifies actor, timestamp and decision.]
+Если обязательные сведения отсутствуют, просрочены или противоречат друг другу, установить статус ПРИОСТАНОВЛЕНО и передать вопрос на эскалацию. Не придумывать значения.
 
-## 7. Exceptions and escalation
-| Condition | Required status | Owner | Action |
+## 4. Порядок выполнения
+
+1. [Действие, система, ответственная роль]
+2. [Действие, система, ответственная роль]
+3. [Действие, система, ответственная роль]
+4. [Проверка и согласование]
+
+## 5. Передача работы
+
+От роли: [роль]  
+К роли: [роль]  
+Передаваемая запись/идентификатор: [ID]  
+Обязательные подтверждения: [ссылки/файлы/статус]  
+Следующее действие и срок: [действие/дата]
+
+## 6. Критерии приёмки
+
+- [Наблюдаемый критерий]
+- [Наблюдаемый критерий]
+- [Существует запись аудита с участником, временем и решением.]
+
+## 7. Исключения и эскалация
+
+| Условие | Требуемый статус | Ответственный | Действие |
 |---|---|---|---|
-| Missing evidence | HOLD | [role] | Request evidence / escalate |
-| Contradictory evidence | INCONCLUSIVE | [role] | Independent review |
-| Safety/privacy/legal incident | STOP | [role] | Incident procedure |
+| Нет подтверждения | ПРИОСТАНОВЛЕНО | [роль] | Запросить подтверждение / эскалировать |
+| Противоречивые сведения | НЕОПРЕДЕЛЁННО | [роль] | Независимая проверка |
+| Инцидент безопасности/данных/права | СТОП | [роль] | Процедура реагирования на инцидент |
 
-## 8. Records and retention
-Records created: [IDs/types]
-System of record: [system]
-Access: [roles]
-Retention/deletion rule: [approved policy reference]
+## 8. Записи и сроки хранения
 
-## 9. Metrics
-- [Quality metric]
-- [Cycle-time metric]
-- [Error/complaint metric]
+Создаваемые записи: [ID/типы]  
+Система учёта: [система]  
+Доступ: [роли]  
+Правило хранения/удаления: [ссылка на утверждённую политику]
 
-## 10. Change history
-| Version | Date | Change | Author | Approver |
+## 9. Показатели
+
+- [Показатель качества]
+- [Показатель длительности цикла]
+- [Показатель ошибок/жалоб]
+
+## 10. История изменений
+
+| Версия | Дата | Изменение | Автор | Утвердил |
 |---|---|---|---|---|
-| 1.0 | [date] | Initial draft | [role] | [role] |
+| 1.0 | [дата] | Первоначальный черновик | [роль] | [роль] |
