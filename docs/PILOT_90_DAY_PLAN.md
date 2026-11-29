@@ -1,6 +1,6 @@
 # RusTuristo — 90-Day Pilot Plan
 
-Status: DRAFT — decision-ready execution plan; not authorization for commercial operations
+Status: APPROVED SCOPE AND BUDGET CEILING — execution clock not started; not authorization for commercial operations
 Version: 1.0
 Date: 2026-11-29
 Jurisdiction: Russian Federation
@@ -21,25 +21,40 @@ In 90 days, determine whether RusTuristo has:
 
 This is a validation and readiness pilot, not a commercial launch. The company/operator has not yet been registered. No booking, payment, commission, paid listing, paid lead routing, paid advertising, production traveller-data collection or binding commercial promise is permitted under this plan.
 
-## 2. Pilot wedge and scope
+## 2. Approved pilot scope and boundaries
 
-### Recommended first wedge
-Industrial and production visits in Sverdlovsk Oblast for adults and organised adult groups, with the provider remaining the service seller and responsible operator.
+### Approved pilot direction
+A broad discovery catalogue of travel and leisure opportunities across Sverdlovsk Oblast. The purpose is to validate category coverage, findability, provider willingness to participate and user navigation — not to build a full booking marketplace in 90 days.
 
-Why this wedge:
-- It differentiates RusTuristo from a generic accommodation/attraction directory.
-- Supply can be recruited directly from enterprises and existing excursion operators.
-- Group demand can be researched through employers, clubs, educational organisations and community organisers without immediately accepting bookings.
-- It gives the platform a concrete catalogue, provider workflow and evidence model to validate.
+Initial catalogue categories:
+- attractions, landmarks, museums and cultural venues;
+- excursions, local guides and organised experiences;
+- industrial and production visits;
+- accommodation, recreation bases and camping;
+- nature, outdoor activities and seasonal destinations;
+- wellness, spa and recreation services, without medical/treatment claims;
+- local events and family-friendly places as informational listings only, without child-group operations;
+- food and hospitality venues where relevant to a trip.
+
+Transport may be shown only as a separately identified third-party information/resource category if legally reviewed; RusTuristo does not arrange, sell, bundle or resell transport in this pilot.
+
+Why this scope:
+- It tests the central RusTuristo value proposition as a regional travel discovery platform rather than prematurely narrowing the product to one niche.
+- Category breadth is tested through a controlled regional sample, not exhaustive coverage.
+- It allows the team to learn which categories have usable supply, verifiable facts and user interest before prioritising transactions.
 
 ### Included in the 90-day validation scope
-- Research and map a first cohort of relevant enterprises and existing providers.
-- Conduct non-binding provider and potential-customer discovery interviews.
+- Map a balanced sample of public providers and places across the categories above.
+- Record source, verification date, permission status, category, geography, seasonality and missing evidence for every candidate listing.
+- Conduct non-binding provider and potential-user discovery interviews across several trip intents.
 - Collect public facts and non-sensitive provider information with permission.
-- Prepare a synthetic-data catalogue and clickable website prototype.
-- Define the provider intake, offer review, referral attribution and complaint-routing workflows.
+- Prepare a synthetic-data catalogue and clickable website/map prototype with category filters and transparent listing statuses.
+- Define provider intake, content review, referral attribution (simulation only) and complaint-routing workflows.
 - Prepare legal/tax/privacy/safety questions and obtain bounded professional reviews where affordable.
-- Model unit economics with explicit assumptions and sensitivity ranges.
+- Compare category-level demand, supply readiness, acquisition effort and indicative economics.
+
+### Scope control
+Broad catalogue does not mean every category must be fully populated or commercially enabled. Target a representative regional sample and use evidence to select the first one or two categories for a later commercial pilot. No category receives a VERIFIED or bookable status merely because a public webpage exists.
 
 ### Explicitly out of scope
 - Child-group booking or child-targeted operational programmes.
@@ -186,22 +201,23 @@ All amounts are planning envelopes in RUB, not vendor quotations. Obtain at leas
 
 | Cost category | 90-day planning range | Hard cap |
 |---|---:|---:|
-| Legal/tax/accounting consultations and document review | 20,000–35,000 | 35,000 |
-| Domain, hosting, email and basic work tools | 5,000–10,000 | 10,000 |
-| Prototype design/development support (fractional, only if needed) | 0–25,000 | 25,000 |
-| Regional discovery travel / provider visits | 5,000–15,000 | 15,000 |
-| Content, photo rights and basic design assets | 0–8,000 | 8,000 |
-| Safety/insurance specialist scoping | 0–7,000 | 7,000 |
-| Contingency, released only by Founder | 0–15,000 | 15,000 |
-| **Total maximum** | **30,000–115,000** | **115,000** |
+| Legal/tax/accounting consultations and bounded document review | 8,000–18,000 | 18,000 |
+| Domain, hosting, email and basic work tools | 2,000–5,000 | 5,000 |
+| Prototype design/development support (strictly limited; reduce scope if needed) | 0–12,000 | 12,000 |
+| Regional discovery travel / provider visits | 2,000–8,000 | 8,000 |
+| Content, photo rights and basic design assets | 0–3,000 | 3,000 |
+| Safety/insurance specialist scoping | 0–4,000 | 4,000 |
+| Contingency, released only by Founder | 0–10,000 | 10,000 |
+| **Total maximum** | **12,000–60,000** | **60,000** |
 
 Budget controls:
-- Initial release for Days 1–30: maximum 25,000 RUB.
-- Additional release for Days 31–60: maximum 40,000 RUB, only after G1.
-- Additional release for Days 61–90: maximum 35,000 RUB, only after G2.
-- Contingency: maximum 15,000 RUB, requires a written decision and reason.
-- Absolute 90-day cash ceiling: 115,000 RUB.
+- Initial release for Days 1–30: maximum 15,000 RUB.
+- Additional release for Days 31–60: maximum 20,000 RUB, only after G1.
+- Additional release for Days 61–90: maximum 15,000 RUB, only after G2.
+- Contingency: maximum 10,000 RUB, requires a separate written Founder decision and reason.
+- Absolute 90-day cash ceiling: 60,000 RUB.
 - Founder labour, any salaries, contractor retainers, company registration, statutory capital, production hosting, payment fees, insurance premiums and commercial launch costs are excluded. If any become necessary, return for a separate budget decision.
+- The 60,000 RUB cap is a ceiling, not a spending target. Prefer free/low-cost tools, public sources and remote interviews; do not spend merely to exhaust a tranche.
 - If no affordable technical support is available, reduce prototype scope; do not exceed the ceiling.
 - Do not pay referral rewards, commissions, salaries or provider advances from this pilot budget.
 
@@ -211,15 +227,15 @@ Because no legal entity exists, these are personal/pre-incorporation preparation
 
 | Dimension | 30-day checkpoint | 60-day checkpoint | 90-day checkpoint |
 |---|---:|---:|---:|
-| Relevant providers mapped | 30 | 30+ | 30+ |
+| Relevant providers/places mapped across categories | 30 | 60+ | 100+ candidates, with source and status |
 | Provider discovery conversations | 15 attempted | 15+ | 20+ |
-| Non-binding interested providers | 8 | 5 onboarding records | 3 willing to discuss formal contracts |
-| Usable provider information packs | 5 | 5 reviewed | 3+ pilot-ready for legal review |
-| Demand discovery interviews | 20 | 20+ | 25+ |
-| Buyer/group pilot-interest signals | Evidence collected | 3+ | 5 concrete non-binding signals |
+| Non-binding interested providers/venue contacts | 8 across 3+ categories | 5 test onboarding records across 3+ categories | 3+ willing to discuss formal terms, with category mix recorded |
+| Usable listing/provider information records | 10 | 20 reviewed | 30+ reviewable records across selected categories |
+| Demand discovery interviews | 20 | 25+ | 30+ across at least 3 trip intents |
+| User interest signals | Evidence collected | 3+ repeated category needs | 5 concrete non-binding pilot-interest signals across 2+ categories |
 | Prototype | Clickable v0.1 | Workflow v0.2 | Demonstrable v0.3 |
 | Usability walkthroughs | — | Internal | 5 external participants |
-| Budget consumed | ≤25,000 | ≤65,000 cumulative | ≤115,000 cumulative |
+| Budget consumed | ≤15,000 | ≤35,000 cumulative | ≤50,000 cumulative; 60,000 absolute including contingency |
 
 Quality guardrails:
 - No invented provider facts, prices, availability, certifications or insurance statements.
@@ -232,17 +248,16 @@ Quality guardrails:
 
 ### GO — prepare commercial pilot
 Only if:
-- at least 3 providers are willing to enter formal discussions;
-- at least 5 concrete buyer/group interest signals exist;
-- one narrow category and geographic area are coherent;
-- the provider onboarding and offer review process has been demonstrated;
+- at least 3 providers/venue operators are willing to enter formal discussions across at least 2 catalogue categories;
+- at least 5 concrete user/buyer interest signals exist across at least 2 trip intents;
+- the broad regional catalogue prototype is usable, while a data-backed priority shortlist identifies the first one or two categories for a later transactional pilot;
+- provider onboarding and offer/listing review have been demonstrated;
 - prototype usability is acceptable and key defects are understood;
-- unit economics show a plausible path under conservative assumptions;
+- category-level economics show a plausible path under conservative assumptions;
 - counsel/accountant identify a lawful operating, contract and tax route;
 - data/privacy, safety and insurance gates have owners and closure plans.
 
 GO means prepare a separate incorporation and launch package. It does not mean live commercial launch.
-
 ### REVISE / HOLD
 Use if demand or supply signals are promising but incomplete, costs exceed assumptions, legal classification remains open, or evidence is contradictory. Narrow the category, geography or feature scope and repeat the failed test.
 
@@ -287,12 +302,13 @@ Use if repeated interviews show no material customer problem, providers will not
 
 Before Day 1:
 - [ ] Founder approves the pilot wedge and exclusions.
-- [ ] Founder approves the 115,000 RUB absolute ceiling and 25,000 RUB first tranche.
+- [ ] Founder approves the 60,000 RUB absolute ceiling and 15,000 RUB first tranche.
 - [ ] Interim role owners are named.
 - [ ] Work board, CRM and cost ledger exist.
 - [ ] Discovery scripts and non-binding provider language are approved.
 - [ ] No commercial activity, live lead capture or real traveller data is enabled.
-- [ ] Day 1 start date and first review date are recorded.
+- [ ] Named role owners are assigned and accept their role cards.
+- [ ] Day 1 start date and first review date are recorded; the 90-day clock does not start before this checklist is complete.
 
 Document owner: Founder / Product Owner.
 Process owner: Operations & Partner Manager.
