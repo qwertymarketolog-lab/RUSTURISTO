@@ -44,7 +44,8 @@ ADR-0005 закрепил широкий региональный каталог
 
 ## Связанные документы
 
-- `docs/decisions/ADR-0005-approved-90-day-catalogue-pilot.md`\n- `docs/decisions/ADR-0008-all-russia-geography-industrial-flagship.md` — уточняет географию продукта и приоритет наполнения; широкий каталог и ограниченная глубина пилота сохраняются.
+- `docs/decisions/ADR-0005-approved-90-day-catalogue-pilot.md`
+- `docs/decisions/ADR-0008-all-russia-geography-industrial-flagship.md` — уточняет географию продукта и приоритет наполнения; широкий каталог и ограниченная глубина пилота сохраняются.
 - `docs/FOUNDATION.md`
 - `docs/MVP_SCOPE.md`
 - `docs/PILOT_90_DAY_PLAN.md`
