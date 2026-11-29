@@ -106,3 +106,50 @@ The partner-as-seller model is an operating decision, not a legal conclusion for
 - The statutory exception concerning excursion services in the Russian Federation for no more than 24 consecutive hours relates to the specified financial-security requirement; it does not waive other consumer, safety, contract, tax, advertising, personal-data or sector-specific obligations.
 - For agent payment flows, the exact supplier/agent roles and cash-register receipt attributes must be reviewed. Do not assume that an acquiring bank, payment provider or another agent automatically assumes the supplier's KKT obligations.
 - Personal-data localisation and Roskomnadzor notification must be assessed for the actual platform operator, data categories, purposes, systems and any cross-border transfers. Do not start production collection before the responsible operator and legal basis are identified.
+
+
+## 12. Pre-incorporation control
+No RusTuristo operating entity has been selected. This is a deliberate pre-incorporation phase, not a permission to operate commercially as an unidentified person. Until the entity and data operator are identified:
+- do not sell ads, paid listings, subscriptions or lead services;
+- do not issue invoices or accept customer/partner funds on behalf of RusTuristo;
+- do not collect production traveller personal data, children’s data, passport data or health data;
+- use synthetic data in development and test environments;
+- keep partner discovery limited to proportionate business information, with a documented purpose and access control;
+- do not represent a project brand, domain, app or community as a registered legal entity.
+
+## 13. Website, applications and community channels
+The website/PWA is the canonical product and source of current offer terms. Mobile applications, social communities and messaging channels must link back to canonical offer pages and must not create inconsistent price, seller, safety, insurance or cancellation claims.
+
+Before launch, maintain:
+- operator and contact details, public offer/terms where applicable, privacy policy and data subject request process;
+- cookie/analytics/SDK inventory and consent/notice behaviour as legally required;
+- accessible and understandable user notices, including short-form summaries;
+- content moderation, complaint, correction, takedown and partner suspension procedures;
+- platform-store privacy disclosures and account/data deletion workflow if registration exists;
+- records of marketing consent and unsubscribe/suppression for direct marketing channels;
+- a current register of domains, apps, communities, administrators, vendors and data processors.
+
+## 14. Internet advertising and monetisation controls
+For every paid or otherwise promotional internet placement, determine whether it is advertising under Federal Law 38-FZ based on substance and context. Do not assume all partner listings are advertising or that all are exempt; maintain a written classification per placement format.
+
+Where advertising rules apply, design for:
+- visible "Реклама" marking and advertiser identification;
+- ERID obtained through a registered advertising data operator before distribution, and placed in the required form;
+- transmission of complete and accurate campaign/contract/creative/placement data through the applicable ORD to ERIR;
+- post-placement reporting, corrections and evidence retention;
+- allocation of responsibility between advertiser, distributor, intermediary and advertising-system operator in the contract and workflow;
+- pre-publication screening of restricted/prohibited subject matter and internet resources where advertising is prohibited;
+- assessment of Article 18.2 mandatory contributions and the applicable calculation/filing process;
+- consent and legal basis for email, SMS, push and other direct marketing where required.
+
+Advertising integrations must fail closed: no paid campaign goes live if advertiser identity, classification, required ERID, marking, reporting owner or required approvals are missing. Keep organic editorial content, partner factual listing and paid promotion distinguishable in UI and data.
+
+## 15. Technical security and privacy controls
+Security requirements are risk-based and must be mapped to the actual information system and personal-data categories. Before production:
+- data inventory, purpose/retention schedule, data-flow map and processor register;
+- threat model and access matrix; MFA for administrators and partner staff; least privilege;
+- encryption in transit, managed secrets, secure session/token handling, rate limiting and abuse controls;
+- backups, restore tests, incident response, vulnerability management and security logging;
+- secure development, dependency scanning, code review, staging and release approvals;
+- data-subject request, correction, export and deletion processes as applicable;
+- assess FSTEC/Russian Government security requirements for the actual personal-data information system; do not claim a specific compliance class before assessment.
