@@ -78,3 +78,27 @@ Gross booking value is not RusTuristo revenue.
 
 ## 7. Cost and capital policy
 “No own capital” means no owned inventory, transport fleet or advance purchase of tour capacity. It does not mean zero operating costs. Budget for legal/accounting review, data protection, hosting, moderation, verification, insurance appropriate to the platform's own activities and customer support. Validate demand before paid integrations.
+
+
+## 8. Pre-incorporation / no-entity state
+As of 2026-11-29, no legal entity or individual entrepreneur has been selected to operate RusTuristo. Therefore:
+- no commercial invoice, paid listing, subscription, commission, ad placement sale or platform fee may be issued/collected in the name of RusTuristo;
+- no contract may imply that an unformed RusTuristo entity is the supplier or commercial operator;
+- do not use a founder's personal bank account as a substitute for a business settlement account;
+- no customer funds, deposits or partner funds may be received;
+- continue non-commercial discovery, product design and partner interviews; record any pre-contractual commitments as non-binding until a proper contracting party exists;
+- before paid activity, choose the legal form, register it, confirm tax regime/accounting, open required accounts and approve contract templates with Russian counsel/accountant.
+
+## 9. Advertising revenue and statutory-cost gate
+Advertising is a potential future revenue stream, not currently enabled. Before selling or distributing paid advertising, classify RusTuristo's actual role for each placement: advertiser, advertising distributor, advertising system operator, intermediary/agent or service provider. Contract labels alone do not decide the role.
+
+The financial model must account for:
+- ORD/ERIR workflow and ERID token acquisition before distribution where required;
+- mandatory "Реклама" label and advertiser identification where required;
+- campaign, creative, contract, placement, impression/statistics and correction records;
+- role allocation for reporting and evidence retention;
+- possible mandatory contribution under Article 18.2 of Federal Law 38-FZ (currently 3% of the applicable income base for covered internet-advertising distribution activity), subject to the statutory scope, exclusions, calculation rules and Government Decree No. 1224;
+- VAT/tax treatment and whether the revenue is advertising distribution or another platform service;
+- moderation, prohibited-content and restricted-resource checks.
+
+Do not automatically apply 3% to all RusTuristo revenue. Equally, do not assume that calling a placement "listing", "promotion" or "platform service" excludes it. Obtain written accountant/legal classification before pricing or invoicing.
