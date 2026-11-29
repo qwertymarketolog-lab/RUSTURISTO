@@ -1,51 +1,57 @@
-# Insurance Framework
+# RusTuristo — Страховая модель
 
-Status: DRAFT — coverage must be confirmed in writing by licensed insurers/brokers and counsel.
+Статус: ЧЕРНОВИК — страховое покрытие должно быть письменно подтверждено лицензированными страховщиками/брокерами и юристом.
 
-## Principle
-Insurance is not a generic checkbox and does not replace safety controls, provider qualification or legal compliance. Coverage must match the actual activity, insured parties, territory, dates, participant categories and contractual allocation of responsibility.
+## Принцип
 
-## Insurance layers to evaluate
-1. Provider's public/general civil liability for injury or property damage at the site.
-2. Organiser's civil liability for the organiser's own acts/omissions.
-3. Participant accident insurance for the specific excursion/activity.
-4. Passenger/transport liability and compulsory motor third-party liability where applicable; verify carrier and vehicle documents.
-5. Tour operator financial security (liability insurance and/or bank guarantee) if the activity is legally classified as tour-operator activity.
-6. Travel medical and accident cover for outbound/international trips, with destination, sports/activity and medical evacuation terms checked.
-7. Employer liability / workers' accident cover where staff or guides are involved.
-8. Cyber and personal-data incident cover as a later corporate risk option.
-9. Event cancellation / interruption cover where commercially available and appropriate.
+Страхование — не универсальная отметка в чек-листе и не замена мерам безопасности, квалификации поставщика или соблюдению закона. Покрытие должно соответствовать фактической деятельности, застрахованным лицам, территории, датам, категориям участников и договорному распределению ответственности.
 
-## Regional insurer strategy
-Do not hard-code one insurer per region. Build an insurer/provider registry with:
-- insurer legal name and licence/status verification;
-- product/policy type;
-- covered territory and regional restrictions;
-- insured party and beneficiaries;
-- limit, deductible and exclusions;
-- activities and age bands covered;
-- policy dates and cancellation conditions;
-- claim notification procedure and emergency contacts;
-- evidence document, verification date and next review date.
+## Слои страхования для оценки
 
-The platform should compare coverage terms, not just premium price. Insurer availability and policy wording must be verified for each region and activity at time of sale.
+1. Общая гражданская ответственность поставщика за вред здоровью или имуществу на площадке.
+2. Гражданская ответственность организатора за его собственные действия/бездействие.
+3. Страхование участников от несчастных случаев для конкретной экскурсии/активности.
+4. Ответственность перевозчика за пассажиров/перевозку и обязательное страхование автогражданской ответственности, когда применимо; проверять документы перевозчика и транспортного средства.
+5. Финансовое обеспечение туроператора (страхование ответственности и/или банковская гарантия), если деятельность юридически классифицирована как туроператорская.
+6. Медицинское страхование путешественников и страхование от несчастных случаев для выездных/международных поездок с проверкой страны назначения, спорта/активностей и условий медицинской эвакуации.
+7. Ответственность работодателя / страхование работников от несчастных случаев, если задействованы сотрудники или гиды.
+8. Страхование киберрисков и инцидентов персональных данных как будущий вариант корпоративного управления рисками.
+9. Страхование отмены/прерывания мероприятия, если коммерчески доступно и уместно.
 
-## Offer-level insurance evidence
-Each offer stores:
-- insurance_required (yes/no/unknown);
-- provider_policy_verified (yes/no/unknown);
-- participant_cover_available (yes/no/unknown);
-- coverage_scope;
-- exclusions_summary;
-- insurer and policy reference (restricted access);
-- evidence_verified_at;
-- reviewer;
-- status: UNKNOWN / PENDING / VERIFIED / EXPIRED / REJECTED.
+## Региональная стратегия работы со страховщиками
 
-UNKNOWN or EXPIRED means no paid booking / no child-group activation.
+Не закреплять одного страховщика за каждым регионом. Создать реестр страховщиков/поставщиков с полями:
+- юридическое наименование страховщика и проверка лицензии/статуса;
+- тип продукта/полиса;
+- территория покрытия и региональные ограничения;
+- застрахованная сторона и выгодоприобретатели;
+- лимит, франшиза и исключения;
+- покрываемые виды деятельности и возрастные группы;
+- срок действия полиса и условия прекращения;
+- порядок уведомления о страховом случае и экстренные контакты;
+- документ-подтверждение, дата проверки и дата следующей проверки.
 
-## No blanket claim
-Never say “all participants are insured” unless the exact policy covers every participant, activity, territory and date and the evidence has been checked. Do not describe statutory tour-operator financial security as personal accident insurance for travellers; they protect different interests.
+Платформа должна сравнивать условия покрытия, а не только цену премии. Доступность страховщика и формулировки полиса проверяются для каждого региона и вида деятельности на момент продажи.
 
-## Pilot policy
-For the first adult industrial-tourism pilot, prefer a provider-organised visit with written allocation of safety duties and verified provider liability cover. Obtain a separate quote for participant accident cover if the activity and risk profile justify it. The exact requirement must be decided per site and contract.
+## Подтверждения страхования на уровне предложения
+
+Для каждого предложения хранить:
+- требуется_страхование (да/нет/неизвестно);
+- полис_поставщика_проверен (да/нет/неизвестно);
+- доступно_покрытие_участников (да/нет/неизвестно);
+- объём покрытия;
+- краткое описание исключений;
+- страховщик и ссылка на полис (ограниченный доступ);
+- дата проверки подтверждения;
+- проверяющий;
+- статус: НЕИЗВЕСТНО / ОЖИДАЕТ / ПРОВЕРЕНО / ИСТЁК / ОТКЛОНЕНО.
+
+НЕИЗВЕСТНО или ИСТЁК означает запрет платного бронирования и включения детских групп.
+
+## Запрет общих утверждений
+
+Никогда не заявлять «все участники застрахованы», если конкретный полис не покрывает каждого участника, активность, территорию и дату и подтверждение не проверено. Не описывать предусмотренное законом финансовое обеспечение туроператора как личное страхование путешественников от несчастных случаев: оно защищает разные интересы.
+
+## Политика пилота
+
+Для первого пилота промышленного туризма со взрослыми предпочтительно посещение, организованное поставщиком, с письменным распределением обязанностей по безопасности и проверенным страхованием ответственности поставщика. При необходимости и с учётом профиля риска получить отдельное предложение по страхованию участников от несчастных случаев. Точное требование определяется для каждой площадки и договора.
