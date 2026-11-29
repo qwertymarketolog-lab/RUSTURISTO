@@ -44,7 +44,7 @@ RusTuristo сохраняет стратегию широкого каталог
 
 ## Связанные документы
 
-- `docs/decisions/ADR-0002` — правовая модель и режимы допуска (точный файл ADR-0002 в репозитории является источником нормативных ограничений).
+- `docs/decisions/ADR-0002-hybrid-commercial-model.md` — правовая модель и режимы допуска (точный файл ADR-0002 в репозитории является источником нормативных ограничений).
 - `docs/decisions/ADR-0005-approved-90-day-catalogue-pilot.md`
 - `docs/decisions/ADR-0007-broad-catalogue-limited-depth-pilot.md`
 - `docs/FOUNDATION.md`
