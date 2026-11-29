@@ -1,53 +1,59 @@
-# Partner Onboarding and Due Diligence
+# RusTuristo — Подключение партнёров и комплексная проверка
 
-Status: DRAFT
+Статус: ЧЕРНОВИК
 
-## Partner categories
-- Industrial / food / agricultural / science enterprise.
-- Tour operator or travel agency.
-- Guide / excursion provider.
-- Transport provider.
-- Accommodation / recreation / wellness provider.
-- Insurance company / broker.
-- Payment provider (future).
+## Категории партнёров
 
-## Minimum onboarding record
-- Legal name, legal form, INN/OGRN or applicable identifier.
-- Registered and actual address.
-- Official website and verified business contact.
-- Authorised representative and authority evidence.
-- Contracting entity and bank/payment recipient (restricted access).
-- Service description and geographic scope.
-- Licences, permits, registry records where applicable.
-- Insurance evidence relevant to activity.
-- Complaints and incident contact.
-- Data-sharing purpose and lawful basis.
-- Contract version, signature date and renewal date.
+- Промышленное / пищевое / сельскохозяйственное / научное предприятие.
+- Туроператор или туристическое агентство.
+- Гид / поставщик экскурсионных услуг.
+- Транспортная компания.
+- Поставщик размещения / отдыха / оздоровительных услуг.
+- Страховая компания / брокер.
+- Платёжный провайдер (будущий этап).
 
-## Industrial site checklist
-- Written permission to receive visitors.
-- Visitor route and approved zones.
-- Minimum/maximum group size.
-- Minimum age and adult-to-child supervision requirements.
-- PPE and safety briefing requirements.
-- Photography / confidentiality restrictions.
-- Accessibility and physical requirements.
-- Emergency, evacuation and first-aid procedure.
-- Cancellation and late-arrival policy.
-- Whether food tasting or product sampling is included and relevant allergen controls.
-- Insurance coverage for visitors and activity.
+## Минимальная запись о подключении
 
-## Provider status
-APPLIED -> IDENTITY_CHECK -> DOCUMENTS_PENDING -> SAFETY_REVIEW -> CONTRACT_PENDING -> APPROVED -> SUSPENDED / EXPIRED / REJECTED.
+- Юридическое наименование, организационно-правовая форма, ИНН/ОГРН или применимый идентификатор.
+- Юридический и фактический адрес.
+- Официальный сайт и проверенный деловой контакт.
+- Уполномоченный представитель и подтверждение полномочий.
+- Сторона договора и получатель банковского платежа (ограниченный доступ).
+- Описание услуги и географический охват.
+- Лицензии, разрешения, реестровые записи, если применимо.
+- Подтверждения страхования, относящиеся к деятельности.
+- Контакт для жалоб и инцидентов.
+- Цель передачи данных и правовое основание.
+- Версия договора, дата подписания и дата продления/пересмотра.
 
-Approval is offer-specific, not a blanket certification of the entire company.
+## Чек-лист промышленной площадки
 
-## Review cadence
-- Identity and registry status: at onboarding and periodic refresh.
-- Insurance/licences/permits: before expiry and before relevant booking.
-- Offer price and availability: provider-confirmed timestamp.
-- Safety route and restrictions: on material change and at least annually for active offers.
-- Complaints/incidents: immediate review and possible suspension.
+- Письменное разрешение принимать посетителей.
+- Маршрут посетителей и разрешённые зоны.
+- Минимальный/максимальный размер группы.
+- Минимальный возраст и требования к соотношению сопровождающих взрослых и детей.
+- Требования к СИЗ и инструктажу по безопасности.
+- Ограничения на фотографирование / конфиденциальность.
+- Доступность и физические требования.
+- Порядок действий при чрезвычайной ситуации, эвакуации и оказании первой помощи.
+- Правила отмены и опоздания.
+- Включены ли дегустация/образцы продукции и какие меры контроля аллергенов требуются.
+- Страховое покрытие посетителей и активности.
 
-## No guarantee wording
-Platform verification means that specified documents and facts were checked on a stated date. It is not a guarantee of future safety, service quality or legal compliance in all circumstances.
+## Статусы поставщика
+
+ЗАЯВКА → ПРОВЕРКА ИДЕНТИЧНОСТИ → ОЖИДАНИЕ ДОКУМЕНТОВ → ПРОВЕРКА БЕЗОПАСНОСТИ → ОЖИДАНИЕ ДОГОВОРА → ОДОБРЕН → ПРИОСТАНОВЛЕН / СРОК ИСТЁК / ОТКЛОНЁН.
+
+Одобрение относится к конкретному предложению, а не является общей сертификацией всей компании.
+
+## Периодичность проверки
+
+- Идентичность и статус в реестрах: при подключении и периодическое обновление.
+- Страхование/лицензии/разрешения: до истечения срока и до соответствующего бронирования.
+- Цена и доступность предложения: с временной меткой подтверждения поставщика.
+- Маршрут безопасности и ограничения: при существенном изменении и не реже одного раза в год для активных предложений.
+- Жалобы/инциденты: немедленная проверка и возможная приостановка.
+
+## Формулировка об отсутствии гарантий
+
+Проверка платформой означает, что указанные документы и факты были проверены на обозначенную дату. Это не гарантия будущей безопасности, качества услуги или соблюдения закона при любых обстоятельствах.
