@@ -1,33 +1,37 @@
-# ADR-0001: Platform Role and Money Flow
+# ADR-0001: Роль платформы и движение денежных средств
 
-Status: PROPOSED  
-Date: 2026-11-29
+Статус: ПРЕДЛОЖЕНО  
+Дата: 29.11.2026
 
-## Context
-RusTuristo wants to connect customers with industrial-tourism providers and travel businesses while avoiding capital-intensive ownership of transport, accommodation and tour inventory. The platform may later add booking and online payments.
+## Контекст
 
-## Decision
-For MVP, RusTuristo operates as a moderated discovery and inquiry/lead-routing platform. The customer contracts with and pays the named service provider directly. RusTuristo does not bundle services, act as carrier, collect customer funds, hold deposits or confirm a booking.
+RusTuristo стремится связывать клиентов с поставщиками промышленного туризма и туристическими компаниями, не вкладываясь в капиталоёмкое владение транспортом, размещением и туристическим инвентарём. В будущем платформа может добавить бронирование и онлайн-оплату.
 
-RusTuristo may charge a provider for a documented platform, advertising or lead-generation service under a separate contract, subject to legal and tax review.
+## Решение
 
-## Consequences
-Positive:
-- Lower working-capital and refund exposure.
-- Clearer separation between platform and service provider.
-- Faster pilot without payment integration.
-- Easier provider and demand validation.
+Для MVP RusTuristo работает как модерируемая платформа поиска, запросов и передачи обращений. Клиент заключает договор с указанным поставщиком услуги и платит ему напрямую. RusTuristo не объединяет услуги в пакет, не выступает перевозчиком, не принимает деньги клиентов, не хранит предоплату и не подтверждает бронирование.
 
-Limitations:
-- Less control over conversion and customer experience.
-- Provider reporting and lead attribution must be agreed.
-- This structure does not automatically exempt the platform from consumer, advertising, personal-data or other obligations.
-- Actual conduct must remain consistent with the documented role.
+RusTuristo может взимать с поставщика плату за документированную услугу платформы, рекламу или привлечение обращений по отдельному договору при условии правовой и налоговой проверки. До регистрации оператора и отдельного допуска коммерческая деятельность не начинается.
 
-## Revisit triggers
-- Platform accepts money from customers.
-- Platform sets a bundled price or combines travel services.
-- Platform contracts as seller/organiser.
-- Platform controls transport/accommodation delivery.
-- Platform advertises itself as tour operator or excursion organiser.
-- New legal interpretation or statutory change.
+## Последствия
+
+Положительные:
+- ниже потребность в оборотном капитале и ниже риск возвратов;
+- яснее разделены роли платформы и поставщика услуги;
+- пилот можно начать без платёжной интеграции;
+- проще проверять предложение и спрос.
+
+Ограничения:
+- меньше контроля над конверсией и клиентским опытом;
+- необходимо согласовать отчётность поставщика и атрибуцию обращений;
+- такая структура автоматически не освобождает платформу от обязанностей по защите потребителей, рекламе, персональным данным и иным требованиям;
+- фактические действия должны соответствовать документированной роли.
+
+## Основания для пересмотра
+
+- Платформа начинает принимать деньги клиентов.
+- Платформа устанавливает общую цену пакета или объединяет туристические услуги.
+- Платформа заключает договор как продавец/организатор.
+- Платформа управляет предоставлением транспорта/размещения.
+- Платформа рекламирует себя как туроператора или организатора экскурсий.
+- Меняется правовое толкование или законодательство.
