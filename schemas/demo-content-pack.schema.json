@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rusturisto.example/schemas/demo-content-pack.schema.json",
+  "title": "RusTuristo Demo Content Pack",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "dataset_status",
+    "disclaimer",
+    "geography",
+    "categories",
+    "places",
+    "articles",
+    "events",
+    "providers",
+    "offers",
+    "routes",
+    "sources",
+    "evidence",
+    "media_assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "dataset_status": {
+      "const": "DEMO_ONLY"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 20
+    },
+    "geography": {
+      "type": "object",
+      "required": [
+        "country",
+        "federal_subject",
+        "region_id"
+      ],
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "federal_subject": {
+          "type": "string"
+        },
+        "region_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "sort_order",
+          "is_demo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "integer"
+          },
+          "is_demo": {
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_type",
+          "record_status",
+          "publication_status",
+          "is_demo",
+          "name",
+          "slug",
+          "primary_category_id",
+          "description",
+          "content_disclaimer",
+          "region",
+          "address",
+          "coordinates",
+          "location_precision",
+          "provider_id",
+          "offer_ids",
+          "related_article_ids",
+          "related_event_ids",
+          "source_ids",
+          "evidence_ids",
+          "media_ids",
+          "availability_status",
+          "price_status",
+          "booking_status",
+          "safety_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^demo_place_"
+          },
+          "entity_type": {
+            "const": "PLACE"
+          },
+          "record_status": {
+            "const": "DEMO"
+          },
+          "publication_status": {
+            "const": "INTERNAL_DEMO"
+          },
+          "is_demo": {
+            "const": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "primary_category_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "content_disclaimer": {
+            "type": "string"
+          },
+          "region": {
+            "type": "object"
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coordinates": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "location_precision": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_article_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "media_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availability_status": {
+            "type": "string"
+          },
+          "price_status": {
+            "type": "string"
+          },
+          "booking_status": {
+            "type": "string"
+          },
+          "safety_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_type",
+          "record_status",
+          "editorial_status",
+          "verification_status",
+          "is_demo",
+          "title",
+          "summary",
+          "article_type",
+          "related_place_ids",
+          "related_event_ids",
+          "published_at",
+          "source_id",
+          "source_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^demo_article_"
+          },
+          "entity_type": {
+            "const": "ARTICLE"
+          },
+          "record_status": {
+            "const": "DEMO"
+          },
+          "editorial_status": {
+            "const": "DEMO_ONLY"
+          },
+          "verification_status": {
+            "const": "DEMO"
+          },
+          "is_demo": {
+            "const": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "article_type": {
+            "enum": [
+              "NEWS",
+              "EVENT_ANNOUNCEMENT",
+              "GUIDE",
+              "SEASONAL_IDEA"
+            ]
+          },
+          "related_place_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "venue_place_id",
+          "start_at",
+          "end_at",
+          "timezone",
+          "event_status",
+          "verification_status",
+          "is_demo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^demo_event_"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "venue_place_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "event_status": {
+            "type": "string"
+          },
+          "verification_status": {
+            "const": "DEMO"
+          },
+          "is_demo": {
+            "const": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "providers": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "offers": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "routes": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "media_assets": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "interface_seed": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
