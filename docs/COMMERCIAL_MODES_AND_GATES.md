@@ -1,51 +1,71 @@
-# Commercial Modes and Legal Gates
+# RusTuristo — Коммерческие режимы и правовые допуски
 
-Status: DRAFT — operational baseline; Russian legal/accounting review required  
-Decision date: 2026-11-29  
-Jurisdiction: Russian Federation  
-Pilot region: Sverdlovsk Oblast
+Статус: ЧЕРНОВИК — операционная основа; требуется правовая и бухгалтерская проверка в РФ.  
+Дата решения: 29.11.2026  
+Юрисдикция: Российская Федерация  
+Регион пилота: Свердловская область
 
-## Core rule
-“Hybrid” describes the platform's product roadmap. It is not a legal status and does not authorise agency, tour-operator, payment or transport activity. Every offer and transaction must have one explicit, reviewed role map.
+## Основное правило
 
-## Mode A — Discovery and lead routing (pilot)
-RusTuristo provides discovery, factual listing, moderation and inquiry routing. The named partner is the disclosed seller and contractual supplier, subject to offer-specific classification. Customer pays provider directly; provider issues its receipt/document. RusTuristo does not handle customer money. Platform revenue may be a partner-paid lead fee under a written agreement. Required evidence: provider identity, authority, offer facts, contract, data-sharing basis, ad disclosures, lead attribution and complaint routing.
+«Гибридная» модель описывает продуктовую дорожную карту платформы. Это не юридический статус и не разрешение на агентскую, туроператорскую, платёжную или транспортную деятельность. Для каждого предложения и каждой сделки должна существовать явная проверенная карта ролей.
 
-## Mode B — Partner-paid platform services
-Examples: SaaS subscription, paid listing, advertising placement, CRM or analytics access. Partner pays RusTuristo for its own documented service. No customer service funds are collected. Required evidence: identified RusTuristo entity, signed terms, price and fee trigger, invoice/act process, tax treatment, ad labelling, service description and data-processing allocation.
+## Режим А — поиск и передача обращений (пилот)
 
-## Mode C — Disclosed agency / travel-agent activity
-**Status: DISABLED.** Before activation: written counsel classification of exact transaction; current registry and disclosure checks; agency agreement and authority; identification of principal and supplier; e-voucher/other applicable duties; accountant approval; KKT/receipt architecture; payment provider/bank approval; refunds, cancellations, chargebacks and reconciliation; customer support and complaint ownership. Do not assume referral fee is automatically an agency commission or vice versa.
+RusTuristo обеспечивает поиск, фактическую карточку, модерацию и передачу запроса. Указанный партнёр раскрывается как продавец и договорный поставщик с учётом классификации конкретного предложения. Клиент платит поставщику напрямую; поставщик выдаёт чек/документ. RusTuristo не обрабатывает деньги клиента. Выручка платформы в будущем может включать плату поставщика за обращение по письменному договору.
 
-## Mode D — RusTuristo as seller, organiser or tour operator
-**Status: OUT OF MVP / NOT APPROVED.** Requires separate decision, entity and management readiness, legal classification, applicable registry entry and financial security where required, supplier contracts, insurance, KKT, tax, operations, incident response and customer refund capability. Do not bundle transport + accommodation + other services or present a combined tourist product before review.
+Необходимые подтверждения: идентичность поставщика, полномочия, факты предложения, договор, основание передачи данных, рекламные раскрытия, атрибуция обращения и маршрутизация жалоб.
 
-## Mandatory offer-level role record
-Every published offer must store:
-- provider legal name, tax ID and authority-check date;
-- contracting seller role and service performer;
-- offer type and included components;
-- platform mode (A/B/C/D);
-- customer payment recipient;
-- receipt issuer;
-- cancellation/refund owner;
-- legal-review status and review date;
-- insurance status and evidence reference;
-- data-sharing basis and notice/consent version where applicable;
-- publication status.
+## Режим Б — услуги платформы за счёт партнёра
 
-Unknown or contradictory fields block publication or transaction activation. Do not infer status from partner category or UI label.
+Примеры: SaaS-подписка, платная карточка, рекламное размещение, доступ к CRM или аналитике. Партнёр платит RusTuristo за собственную документированную услугу. Деньги клиента за услугу поставщика не принимаются.
 
-## Launch blockers
-- RusTuristo operating legal entity and personal-data operator not identified.
-- Provider/seller or service performer unclear.
-- Legal classification of offer or bundled components unclear.
-- Required provider licence/permit/registry status not verified.
-- Contract, consumer disclosures, price or cancellation terms missing.
-- Data-sharing basis or required notices/consents missing.
-- Required safety or insurance evidence missing/expired.
-- Child activity or transport compliance not approved.
-- Customer payment recipient, KKT or refund ownership unclear.
+Необходимые подтверждения: определённое юрлицо/ИП RusTuristo, подписанные условия, цена и основание платы, процесс счёта/акта, налоговый режим, маркировка рекламы, описание услуги и распределение обязанностей по обработке данных.
 
-## Pilot exclusions
-No platform-held customer money, split payments, deposits, platform-issued refunds, instant booking, child-group checkout, medical-treatment claims, transport dispatch, cross-border sale or platform-created package tours.
+## Режим В — раскрытая агентская / турагентская деятельность
+
+**Статус: ОТКЛЮЧЕНО.**
+
+До включения необходимы: письменная классификация конкретной сделки юристом; проверка действующего реестра и раскрытия информации; агентский договор и полномочия; идентификация принципала и поставщика; электронная путёвка и иные применимые обязанности; согласование бухгалтера; архитектура ККТ/чеков; одобрение платёжного провайдера/банка; возвраты, отмены, оспаривания платежей и сверка; назначенная ответственность за поддержку клиентов и жалобы.
+
+Не считать автоматически, что плата за рекомендацию является агентской комиссией — или что она ею не является.
+
+## Режим Г — RusTuristo как продавец, организатор или туроператор
+
+**Статус: ВНЕ MVP / НЕ РАЗРЕШЕНО.**
+
+Требует отдельного решения, готовности юрлица и управления, правовой классификации, включения в применимый реестр и финансового обеспечения, если требуется, договоров с поставщиками, страхования, ККТ, налогов, операционных процессов, реагирования на инциденты и возможности возврата денег клиентам.
+
+Не объединять перевозку, размещение и иные услуги в пакет и не представлять комбинированный туристский продукт до проверки.
+
+## Обязательная карта ролей для каждого предложения
+
+Для каждой публикуемой карточки хранить:
+- юридическое наименование поставщика, ИНН и дату проверки полномочий;
+- роль продавца по договору и фактического исполнителя;
+- тип предложения и включённые компоненты;
+- режим платформы (А/Б/В/Г);
+- получатель оплаты клиента;
+- лицо, выдающее чек;
+- ответственный за отмену/возврат;
+- статус правовой проверки и дата;
+- статус страхования и ссылка на подтверждение;
+- основание передачи данных и версия уведомления/согласия, когда применимо;
+- статус публикации.
+
+Неизвестные или противоречивые поля блокируют публикацию или включение сделки. Не выводить статус из категории партнёра или надписи в интерфейсе.
+
+## Блокирующие условия запуска
+
+- Не определены оператор RusTuristo и оператор персональных данных.
+- Неясен поставщик/продавец или фактический исполнитель.
+- Неясна правовая классификация предложения или объединённых компонентов.
+- Не проверен обязательный статус лицензии/разрешения/реестра поставщика.
+- Отсутствуют договор, раскрытие информации потребителю, цена или условия отмены.
+- Отсутствует основание передачи данных или необходимые уведомления/согласия.
+- Отсутствуют или просрочены обязательные подтверждения безопасности/страхования.
+- Не утверждены требования для детских активностей или транспорта.
+- Неясны получатель оплаты клиента, ККТ или ответственность за возврат.
+
+## Исключения пилота
+
+Нет денег клиентов на счетах платформы, разделённых платежей, депозитов, возвратов от имени платформы, мгновенного бронирования, оформления детских групп, заявлений о лечении, диспетчеризации транспорта, трансграничных продаж или пакетных туров, созданных платформой.
