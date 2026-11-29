@@ -1,78 +1,88 @@
-# Role Card — [ROLE ID / ROLE NAME]
+# Карточка роли — [ИДЕНТИФИКАТОР РОЛИ / НАЗВАНИЕ]
 
-Status: DRAFT / ACTIVE / SUSPENDED / CLOSED
-Version: 1.0
-Effective date: [YYYY-MM-DD]
-Role owner: [name or legal entity]
-Accountable manager: [role/person]
-Operating region: [region]
-Engagement type: [employee / contractor / provider / referral publisher / agent / other — subject to legal classification]
+Статус: ЧЕРНОВИК / АКТИВНА / ПРИОСТАНОВЛЕНА / ЗАКРЫТА  
+Версия: 1.0  
+Дата вступления в силу: [ГГГГ-ММ-ДД]  
+Владелец роли: [имя или юридическое лицо]  
+Ответственный руководитель: [роль/человек]  
+Регион работы: [регион]  
+Тип отношений: [сотрудник / подрядчик / поставщик / распространитель рекомендаций / агент / иное — после правовой классификации]
 
-## 1. Purpose
-[One sentence describing the result this role exists to produce.]
+## 1. Назначение
 
-## 2. Scope and responsibilities
-- [Responsibility 1]
-- [Responsibility 2]
-- [Responsibility 3]
+[Одно предложение о результате, ради которого существует эта роль.]
 
-## 3. Deliverables
-| Deliverable | Format / system | Due or cadence | Acceptance criteria | Reviewer |
+## 2. Объём и обязанности
+
+- [Обязанность 1]
+- [Обязанность 2]
+- [Обязанность 3]
+
+## 3. Результаты работы
+
+| Результат | Формат / система | Срок или периодичность | Критерии приёмки | Проверяющий |
 |---|---|---|---|---|
-| [Output] | [Format] | [Date/cadence] | [Measurable criteria] | [Role] |
+| [Результат] | [Формат] | [Дата/периодичность] | [Измеримые критерии] | [Роль] |
 
-## 4. Authority
-May:
-- [Allowed action]
-- [Allowed action]
+## 4. Полномочия
 
-May not:
-- [Prohibited action]
-- [Prohibited action]
-- Sign contracts / promise prices / accept money unless expressly delegated in writing.
+Может:
+- [Разрешённое действие]
+- [Разрешённое действие]
 
-## 5. KPI and quality guardrails
-| KPI | Definition | Target / baseline | Quality guardrail |
+Не может:
+- [Запрещённое действие]
+- [Запрещённое действие]
+- Подписывать договоры / обещать цены / принимать деньги, если это прямо не делегировано письменно.
+
+## 5. Показатели и ограничения качества
+
+| Показатель | Определение | Цель / исходный уровень | Ограничение качества |
 |---|---|---|---|
-| [Metric] | [Formula] | [TBD] | [Fraud/error/quality limit] |
+| [Метрика] | [Формула] | [Не определено] | [Предел мошенничества/ошибок/качества] |
 
-## 6. Compensation
-- Status: [NOT APPROVED / APPROVED]
-- Basis: [salary / fixed deliverable / milestone / fixed qualified lead / other]
-- Trigger: [objective event]
-- Amount/rate: [TBD after legal and unit-economics review]
-- Evidence of acceptance: [record/report]
-- Payment documents: [invoice/act/receipt/payroll/etc.]
-- Tax/legal reviewer: [name/role]
-- No payment is due under this draft template.
+## 6. Вознаграждение
 
-## 7. Access and data
-- Systems: [list]
-- Data categories: [minimum necessary]
-- Permitted purpose: [purpose]
-- Prohibited data/actions: [list]
-- Access approver: [role]
-- Offboarding/revocation owner: [role]
+- Статус: [НЕ УТВЕРЖДЕНО / УТВЕРЖДЕНО]
+- Основание: [зарплата / фиксированный результат / этап / квалифицированное обращение / иное]
+- Условие выплаты: [объективное событие]
+- Сумма/ставка: [определить после правовой проверки и оценки экономики]
+- Подтверждение приёмки: [запись/отчёт]
+- Платёжные документы: [счёт/акт/чек/расчёт зарплаты и т. п.]
+- Правовой/налоговый проверяющий: [имя/роль]
+- По этому шаблону выплаты не возникают.
 
-## 8. Escalation
-Escalate immediately if:
-- safety or insurance evidence is missing/expired;
-- personal data is exposed or used outside purpose;
-- fraud, misleading claims, spam or conflict of interest is suspected;
-- a customer complaint or incident exceeds delegated authority;
-- legal status or scope is unclear.
+## 7. Доступ и данные
 
-Escalation contact: [role/channel]
+- Системы: [список]
+- Категории данных: [минимально необходимые]
+- Разрешённая цель: [цель]
+- Запрещённые данные/действия: [список]
+- Согласующий доступ: [роль]
+- Ответственный за отзыв доступа при завершении: [роль]
 
-## 9. Training and acknowledgement
-Required instructions: [links]
-Training completed: [date]
-Acknowledged by: [person]
-Reviewer: [person]
+## 8. Эскалация
 
-## 10. Review and closure
-Start date: [date]
-Review date: [date]
-Closure/offboarding conditions: [conditions]
-Open risks: [list]
-Approvals: [names, roles, dates]
+Немедленно передавать на эскалацию, если:
+- отсутствуют или просрочены подтверждения безопасности/страхования;
+- персональные данные раскрыты или используются не по назначению;
+- есть подозрение на мошенничество, вводящие в заблуждение заявления, спам или конфликт интересов;
+- жалоба/инцидент клиента выходит за пределы делегированных полномочий;
+- правовой статус или объём полномочий неясны.
+
+Контакт для эскалации: [роль/канал]
+
+## 9. Обучение и подтверждение ознакомления
+
+Обязательные инструкции: [ссылки]  
+Обучение пройдено: [дата]  
+Ознакомился: [человек]  
+Проверил: [человек]
+
+## 10. Пересмотр и закрытие
+
+Дата начала: [дата]  
+Дата пересмотра: [дата]  
+Условия закрытия/прекращения доступа: [условия]  
+Открытые риски: [список]  
+Согласования: [имена, роли, даты]
