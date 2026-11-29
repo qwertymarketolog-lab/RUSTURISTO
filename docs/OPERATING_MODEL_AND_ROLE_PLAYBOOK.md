@@ -195,12 +195,28 @@ No task is considered complete merely because a message was sent or a status was
 
 ## 7. Referral attribution and reward model — future gated design
 
-### Attribution
-- Each referral partner receives a unique partner ID and URL/code.
-- Store click/lead event ID, timestamp, campaign/source, consent state where relevant and attribution rule version.
+### Attribution and lead workflow
+1. Operations approves a referral partner and assigns a unique partner ID, URL/code and approved copy.
+2. A visitor follows the link; the platform records a minimal attribution event and attribution-rule version.
+3. If/when lawful inquiry capture is enabled, the visitor submits a request directly to RusTuristo with the required notice and lawful data-sharing basis. No contact details are sent to the referrer.
+4. The system creates a unique lead ID. Operations checks completeness, duplicate status, relevance to an active offer, geography and fraud/spam signals.
+5. A qualified inquiry is routed only to the named provider under the approved data-sharing arrangement. The provider confirms receipt and later reports the agreed status.
+6. Operations reconciles referral ID → lead ID → provider acknowledgement → outcome. Every status change has an actor, timestamp and reason.
+7. Disputes are decided using the published attribution rules and event evidence, not screenshots or memory alone.
+
+Attribution controls:
+- Store click/lead event ID, timestamp, campaign/source, consent state where relevant and attribution-rule version.
 - Define attribution window, duplicate handling, self-referrals, bot/spam filtering and dispute procedure before programme launch.
 - A referral record is not proof of a sale. A provider-confirmed conversion requires an auditable source and lawful data-sharing basis.
 - Never expose customer contact details to a referrer unless a separate lawful purpose and consent/notice permit it.
+- Until data and entity gates pass, test the workflow only with synthetic events; do not collect real traveller inquiries.
+
+### Illustrative money flow after approval
+- Customer pays the named provider directly for the provider's service.
+- Provider separately pays the registered RusTuristo operator for a documented platform/lead-generation service under an approved contract.
+- RusTuristo separately pays the referral publisher for a defined, accepted marketing/information distribution service under its own approved contract and tax-document flow.
+- These are separate service relationships, not an automatic division of the customer's booking payment. Do not deduct or forward a share of customer money.
+- If the actual arrangement gives the referrer authority to act for a principal, negotiate or conclude transactions, or earns a transaction commission, stop and obtain agency/intermediary and tax classification before use.
 
 ### Candidate reward structures — not yet approved
 A. Fixed amount for a validated, non-duplicate qualified introduction.
