@@ -1,66 +1,70 @@
-# Platform Requirements and Architecture Baseline
+# RusTuristo — Базовые требования и архитектура платформы
 
-Status: DRAFT / build baseline  
-Date: 2026-11-29  
-Target market: Russian Federation; pilot Sverdlovsk Oblast  
-Legal state: pre-incorporation; non-commercial preparation only
+Статус: ЧЕРНОВИК / основа разработки  
+Дата: 29.11.2026  
+Целевой рынок: Российская Федерация; пилот — Свердловская область  
+Правовой статус: подготовка до регистрации оператора; только некоммерческая деятельность
 
-## 1. Product surfaces
-### Website (first)
-- Responsive, mobile-first public site.
-- Canonical destination for provider profiles, offer details, current terms, editorial pages and legal notices.
-- Search-engine indexable public pages; no indexing of admin, partner, account or personal data.
-- PWA-ready manifest/service worker only after caching and data-security review.
+## 1. Поверхности продукта
+
+### Сайт (первый этап)
+- Адаптивный публичный сайт с приоритетом мобильных устройств.
+- Канонический источник профилей поставщиков, карточек предложений, действующих условий, редакционных страниц и юридических уведомлений.
+- Публичные страницы доступны поисковой индексации; административные, партнёрские, учётные и персональные данные не индексируются.
+- Манифест PWA и service worker включать только после проверки кэширования и безопасности данных.
 
 ### PWA
-- Installable web app for repeat visitors.
-- Offline access limited to explicitly public or user-authorised cached data.
-- No sensitive personal data in service-worker caches or push payloads.
+- Устанавливаемое веб-приложение для постоянных посетителей.
+- Автономный доступ ограничен явно публичными или разрешёнными пользователем кэшированными данными.
+- В кэше service worker и push-уведомлениях не должно быть чувствительных персональных данных.
 
-### Native mobile apps (later)
-- iOS and Android clients consume the same versioned backend API.
-- Build only after validated demand, retention evidence and store-policy review.
-- Permission requests must be contextual and minimal; no location, contacts, camera, photos or notifications permission without a clear feature need.
-- Store privacy labels, SDK disclosures, account deletion and support links must match actual data flows.
+### Нативные мобильные приложения (позже)
+- Приложения iOS и Android используют один и тот же версионируемый API серверной части.
+- Разрабатывать только после подтверждения спроса, данных об удержании пользователей и проверки правил магазинов приложений.
+- Запросы разрешений должны быть уместными и минимальными; не запрашивать геолокацию, контакты, камеру, фотографии или уведомления без ясной необходимости функции.
+- Сведения о конфиденциальности в магазинах, раскрытие SDK, удаление учётной записи и ссылки поддержки должны соответствовать реальным потокам данных.
 
-### Communities and messaging
-- Official social groups/channels for audience building, partner announcements, editorial content and support.
-- Canonical site links for offer facts and terms.
-- Named channel owner/moderators, escalation, anti-spam, impersonation and takedown procedures.
-- Do not collect passport, health or child data in comments, direct messages or public forms.
+### Сообщества и мессенджеры
+- Официальные группы/каналы в социальных сетях для развития аудитории, объявлений партнёров, редакционного контента и поддержки.
+- Ссылки на сайт как канонический источник фактов и условий предложений.
+- Назначенные владельцы каналов/модераторы, процедуры эскалации, борьбы со спамом, самозванством и снятия публикаций.
+- Не собирать паспортные, медицинские или детские данные в комментариях, личных сообщениях или публичных формах.
 
-### Partner and admin surfaces
-- Partner portal for legal identity, offers, evidence, availability updates and lead status.
-- Admin console for moderation, verification, complaints, advertising approvals and audit.
-- Strong tenant isolation: each partner sees only its own records and assigned leads.
+### Поверхности партнёров и администраторов
+- Кабинет партнёра для юридических сведений, предложений, подтверждений, обновлений доступности и статусов обращений.
+- Административная панель для модерации, проверки, жалоб, согласования рекламы и аудита.
+- Строгая изоляция арендаторов: каждый партнёр видит только собственные записи и назначенные ему обращения.
 
-## 2. Initial architecture
-- Frontend: TypeScript web client; framework choice confirmed in a separate technical ADR.
-- Backend: documented REST/JSON API, versioned and schema-validated.
-- Initial deployment: modular monolith with explicit domain modules; split services only when measurable scaling or isolation requires it.
-- Data: PostgreSQL; PostGIS when geo-search is implemented.
-- Maps: provider adapter; MapLibre/OSM-compatible architecture, with tile/data licence and attribution checks.
-- Files: private object storage with malware scanning, content-type/size limits and expiring access URLs.
-- Background work: queue abstraction for email, moderation tasks and integrations; no queue until a real async requirement exists.
-- Search: PostgreSQL full-text initially; dedicated search engine only after evidence.
-- Analytics: privacy-aware event schema and consent controls; avoid third-party trackers by default.
-- Integrations: adapter layer with secrets vault, retries, idempotency, timeouts, circuit breakers, webhook signature verification and audit logs.
+## 2. Начальная архитектура
 
-This is a technology direction, not a mandate to provision infrastructure before requirements and hosting/data-location review.
+- Клиентская часть: веб-приложение на TypeScript; выбор фреймворка фиксируется отдельным техническим ADR.
+- Серверная часть: документированный REST/JSON API с версиями и проверкой схем.
+- Первоначальное развёртывание: модульный монолит с явными предметными модулями; разделять на сервисы только при измеримой необходимости масштабирования или изоляции.
+- Данные: PostgreSQL; PostGIS при реализации геопоиска.
+- Карты: адаптер картографического поставщика; архитектура, совместимая с MapLibre/OSM, с проверкой лицензий тайлов/данных и указания источника.
+- Файлы: закрытое объектное хранилище с проверкой на вредоносное ПО, ограничениями типа/размера и временными ссылками доступа.
+- Фоновые задачи: абстракция очереди для почты, модерации и интеграций; не внедрять очередь, пока нет реальной асинхронной потребности.
+- Поиск: сначала полнотекстовый поиск PostgreSQL; отдельный поисковый движок — только при наличии оснований.
+- Аналитика: схема событий с учётом конфиденциальности и контроля согласий; по умолчанию избегать сторонних трекеров.
+- Интеграции: слой адаптеров с хранилищем секретов, повторами, идемпотентностью, тайм-аутами, автоматическими выключателями, проверкой подписей вебхуков и журналами аудита.
 
-## 3. Core domain entities
-- Provider — legal identity, type, registration evidence, contacts, verification status.
-- Offer — service description, category, location, included components, price basis, terms, provider, publication status.
-- OfferRoleMap — seller, performer, contracting party, payment recipient, receipt issuer, refund owner and legal-review status.
-- EvidenceRecord — source, issuer, evidence type, issue/expiry dates, scope, verification method, reviewer and immutable audit metadata.
-- InsuranceEvidence — policyholder, insured parties, insurer, policy period, territory, covered activity, limits, exclusions, evidence source and status.
-- Lead — minimal contact fields, offer, source, lawful basis, notice/consent version, routing state, timestamps and attribution evidence.
-- AdvertisingPlacement — format, advertiser, creative, destination, classification, contract, ERID, ORD, reporting state, start/end dates and billing basis.
-- Channel — website/app/community identity, owner, moderators, vendor and status.
-- ModerationCase, Complaint, AuditEvent, ConsentRecord, DataRequest.
+Это технологическое направление, а не требование разворачивать инфраструктуру до утверждения требований и проверки хостинга/места хранения данных.
 
-## 4. Status model — fail closed
-Suggested enums:
+## 3. Основные сущности предметной области
+
+- **Поставщик (Provider):** юридическая идентичность, тип, регистрационные подтверждения, контакты, статус проверки.
+- **Предложение (Offer):** описание услуги, категория, место, включённые компоненты, принцип формирования цены, условия, поставщик, статус публикации.
+- **Карта ролей предложения (OfferRoleMap):** продавец, исполнитель, сторона договора, получатель оплаты, выдавший чек, ответственный за возврат и статус правовой проверки.
+- **Запись подтверждения (EvidenceRecord):** источник, выдавшая сторона, тип подтверждения, даты выдачи/окончания, область действия, способ проверки, проверяющий и неизменяемые метаданные аудита.
+- **Подтверждение страхования (InsuranceEvidence):** страхователь, застрахованные лица, страховщик, срок действия полиса, территория, покрываемая деятельность, лимиты, исключения, источник подтверждения и статус.
+- **Обращение (Lead):** минимальные контактные поля, предложение, источник, правовое основание, версия уведомления/согласия, состояние передачи, временные метки и доказательства атрибуции.
+- **Рекламное размещение (AdvertisingPlacement):** формат, рекламодатель, материал, целевая страница, классификация, договор, ERID, ОРД, состояние отчётности, даты начала/окончания и основание расчёта.
+- **Канал (Channel):** идентичность сайта/приложения/сообщества, владелец, модераторы, поставщик и статус.
+- **Дело модерации, жалоба, событие аудита, запись согласия, запрос субъекта данных.**
+
+## 4. Модель статусов — отказ при неопределённости
+
+Предлагаемые перечисления:
 - ProviderStatus: DRAFT, SUBMITTED, IN_REVIEW, VERIFIED, REJECTED, SUSPENDED, EXPIRED.
 - OfferStatus: DRAFT, IN_REVIEW, APPROVED, PUBLISHED, PAUSED, REJECTED, EXPIRED.
 - EvidenceStatus: MISSING, PENDING, VERIFIED, EXPIRED, REJECTED, INCONCLUSIVE.
@@ -69,44 +73,48 @@ Suggested enums:
 - AdvertisingStatus: DRAFT, CLASSIFICATION_PENDING, LEGAL_REVIEW, READY, LIVE, PAUSED, EXPIRED, REJECTED.
 - IntegrationStatus: DISABLED, CONFIGURING, TESTING, APPROVED, DEGRADED, REVOKED.
 
-Rules:
-- UNKNOWN, MISSING, EXPIRED or INCONCLUSIVE never map to VERIFIED/READY.
-- VERIFIED_FOR_DEFINED_SCOPE applies only to named activity, geography, dates and insured parties.
-- No offer is published if provider identity, seller role, legal review, mandatory permits, material safety evidence or required insurance is unresolved.
-- No ad goes live if classification, advertiser identity, required ERID/marking, reporting owner or approvals are missing.
-- No lead is routed if data-sharing authority and notice/lawful-basis gates are unresolved.
-- Every state transition records actor, timestamp, reason and evidence reference.
+Правила:
+- НЕИЗВЕСТНО, ОТСУТСТВУЕТ, ПРОСРОЧЕНО или НЕОПРЕДЕЛЁННО никогда не превращается в ПРОВЕРЕНО/ГОТОВО.
+- VERIFIED_FOR_DEFINED_SCOPE относится только к указанной деятельности, географии, датам и застрахованным лицам.
+- Нельзя публиковать предложение, если не разрешены вопросы идентичности поставщика, роли продавца, правовой проверки, обязательных разрешений, существенных подтверждений безопасности или необходимого страхования.
+- Нельзя запускать рекламу, если отсутствуют классификация, сведения о рекламодателе, обязательные ERID/маркировка, ответственный за отчётность или согласования.
+- Нельзя передавать обращение, если не подтверждены полномочия на передачу данных, уведомление и правовое основание.
+- Каждый переход статуса записывает участника, время, причину и ссылку на подтверждение.
 
-## 5. Security and privacy baseline
-- Data minimisation and purpose limitation; collect no data “just in case”.
-- Separate public provider data from personal contacts and customer lead data.
-- Role-based access, least privilege, MFA for privileged accounts, tenant isolation.
-- TLS; encryption at rest where supported; secrets never in source control.
-- Rate limiting, bot/abuse protection, CSRF/XSS/SQLi protections and secure headers.
-- Dependency, secret and vulnerability scanning; code review; staging; backups and restore tests.
-- Audit logs for privileged actions, offer changes, evidence decisions and lead exports.
-- Retention and deletion schedules; data-subject request workflow.
-- No real child, health, passport, payment-card or precise-location data in development fixtures.
-- Hosting and primary personal-data databases for Russian users must be assessed against applicable Russian localisation law before collection.
+## 5. Базовые требования безопасности и конфиденциальности
 
-## 6. Quality attributes
-- Performance: define Core Web Vitals and API latency budgets before public beta; monitor real-user and synthetic metrics.
-- Accessibility: target WCAG 2.2 AA as an engineering benchmark; verify applicable Russian GOST and legal requirements separately.
-- Reliability: health checks, error budgets, backups, tested restore and rollback.
-- SEO: canonical URLs, structured metadata, sitemap/robots policy and indexation controls.
-- Compatibility: current supported mobile browsers; progressive enhancement.
-- Localization: Russian first; explicit currency, locale and time zone; no implicit currency conversions.
-- Data portability: export provider and offer records in documented formats.
-- Maintainability: lint/type checks, unit/integration/e2e tests, API contract tests and migration rollback plan.
+- Минимизация данных и ограничение целью; не собирать данные «на всякий случай».
+- Отделять публичные сведения о поставщике от личных контактов и данных обращений клиентов.
+- Доступ на основе ролей, минимальные полномочия, MFA для привилегированных учётных записей, изоляция партнёров.
+- TLS; шифрование при хранении, где поддерживается; секреты никогда не хранить в исходном коде.
+- Ограничение частоты запросов, защита от ботов/злоупотреблений, меры против CSRF/XSS/SQLi и безопасные заголовки.
+- Сканирование зависимостей, секретов и уязвимостей; проверка кода; тестовая среда; резервное копирование и проверка восстановления.
+- Журналы аудита привилегированных действий, изменений предложений, решений по подтверждениям и выгрузок обращений.
+- Графики хранения и удаления; процесс обработки запросов субъектов данных.
+- Никаких реальных детских, медицинских, паспортных, платёжных карточных данных или точной геолокации в тестовых наборах разработки.
+- До сбора данных проверить требования российского законодательства о локализации основных баз персональных данных пользователей из России.
 
-## 7. Non-functional acceptance gates
-- No unresolved critical/high security vulnerabilities at release.
-- Tenant isolation tests pass.
-- Accessibility keyboard and screen-reader smoke tests pass.
-- Privacy/data-flow inventory and retention schedule approved.
-- Backup restore exercise completed.
-- Monitoring, incident owner and rollback procedure documented.
-- Legal and advertising claims reviewed for the exact release scope.
+## 6. Атрибуты качества
 
-## 8. Explicit non-goals for initial build
-No checkout, customer funds, split settlement, travel-agent transaction, tour-operator product, transport dispatch, child group booking, medical service claims, automated insurance verification or unreviewed ad network SDK.
+- Производительность: определить целевые Core Web Vitals и бюджеты задержки API до публичной беты; отслеживать реальные и синтетические показатели.
+- Доступность: WCAG 2.2 AA как инженерный ориентир; отдельно проверить применимые российские ГОСТ и законодательные требования.
+- Надёжность: проверки работоспособности, бюджеты ошибок, резервные копии, проверенное восстановление и откат.
+- SEO: канонические URL, структурированные метаданные, карта сайта/правила robots и контроль индексации.
+- Совместимость: актуальные поддерживаемые мобильные браузеры; прогрессивное улучшение.
+- Локализация: сначала русский язык; явные валюта, локаль и часовой пояс; никаких неявных конвертаций валют.
+- Переносимость данных: экспорт записей поставщиков и предложений в документированных форматах.
+- Сопровождаемость: lint/type-проверки, модульные/интеграционные/e2e-тесты, проверки контрактов API и план отката миграций.
+
+## 7. Критерии нефункциональной приёмки
+
+- На выпуске нет неустранённых критических/высоких уязвимостей безопасности.
+- Пройдены тесты изоляции партнёров.
+- Пройдены базовые проверки доступности с клавиатуры и программами чтения с экрана.
+- Утверждены инвентаризация конфиденциальности/потоков данных и график хранения.
+- Проведено упражнение восстановления резервной копии.
+- Документированы мониторинг, ответственный за инциденты и процедура отката.
+- Правовые и рекламные утверждения проверены для точного объёма выпуска.
+
+## 8. Явные исключения начальной разработки
+
+Нет оформления заказа, денег клиентов, разделения расчётов, агентских сделок, туристического продукта туроператора, диспетчеризации транспорта, бронирования детских групп, заявлений о медицинских услугах, автоматической проверки страхования или неподтверждённых SDK рекламных сетей.
