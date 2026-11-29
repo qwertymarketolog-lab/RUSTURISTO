@@ -1,54 +1,60 @@
-# Standards and Compliance Register
+# RusTuristo — Реестр стандартов и соответствия требованиям
 
-Status: DRAFT / engineering control register  
-Date: 2026-11-29  
-Purpose: build quality into RusTuristo from the start without falsely claiming certification or legal compliance.
+Статус: ЧЕРНОВИК / инженерный реестр контроля  
+Дата: 29.11.2026  
+Назначение: закладывать качество RusTuristo с самого начала, не заявляя без оснований о сертификации или полном соответствии требованиям.
 
-## 1. Mandatory law vs voluntary engineering benchmarks
-Each requirement must be tagged:
-- LEGAL — binding law/regulation for the actual entity, activity, data and channel.
-- CONTRACTUAL — required by provider, app store, payment partner, cloud vendor or other contract.
-- VOLUNTARY — engineering benchmark adopted by the project.
-- CONDITIONAL — applies only if a legal/technical classification gate says so.
+## 1. Обязательное право и добровольные инженерные ориентиры
 
-A standard's existence does not prove it applies to RusTuristo. A voluntary target is not a certification.
+Каждое требование должно иметь метку:
+- **ПРАВОВОЕ** — обязательный закон/нормативный акт для фактического юридического лица, деятельности, данных и канала.
+- **ДОГОВОРНОЕ** — требование поставщика, магазина приложений, платёжного партнёра, облачного поставщика или иного договора.
+- **ДОБРОВОЛЬНОЕ** — инженерный ориентир, принятый проектом.
+- **УСЛОВНОЕ** — применяется только если это следует из правовой/технической классификации.
 
-## 2. Russian legal domains to map before production
-- Personal data: Federal Law 152-FZ, localisation, operator notification, lawful basis, processor arrangements, data-subject rights, security and cross-border transfer review.
-- Information and internet services: Federal Law 149-FZ and applicable rules for the actual service and platform role.
-- Advertising: Federal Law 38-FZ, Articles 18.1/18.2, current identifier requirements, ORD/ERIR reporting, restricted content/resources and direct marketing.
-- Tourism: Federal Law 132-FZ; actual provider/agent/operator classification and registry/financial-security duties.
-- Consumer protection: Federal Law 2300-1 and e-commerce/disclosure obligations applicable to the actual contracting model.
-- Cash register: Federal Law 54-FZ, only once a payment flow is designed; seller, agent, receipt issuer and payment recipient must be mapped.
-- Copyright and content: rights to photographs, maps, descriptions, reviews, logos and user-generated content.
-- Children: child data, advertising, safeguarding, parental consent, transport and excursion-specific requirements before any child-focused service.
-- Accessibility, information security, app distribution, electronic signatures and records: applicability must be assessed for each feature and business model.
+Наличие стандарта не доказывает, что он применим к RusTuristo. Добровольная цель не является сертификацией.
 
-## 3. Engineering benchmarks
-Adopt as design targets, subject to version review:
-- OWASP ASVS for web application security requirements.
-- OWASP API Security Top 10 for API threat coverage.
-- OWASP MASVS for native mobile app security before mobile release.
-- WCAG 2.2 AA as an accessibility engineering target; separately map relevant Russian GOST and statutory requirements.
-- ISO/IEC 27001 concepts for information-security management; no certification claim unless independently certified.
-- ISO 22301 concepts for continuity and recovery planning as the service matures.
-- OpenAPI for API contract documentation and automated compatibility checks.
-- Semantic versioning and migration discipline for public APIs and data schemas.
+## 2. Области российского права, подлежащие оценке до производственного запуска
 
-## 4. Personal-data system security
-Before production personal-data processing, identify the operator and system boundaries, data categories, threat model and required protection level. Assess applicable Government Decree No. 1119 and FSTEC Order No. 21 (and current amendments) with a qualified Russian information-security specialist. Do not assign a security class or declare compliance by guesswork.
+- **Персональные данные:** 152-ФЗ, локализация, уведомление оператора, правовое основание, отношения с обработчиками, права субъектов данных, безопасность и трансграничная передача.
+- **Информация и интернет-сервисы:** 149-ФЗ и применимые правила для фактического сервиса и роли платформы.
+- **Реклама:** 38-ФЗ, статьи 18.1/18.2, действующие требования к идентификаторам, отчётность ОРД/ЕРИР, ограниченный контент/ресурсы и прямой маркетинг.
+- **Туризм:** 132-ФЗ; классификация фактической роли поставщика/турагента/туроператора и обязанности по реестру/финансовому обеспечению.
+- **Защита прав потребителей:** 2300-1 и обязательства электронной торговли/раскрытия информации для фактической договорной модели.
+- **Контрольно-кассовая техника:** 54-ФЗ — после проектирования платёжного потока; необходимо определить продавца, агента, лицо, выдающее чек, и получателя оплаты.
+- **Авторское право и контент:** права на фотографии, карты, описания, отзывы, логотипы и пользовательский контент.
+- **Дети:** данные детей, реклама, защита, согласие родителей, транспорт и специальные требования к экскурсиям до включения услуг для детей.
+- **Доступность, информационная безопасность, распространение приложений, электронная подпись и документы:** применимость оценивается отдельно для каждой функции и бизнес-модели.
 
-## 5. Release evidence
-Every production release should retain:
-- requirement-to-test traceability;
-- dependency and vulnerability scan results;
-- code review and deployment approval;
-- privacy/data-flow and vendor inventory;
-- accessibility smoke-test evidence;
-- backup/restore and rollback evidence;
-- advertising/legal review for campaign features;
-- incident owner and operational runbook;
-- exact release commit, environment and artifact.
+## 3. Инженерные ориентиры
 
-## 6. Claims policy
-Never say “fully compliant”, “certified”, “secure by design”, “all providers insured” or “verified” without scope-specific evidence. Record the standard/version, assessed scope, reviewer, date, findings and remediation status. Unknown remains UNKNOWN.
+Использовать как проектные цели с проверкой актуальных версий:
+- OWASP ASVS — требования к безопасности веб-приложений.
+- OWASP API Security Top 10 — охват угроз API.
+- OWASP MASVS — безопасность нативных мобильных приложений до их выпуска.
+- WCAG 2.2 AA — инженерная цель доступности; отдельно определить применимые российские ГОСТ и обязательные требования.
+- Концепции ISO/IEC 27001 — управление информационной безопасностью; не заявлять о сертификации без независимой сертификации.
+- Концепции ISO 22301 — непрерывность и восстановление по мере развития сервиса.
+- OpenAPI — документирование контрактов API и автоматические проверки совместимости.
+- Семантическое версионирование и дисциплина миграций для публичных API и схем данных.
+
+## 4. Безопасность систем персональных данных
+
+До производственной обработки персональных данных определить оператора и границы системы, категории данных, модель угроз и требуемый уровень защищённости. Оценить применимость ПП РФ №1119 и приказа ФСТЭК №21 (с учётом актуальных изменений) с квалифицированным российским специалистом по информационной безопасности. Не присваивать класс защищённости и не заявлять о соответствии наугад.
+
+## 5. Доказательства готовности каждого выпуска
+
+Для каждого производственного выпуска сохранять:
+- прослеживаемость требований до тестов;
+- результаты сканирования зависимостей и уязвимостей;
+- проверку кода и согласование развёртывания;
+- инвентаризацию конфиденциальности/потоков данных и поставщиков;
+- доказательства базовой проверки доступности;
+- доказательства резервного копирования/восстановления и отката;
+- правовую/рекламную проверку рекламных функций;
+- ответственного за инциденты и рабочую инструкцию;
+- точный коммит выпуска, среду и артефакт.
+
+## 6. Политика заявлений
+
+Не заявлять «полностью соответствует требованиям», «сертифицировано», «безопасно по умолчанию», «все поставщики застрахованы» или «проверено» без доказательств для конкретного объёма. Записывать стандарт/версию, оценённый объём, проверяющего, дату, выводы и статус устранения замечаний. Неизвестное остаётся НЕИЗВЕСТНЫМ.
