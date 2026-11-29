@@ -1,59 +1,80 @@
 # Financial and Payment Model
 
-Status: DRAFT — accountant, tax adviser, acquiring bank and counsel review required.
+Status: DRAFT — accountant, tax adviser, acquiring bank and counsel review required.  
+Jurisdiction: Russian Federation. Pilot: Sverdlovsk Oblast. Commercial architecture: hybrid.
 
-## 1. MVP money flow
-Preferred initial flow:
-- Customer contracts with and pays the named service provider directly.
-- Provider issues the legally required receipt/document for the service.
-- RusTuristo invoices the provider for a separately documented advertising, lead-generation or platform service under a written agreement, if the agreed conversion event occurs.
+## 1. Approved MVP money flow — partner is seller
+- Customer submits an inquiry through RusTuristo.
+- Named provider confirms availability and final terms directly with customer.
+- Customer contracts with and pays the provider directly.
+- Provider issues the legally required fiscal receipt/document for its service.
+- RusTuristo invoices the provider for a separately documented platform, advertising, SaaS or lead-generation service, if the agreed contractual trigger is met.
+- No customer funds pass through RusTuristo; no deposits, wallets, pooling, split settlements, payment links in the platform's name or refunds on behalf of providers.
 
-Do not route customer funds through the platform in MVP. Do not hold deposits, split payments, create a wallet or promise refunds on behalf of a provider.
+This is the approved default for the Sverdlovsk Oblast pilot, subject to legal review of the actual customer journey and offer.
 
-## 2. Possible future models
-A. Qualified lead fee — fixed fee per accepted/valid lead.
-B. Success fee — percentage or fixed amount for a completed sale, supported by attribution and reconciliation.
-C. SaaS subscription — provider pays for software tools.
-D. Agent model — only after written legal classification, agency contract, tax/accounting design and correct cash-register implementation.
-E. Marketplace acquiring/split settlement — only after provider onboarding, bank approval, KKT/receipt roles, refunds, chargebacks and settlement reconciliation are designed.
+## 2. Hybrid revenue modes — separate contracts and gates
+| Mode | Revenue source | Customer money handled by RusTuristo? | Status |
+|---|---|---:|---|
+| A. Lead generation | Fixed qualified-lead fee or agreed success fee from provider | No | MVP candidate; contract and attribution rules required |
+| B. Partner platform services | SaaS subscription, listing or advertising fee | No | After entity, tax, invoicing and ad disclosures are configured |
+| C. Disclosed agency / travel-agent | Commission under agency agreement | Potentially, depending on payment design | DISABLED pending legal classification, registry, contract, KKT and tax review |
+| D. Platform seller / tour operator | Sale of own service or tourist product | Yes / potentially | OUT OF MVP; separate approval and statutory readiness required |
 
-## 3. Cash register and receipts
-Before enabling online payment, decide:
-- who is the seller and recipient of funds;
-- who applies KKT and issues the receipt;
-- whether the platform acts in its own name or on behalf of a principal;
-- which supplier details and agent attributes must appear on receipts;
-- how refunds, partial refunds, cancellations and chargebacks are processed;
-- who handles customer support and fiscal-document corrections.
+“Hybrid” does not mean one transaction can obscure who sells, performs, receives payment or bears refund obligations. The role must be explicit for every offer and transaction.
 
-A payment provider does not automatically take over the merchant's legal KKT obligations.
+## 3. Partner fee design
+Before charging a partner, record:
+- legal name, INN/OGRNIP/OGRN and authorised signatory;
+- exact service supplied by RusTuristo;
+- fee basis: fixed subscription, published placement, accepted qualified lead or success fee;
+- objective definition of a qualified lead and duplicate/invalid lead treatment;
+- attribution window and evidence source for success fees;
+- invoice/act/document workflow and payment due date;
+- VAT/tax status and tax treatment confirmed by accountant;
+- cancellation, dispute and adjustment rules;
+- advertising labelling and placement disclosure where relevant.
 
-## 4. MVP unit economics
-Track per lead and per completed booking:
-- qualified leads;
+Do not recognise platform revenue solely because a customer opened a listing or submitted an unqualified form. Recognise revenue according to the signed contract and applicable accounting/tax rules.
+
+## 4. Future agency and customer-payment modes — hard gate
+Before enabling any agent or payment feature, obtain written review covering:
+- exact legal classification under Federal Law 132-FZ and other applicable law;
+- whether activity requires travel-agent/tour-operator registry entry or other status;
+- disclosed principal, authority, scope of agency and customer-facing disclosures;
+- seller/recipient of funds and legal role of each payment intermediary;
+- KKT user, receipt issuer, required agent and supplier attributes, including supplier identity/INN where applicable;
+- tax recognition of principal and agent revenue;
+- settlement reconciliation, refunds, partial refunds, cancellations, chargebacks and complaints;
+- bank/acquirer approval and payment-provider contract;
+- customer support ownership and evidence/audit trail.
+
+A payment provider or agent does not automatically remove supplier or agent statutory KKT duties. Receipt configuration must be tested against the actual contract and payment flow.
+
+## 5. Unit economics
+Track per lead and per completed provider-reported booking:
+- qualified leads and duplicate/invalid rate;
 - provider acceptance rate;
-- conversion to paid service (reported by provider);
+- conversion to paid service (provider-confirmed);
 - gross booking value (informational only in MVP);
-- platform revenue;
-- payment/acquiring cost (future);
-- refunds/cancellations;
-- customer acquisition cost;
-- contribution margin;
-- partner payout/commission payable;
-- support and verification cost.
+- platform revenue by fee type;
+- acquisition cost;
+- variable moderation, verification and support cost;
+- refunds/cancellations and chargebacks only where borne by platform;
+- contribution margin and collection delay.
 
-Formula:
-Contribution margin = platform revenue - variable acquisition cost - payment fees borne by platform - variable support/verification cost - refunds/chargebacks borne by platform.
+Contribution margin = recognised platform revenue − variable acquisition cost − variable moderation/verification/support cost − payment fees borne by platform − refunds/chargebacks borne by platform.
 
-## 5. Financial controls
-- Separate business bank account from personal funds.
-- No cash pooling or use of customer money for operating expenses.
-- Written price/commission schedule per partner.
-- Monthly partner reconciliation and signed/accepted acts where appropriate.
-- Numbered order/lead IDs and audit trail.
-- Refund reserve only if platform later becomes responsible for refunds.
-- No revenue recognition based solely on inquiry submission.
-- Maintain tax and accounting records in the legal entity's accounting system.
+Gross booking value is not RusTuristo revenue.
 
-## 6. Zero-capital operating rule
-The “no own capital” principle means no inventory, transport fleet or advance purchase of tour capacity. It does not mean zero legal/accounting, insurance, hosting, marketing or support costs. The MVP should minimize fixed costs and validate demand before paid integrations.
+## 6. Financial controls
+- Operate through a legally identified business entity/IP; do not mix business and personal funds.
+- No customer funds accepted in MVP.
+- Maintain numbered lead IDs and immutable attribution history.
+- Reconcile partner lead reports and success-fee statements monthly.
+- Issue invoices/acts and maintain accounting records under the selected entity's tax regime.
+- Do not promise guaranteed bookings or guaranteed partner revenue.
+- No customer-money handling until the separate payment gate is approved.
+
+## 7. Cost and capital policy
+“No own capital” means no owned inventory, transport fleet or advance purchase of tour capacity. It does not mean zero operating costs. Budget for legal/accounting review, data protection, hosting, moderation, verification, insurance appropriate to the platform's own activities and customer support. Validate demand before paid integrations.
