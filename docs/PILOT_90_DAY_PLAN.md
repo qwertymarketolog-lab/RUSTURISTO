@@ -1,315 +1,316 @@
-# RusTuristo — 90-Day Pilot Plan
+# RusTuristo — План пилота на 90 дней
 
-Status: APPROVED SCOPE AND BUDGET CEILING — execution clock not started; not authorization for commercial operations
-Version: 1.0
-Date: 2026-11-29
-Jurisdiction: Russian Federation
-Pilot geography: Sverdlovsk Oblast
-Operating state: pre-incorporation / non-commercial preparation
-Planning horizon: 90 days from formal start approval
+Статус: ОБЪЁМ И БЮДЖЕТ УТВЕРЖДЕНЫ — отсчёт не начат; документ не разрешает коммерческую деятельность  
+Версия: 1.0  
+Дата: 29.11.2026  
+Юрисдикция: Российская Федерация  
+География пилота: Свердловская область  
+Режим работы: подготовка до регистрации оператора / некоммерческий этап  
+Горизонт планирования: 90 дней с даты отдельного официального допуска к старту
 
-## 1. Executive objective
+## 1. Цель
 
-In 90 days, determine whether RusTuristo has:
-1. a focused first product wedge;
-2. a credible, sufficiently diverse provider network;
-3. evidence of customer demand;
-4. a low-cost operating process with named owners;
-5. a technically demonstrable website/catalogue prototype;
-6. a reviewed legal, tax, privacy and safety path to a lawful commercial pilot;
-7. a realistic unit-economics hypothesis and an explicit go / revise / stop decision.
+За 90 дней определить, есть ли у RusTuristo:
 
-This is a validation and readiness pilot, not a commercial launch. The company/operator has not yet been registered. No booking, payment, commission, paid listing, paid lead routing, paid advertising, production traveller-data collection or binding commercial promise is permitted under this plan.
+1. востребованная продуктовая концепция;
+2. достаточно разнообразная и достоверная сеть поставщиков;
+3. подтверждения пользовательского спроса;
+4. недорогой рабочий процесс с назначенными ответственными;
+5. демонстрируемый прототип сайта и каталога;
+6. проверенный правовой, налоговый, информационный и безопасностный путь к законному коммерческому пилоту;
+7. реалистичная гипотеза экономики и обоснованное решение ПРОДОЛЖАТЬ / ИЗМЕНИТЬ / ОСТАНОВИТЬ.
 
-## 2. Approved pilot scope and boundaries
+Это пилот проверки гипотез и готовности, а не коммерческий запуск. Оператор ещё не зарегистрирован. План не разрешает бронирования, платежи, комиссии, платные размещения, платную передачу обращений, платную рекламу, сбор реальных данных путешественников или обязательные коммерческие обещания.
 
-### Approved pilot direction
-A broad discovery catalogue of travel and leisure opportunities across Sverdlovsk Oblast. The purpose is to validate category coverage, findability, provider willingness to participate and user navigation — not to build a full booking marketplace in 90 days.
+## 2. Утверждённое направление и границы
 
-Initial catalogue categories:
-- attractions, landmarks, museums and cultural venues;
-- excursions, local guides and organised experiences;
-- industrial and production visits;
-- accommodation, recreation bases and camping;
-- nature, outdoor activities and seasonal destinations;
-- wellness, spa and recreation services, without medical/treatment claims;
-- local events and family-friendly places as informational listings only, without child-group operations;
-- food and hospitality venues where relevant to a trip.
+### Направление пилота
 
-Transport may be shown only as a separately identified third-party information/resource category if legally reviewed; RusTuristo does not arrange, sell, bundle or resell transport in this pilot.
+Широкий каталог путешествий и отдыха по Свердловской области. Цель — проверить охват категорий, удобство поиска, готовность поставщиков участвовать и понятность навигации. За 90 дней не требуется создавать полноценную площадку бронирования.
 
-Why this scope:
-- It tests the central RusTuristo value proposition as a regional travel discovery platform rather than prematurely narrowing the product to one niche.
-- Category breadth is tested through a controlled regional sample, not exhaustive coverage.
-- It allows the team to learn which categories have usable supply, verifiable facts and user interest before prioritising transactions.
+Начальные категории каталога:
+- достопримечательности, памятники, музеи и культурные площадки;
+- экскурсии, местные гиды и организованные впечатления;
+- промышленные и производственные посещения;
+- размещение, базы отдыха и кемпинги;
+- природа, активный отдых и сезонные направления;
+- wellness, SPA и рекреационные услуги без медицинских обещаний;
+- местные события и семейные места — только информационные карточки, без организации детских групп;
+- питание и гостеприимство, если это полезно для планирования поездки.
 
-### Included in the 90-day validation scope
-- Map a balanced sample of public providers and places across the categories above.
-- Record source, verification date, permission status, category, geography, seasonality and missing evidence for every candidate listing.
-- Conduct non-binding provider and potential-user discovery interviews across several trip intents.
-- Collect public facts and non-sensitive provider information with permission.
-- Prepare a synthetic-data catalogue and clickable website/map prototype with category filters and transparent listing statuses.
-- Define provider intake, content review, referral attribution (simulation only) and complaint-routing workflows.
-- Prepare legal/tax/privacy/safety questions and obtain bounded professional reviews where affordable.
-- Compare category-level demand, supply readiness, acquisition effort and indicative economics.
+Транспорт можно показывать только как отдельную информационную категорию сторонних ресурсов после правовой проверки. RusTuristo в пилоте не организует, не продаёт, не объединяет в пакет и не перепродаёт транспорт.
 
-### Scope control
-Broad catalogue does not mean every category must be fully populated or commercially enabled. Target a representative regional sample and use evidence to select the first one or two categories for a later commercial pilot. No category receives a VERIFIED or bookable status merely because a public webpage exists.
+Широкий каталог не означает полного покрытия всех категорий. Проверяется представительная выборка по региону; по результатам выбираются одна-две наиболее перспективные категории для возможного будущего коммерческого пилота. Наличие публичной страницы само по себе не делает карточку проверенной или доступной для бронирования.
 
-### Explicitly out of scope
-- Child-group booking or child-targeted operational programmes.
-- Transport provision or transport resale by RusTuristo.
-- Medical treatment/diagnosis claims and licensed medical services.
-- Package tours or combined services that may trigger tour-operator obligations.
-- Taking customer money, holding funds, split settlement, refunds or payment processing.
-- Paid referral rewards, agency commission, paid listings, subscriptions, lead fees or paid advertising.
-- Production passport, health, child or other sensitive traveller data.
-- Native mobile apps, complex AI itinerary generation and microservices.
+### Входит в пилот
 
-Any expansion beyond this scope requires a separate decision and review.
+- Составить сбалансированную выборку публичных поставщиков и мест по перечисленным категориям.
+- Для каждой кандидатной карточки записать источник, дату проверки, основание публикации/разрешение, категорию, географию, сезонность и недостающие подтверждения.
+- Провести необязывающие исследовательские интервью с поставщиками и потенциальными пользователями по разным сценариям поездок.
+- Собирать общедоступные факты и несекретную информацию о поставщиках с необходимым разрешением.
+- Подготовить каталог на синтетических данных и интерактивный прототип сайта/карты с фильтрами категорий и прозрачными статусами карточек.
+- Описать приём сведений от поставщика, проверку контента, условную атрибуцию обращений (только моделирование) и обработку жалоб.
+- Сформировать вопросы для правовой, налоговой, информационной и безопасностной проверки; при наличии бюджета получить ограниченные по объёму заключения специалистов.
+- Сравнить категории по спросу, готовности предложения, трудозатратам привлечения и ориентировочной экономике.
 
-## 3. Lean team and weekly capacity
+### Явно исключено
 
-Do not hire a department. Start with role ownership, not job titles. One person may hold multiple roles, but each work item must have one responsible executor and one accountable owner.
+- Бронирование детских групп и операционные программы, ориентированные на детей.
+- Предоставление или перепродажа транспорта RusTuristo.
+- Заявления о медицинском лечении, диагностике и результатах лечения.
+- Пакетные туры или объединённые услуги, способные повлечь обязанности туроператора.
+- Приём денег клиентов, хранение средств, разделение платежей, возвраты и обработка платежей.
+- Вознаграждения за рекомендации, агентские комиссии, платные карточки, подписки, плата за обращения и платная реклама.
+- Производственные данные паспортов, здоровья, детей и иные чувствительные данные путешественников.
+- Нативные мобильные приложения, сложная автоматическая генерация маршрутов с помощью ИИ и микросервисная архитектура.
 
-| Role | Initial capacity assumption | Accountabilities |
+Любое расширение границ требует отдельного решения и проверки.
+
+## 3. Минимальная команда и недельная загрузка
+
+Не создавать отделы и не нанимать людей заранее. Сначала назначаются роли, а не должности. Один человек может выполнять несколько ролей, но у каждой задачи должны быть один исполнитель и один ответственный за результат.
+
+| Роль | Начальная загрузка | Ответственность |
 |---|---:|---|
-| Founder / Product Owner | 4–6 h/week | Scope, decisions, budget, priorities, acceptance, gate decisions |
-| Operations & Partner Manager | 8–12 h/week | Provider pipeline, interviews, records, handoffs, weekly dashboard |
-| Provider Acquisition / Regional Coordinator | 4–8 h/week, variable | Prospect research, introductions, provider fact collection |
-| Product / Technology Lead | 6–10 h/week, fractional | Prototype architecture, catalogue, synthetic workflows, test evidence |
-| Content & Research Editor | 3–5 h/week, optional | Public facts, interview synthesis, content drafts |
-| Legal / Tax / Accounting specialists | 2–6 h per review package | Bounded written review, not day-to-day staff |
-| Safety reviewer | Only for relevant offer review | Scope-specific risk questions; no blanket certification |
+| Основатель / владелец продукта | 4–6 ч/нед. | Объём, решения, бюджет, приоритеты, приёмка и контрольные этапы |
+| Руководитель операций и партнёрской сети | 8–12 ч/нед. | Воронка поставщиков, интервью, реестры, передача задач, недельная сводка |
+| Специалист по привлечению поставщиков / региональный координатор | 4–8 ч/нед., переменно | Поиск кандидатов, знакомства, сбор фактов о поставщиках |
+| Руководитель продукта / технологий | 6–10 ч/нед., частичная занятость | Архитектура прототипа, каталог, синтетические сценарии, проверка |
+| Редактор контента и исследований | 3–5 ч/нед., при необходимости | Публичные факты, синтез интервью, черновики контента |
+| Юрист / налоговый консультант / бухгалтер | 2–6 ч на пакет проверки | Ограниченная письменная проверка, не постоянная работа в команде |
+| Специалист по безопасности | Только для соответствующих предложений | Проверка рисков конкретной активности, без универсальной сертификации |
 
-The same person can perform Operations and Provider Acquisition during the first month. Do not engage a paid specialist until the task, deliverable, budget and acceptance criteria are approved.
+В первый месяц один человек может совмещать операции и привлечение поставщиков. Не привлекать платного специалиста, пока не утверждены задача, результат, бюджет и критерии приёмки.
 
-## 4. 90-day phases
+## 4. Этапы 90-дневного пилота
 
-### Phase 0 — Days 1–7: mobilise and freeze scope
+### Этап 0 — дни 1–7: подготовка и фиксация объёма
 
-**Objective:** make the pilot executable without premature commitments.
+**Цель:** подготовить исполнимый пилот без преждевременных обязательств.
 
-Tasks:
-1. Founder approves the pilot wedge, exclusions, 90-day budget ceiling and stop conditions.
-2. Appoint interim owners for Product, Operations, Technology and legal/tax coordination.
-3. Create one task board and a single partner CRM/register with unique IDs.
-4. Create interview scripts, provider intake draft, offer fact sheet and role cards.
-5. Create a risk register with legal, tax, privacy, child-safety, transport, insurance and advertising categories.
-6. Define what counts as a qualified provider prospect and a qualified demand signal.
-7. Confirm that all prototype data is synthetic or public/non-personal and that no real traveller inquiry form is enabled.
+Задачи:
+1. Основатель утверждает направление пилота, исключения, бюджетный потолок и условия остановки.
+2. Назначаются временные ответственные за продукт, операции, технологии и правовую/налоговую координацию.
+3. Создаются единая рабочая доска задач и единый реестр партнёров с уникальными идентификаторами.
+4. Готовятся сценарии интервью, черновик анкеты поставщика, карточка фактов о предложении и карточки ролей.
+5. Создаётся реестр рисков: право, налоги, персональные данные, безопасность детей, транспорт, страхование и реклама.
+6. Определяются критерии подходящего поставщика и подтверждённого сигнала спроса.
+7. Подтверждается, что данные прототипа синтетические или публичные/неперсональные и форма реального запроса путешественника не включена.
 
-**Owner:** Founder / Product Owner.
-**Execution:** Operations Manager, Technology Lead.
-**Deliverables:** approved scope, owner list, task board, CRM schema, interview scripts, risk register, first budget ledger.
-**Acceptance:** every workstream has an owner, deliverable, due date and acceptance criteria; no commercial activity is enabled.
+**Ответственный:** основатель / владелец продукта.  
+**Исполнение:** руководитель операций, руководитель технологий.  
+**Результаты:** утверждённый объём, список ответственных, рабочая доска, схема реестра, сценарии интервью, реестр рисков, первичный бюджетный журнал.  
+**Приёмка:** у каждого направления есть ответственный, результат, срок и критерии приёмки; коммерческая деятельность не включена.
 
-### Phase 1 — Days 8–30: map the regional landscape and discover demand
+### Этап 1 — дни 8–30: карта региона и исследование спроса
 
-**Objective:** test whether a broad regional travel catalogue can be populated with sufficiently reliable information and whether users have repeated discovery problems.
+**Цель:** проверить, можно ли наполнить широкий региональный каталог достаточно надёжными сведениями и есть ли у пользователей повторяющиеся проблемы поиска.
 
-Supply and catalogue research:
-- Build a candidate list of at least 30 places/providers across at least 5 intended categories.
-- Prioritise a representative mix across locations and trip intents; do not overconcentrate on one city or one supplier type.
-- Document 15 provider/venue discovery conversations where contact is possible and relevant.
-- Target 8 non-binding expressions of interest across at least 3 categories.
-- Create 10 structured listing records with source, check date, permission/public-source basis, category, geography, seasonality, contact role where appropriate, and missing-evidence flags.
-- Do not describe a public listing as a partnership, verified offer, current availability or booking option.
+Исследование поставщиков и каталога:
+- Составить список не менее 30 мест/поставщиков как минимум в 5 категориях.
+- Обеспечить представительство разных территорий и сценариев поездки; не концентрироваться на одном городе или типе поставщика.
+- Задокументировать 15 исследовательских разговоров с поставщиками/площадками, если контакт возможен и уместен.
+- Получить целевой показатель 8 необязывающих выражений заинтересованности минимум в 3 категориях.
+- Создать 10 структурированных карточек с источником, датой проверки, основанием публикации/разрешением, категорией, географией, сезонностью, ролью контактного лица при необходимости и отметками недостающих подтверждений.
+- Не называть публичную карточку партнёрством, проверенным предложением, текущей доступностью или возможностью бронирования.
 
-Demand work:
-- Conduct at least 20 discovery interviews with adults across at least 3 trip intents (e.g. weekend recreation, excursions/culture, nature/outdoor, accommodation-based trips, industrial visits).
-- Ask about past behaviour, current search methods, planning friction, destination choice, travel radius, group composition, decision-maker, indicative budget and what makes information trustworthy.
-- Do not collect passport, health, child or unnecessary contact data.
-- Do not treat likes, survey hypotheticals or compliments as proof of willingness to pay.
+Исследование спроса:
+- Провести не менее 20 исследовательских интервью со взрослыми минимум по 3 сценариям поездок: отдых на выходных, экскурсии/культура, природа/активный отдых, поездки с размещением, промышленные посещения.
+- Спрашивать о прошлом поведении, текущих способах поиска, трудностях планирования, выборе направления, радиусе поездки, составе группы, лице, принимающем решение, ориентировочном бюджете и критериях доверия к информации.
+- Не собирать паспортные, медицинские, детские и ненужные контактные данные.
+- Не считать отметки «нравится», гипотетические ответы в опросах или комплименты доказательством готовности платить.
 
-Technology and content:
-- Create a public-facing landing-page and catalogue prototype using synthetic examples.
-- Demonstrate category navigation, region/location filters and visible listing evidence/status labels.
-- No live inquiry form, payment button, booking calendar or paid placement.
+Технологии и контент:
+- Создать прототип публичной страницы и каталога на синтетических примерах.
+- Показать навигацию по категориям, фильтры региона/места и видимые статусы достоверности карточек.
+- Не включать действующую форму обращений, оплату, календарь бронирований или платное размещение.
 
-**Owners:** Operations Manager (accountable for research), Provider Acquisition (supply), Founder (demand interview quality), Technology Lead (prototype).
-**Deliverables:** regional category map, prospect/listing register, interview notes, 10 structured listing records, demand evidence summary, clickable website prototype.
-**Acceptance targets:** 30 mapped candidates across 5 categories; 15 provider/venue conversations attempted/documented; 8 non-binding interested contacts across 3 categories; 10 structured listing records; 20 demand interviews; one evidence-backed category and user-problem synthesis.
-**Gate G1:** if the team cannot build a balanced regional sample, fewer than 5 providers/venues provide structured information, or interviews show no repeated discovery problem, revise the category mix and user proposition before further spend.
+**Ответственные:** руководитель операций (исследование), специалист по поставщикам (предложение), основатель (качество интервью спроса), руководитель технологий (прототип).  
+**Результаты:** карта категорий региона, реестр кандидатов/карточек, заметки интервью, 10 структурированных карточек, сводка спроса, интерактивный прототип сайта.  
+**Целевые показатели приёмки:** 30 кандидатов в 5 категориях; 15 попыток/записей разговоров с поставщиками; 8 необязывающе заинтересованных контактов в 3 категориях; 10 структурированных карточек; 20 интервью спроса; один обоснованный вывод о категории и пользовательской проблеме.  
+**Контрольная точка G1:** если не удаётся собрать сбалансированную выборку, менее 5 поставщиков/площадок предоставляют структурированные сведения или интервью не выявляют повторяющейся проблемы поиска, изменить набор категорий и пользовательское предложение до дальнейших расходов.
 
-### Phase 2 — Days 31–60: validate catalogue operations and prototype
+### Этап 2 — дни 31–60: проверка операций каталога и прототипа
 
-**Objective:** test whether RusTuristo can maintain a broad catalogue with consistent evidence quality and clear user navigation.
+**Цель:** проверить, может ли RusTuristo поддерживать широкий каталог с единым качеством доказательств и понятной навигацией.
 
-Operations:
-1. Expand the candidate register to at least 60 places/providers across the chosen category taxonomy.
-2. Run 5 records from different categories through the full intake and review checklist.
-3. Check source reliability, publication permission/basis, factual accuracy, source freshness, seasonal constraints and missing evidence.
-4. Create distinct statuses for candidate, draft, awaiting provider confirmation, reviewed for prototype only, stale and blocked.
-5. Simulate content correction, complaint, inaccurate listing, closure/seasonality and safety escalation scenarios.
-6. Record time per record, failed handoffs and cost per reviewed listing.
+Операции:
+1. Расширить реестр минимум до 60 мест/поставщиков по утверждённой таксономии категорий.
+2. Провести 5 записей из разных категорий через полный процесс приёма и проверки.
+3. Проверить надёжность источников, разрешение/основание публикации, точность фактов, актуальность, сезонные ограничения и недостающие подтверждения.
+4. Ввести разные статусы: кандидат, черновик, ожидает подтверждения поставщика, проверено только для прототипа, устарело, заблокировано.
+5. Смоделировать исправление контента, жалобу, неточную карточку, закрытие/сезонность и эскалацию вопросов безопасности.
+6. Зафиксировать время обработки записи, неудачные передачи и стоимость проверки одной карточки.
 
-Technology:
-- Deliver prototype pages: home, broad catalogue, category pages, map concept, listing detail, about/how-it-works and partner interest page (non-submitting prototype only).
-- Implement synthetic catalogue records with unique IDs, category, geography, source/check date, permission status, owner, evidence status and audit history.
-- Demonstrate mobile-responsive web and accessible navigation; do not build native apps.
-- Add no advertising SDK, payment integration or live analytics collecting personal data.
+Технологии:
+- Подготовить страницы прототипа: главная, общий каталог, страницы категорий, концепция карты, карточка места, о проекте/как это работает и страница интереса партнёра (без отправки данных).
+- Использовать синтетические записи с уникальными идентификаторами, категорией, географией, источником/датой проверки, статусом разрешения, ответственным, статусом подтверждений и историей аудита.
+- Показать адаптивную веб-версию и доступную навигацию; нативные приложения не разрабатывать.
+- Не добавлять рекламные SDK, платёжные интеграции или действующую аналитику, собирающую персональные данные.
 
-Legal / tax / privacy:
-- Obtain bounded review of directory/listing vs advertising classification for proposed page formats.
-- Review provider publication permission, third-party content/photo rights and correction/takedown workflow.
-- Review data map, privacy notice outline, hosting/localisation assumptions and whether notification to Roskomnadzor is required for the intended operator.
-- Identify categories requiring separate licensing, safety, insurance or sector-specific review before any later commercial activation.
+Право / налоги / конфиденциальность:
+- Получить ограниченную по объёму проверку классификации каталога/карточек и рекламы для предлагаемых форматов страниц.
+- Проверить разрешения поставщиков на публикацию, права на сторонний контент/фотографии и процесс исправления/удаления.
+- Проверить карту данных, структуру уведомления о конфиденциальности, предположения о хостинге/локализации и необходимость уведомления Роскомнадзора для предполагаемого оператора.
+- Выявить категории, требующие отдельной лицензии, проверки безопасности, страхования или отраслевой оценки до будущего коммерческого допуска.
 
-**Owners:** Operations Manager (workflow), Technology Lead (prototype), Founder (acceptance), external specialists (their written scope).
-**Deliverables:** 60-candidate regional register, 5 test onboarding records across categories, listing quality checklist, prototype v0.2, risk/legal action list, time/cost observations.
-**Acceptance targets:** at least 3 categories represented in the prototype; 5 test records have traceable sources and explicit evidence states; every missing fact is marked; 100% of simulated correction/complaint handoffs have a named owner and event record; no unresolved critical privacy/security issue in the prototype.
-**Gate G2:** proceed only if catalogue records can be reviewed consistently, prototype navigation is understandable, evidence gaps remain visible, and legal review identifies a plausible lawful path for a future public directory.
+**Ответственные:** руководитель операций (процесс), руководитель технологий (прототип), основатель (приёмка), внешние специалисты (согласованный письменный объём).  
+**Результаты:** региональный реестр из 60 кандидатов, 5 тестовых карточек из разных категорий, чек-лист качества, прототип версии 0.2, список правовых/рисковых действий, наблюдения по времени и стоимости.  
+**Цели приёмки:** минимум 3 категории в прототипе; у 5 тестовых записей прослеживаемые источники и явные статусы подтверждений; все пробелы отмечены; у 100% смоделированных исправлений/жалоб есть назначенный ответственный и запись события; нет нерешённой критической проблемы конфиденциальности/безопасности прототипа.  
+**Контрольная точка G2:** продолжать только если записи каталога проверяются единообразно, навигация понятна, пробелы в доказательствах видимы, а правовая проверка показывает возможный законный путь для будущего публичного каталога.
 
-### Phase 3 — Days 61–90: validate category economics and decide next step
+### Этап 3 — дни 61–90: экономика категорий и решение о дальнейшем ходе
 
-**Objective:** decide whether the broad catalogue has enough user value and supply quality to justify incorporation planning and a later, narrower commercial pilot.
+**Цель:** определить, достаточно ли ценности и качества предложения у широкого каталога, чтобы оправдать подготовку регистрации и последующий более узкий коммерческий пилот.
 
-Business-model research:
-- Compare at least 3 future monetisation hypotheses: provider-paid qualified lead/platform service; fixed provider subscription after value is proven; paid advertising/placement as a separately gated later capability.
-- Do not sell any of them during this phase.
-- Compare category-level acquisition and maintenance costs: finding records, confirming facts, rights/permission, updates, moderation and support.
-- Model low/base/high scenarios with clearly labelled evidence and assumptions. Do not manufacture revenue from untested conversion rates.
-- Identify which categories may support a lawful and economically plausible first commercial pilot.
+Исследование бизнес-модели:
+- Сравнить минимум 3 гипотезы будущей монетизации: плата поставщика за квалифицированное обращение/услугу платформы; фиксированная подписка поставщика после подтверждения ценности; платная реклама/размещение как отдельная функция с отдельным допуском.
+- Не продавать ни одну из них на этом этапе.
+- Сравнить затраты привлечения и поддержки по категориям: поиск карточек, подтверждение фактов, права/разрешения, обновления, модерация и поддержка.
+- Построить низкий/базовый/высокий сценарии с явными источниками и допущениями. Не создавать выручку на основе непроверенной конверсии.
+- Определить категории с потенциально законным и экономически обоснованным первым коммерческим пилотом.
 
-Partner and user validation:
-- Confirm whether at least 3 providers/venue operators across at least 2 categories are willing to continue into formal discussions after entity formation.
-- Seek at least 5 concrete expressions of interest from users/group organisers across at least 2 trip intents; distinguish non-binding interest from orders.
-- Conduct a category comparison using demand frequency, supply completeness, update burden, safety/legal complexity and likely acquisition cost.
-- Identify top 5 objections and what evidence would resolve them.
+Проверка партнёров и пользователей:
+- Выяснить, готовы ли минимум 3 поставщика/оператора площадок из минимум 2 категорий продолжить формальные переговоры после регистрации оператора.
+- Получить минимум 5 конкретных выражений заинтересованности пользователей/организаторов групп минимум по 2 сценариям поездок; отличать необязывающий интерес от заказа.
+- Сравнить категории по частоте спроса, полноте предложения, нагрузке на обновление, сложности безопасности/права и вероятной стоимости привлечения.
+- Определить 5 главных возражений и доказательства, которые могли бы их снять.
 
-Product:
-- Deliver prototype v0.3 and a demonstration script for at least 3 catalogue categories.
-- Run 5 usability walkthroughs with people who did not build the prototype.
-- Record task success, search/navigation confusion, missing filters and trust/factual issues.
-- Prepare a release-readiness backlog; do not launch live forms or payments.
+Продукт:
+- Выпустить прототип версии 0.3 и сценарий демонстрации минимум для 3 категорий.
+- Провести 5 проверок удобства с людьми, не участвовавшими в создании прототипа.
+- Записать успешность выполнения задач, путаницу в поиске/навигации, недостающие фильтры и проблемы доверия/достоверности.
+- Подготовить список работ перед выпуском; не включать действующие формы и платежи.
 
-Governance:
-- Complete a 90-day evidence review: targets achieved/missed, cost ledger, assumptions, risks, decisions and unresolved questions.
-- Founder chooses GO / REVISE / STOP.
-- If GO, prepare a separate incorporation and commercial-pilot decision package with a proposed first one or two categories; do not automatically register or launch merely because the 90-day plan ends.
+Управление:
+- Провести 90-дневную проверку доказательств: достигнутые/недостигнутые цели, журнал затрат, допущения, риски, решения и открытые вопросы.
+- Основатель выбирает ПРОДОЛЖАТЬ / ИЗМЕНИТЬ / ОСТАНОВИТЬ.
+- При решении ПРОДОЛЖАТЬ подготовить отдельный пакет решения о регистрации и коммерческом пилоте с предложением первых одной-двух категорий. Завершение 90 дней само по себе не означает регистрацию или запуск.
 
-**Owners:** Founder (decision), Operations Manager (catalogue, partner and demand evidence), Technology Lead (prototype evidence), Finance/Research owner (category economics), external counsel/accountant (legal and tax gates).
-**Deliverables:** category comparison, unit-economics workbook, provider continuation evidence, user demand summary, prototype v0.3, legal readiness checklist, 90-day decision memo.
-**Acceptance targets:** 60 candidates mapped; 30+ reviewable listing records across selected categories; 3 providers/venues willing to discuss formal terms across 2+ categories; 5 concrete non-binding user-interest signals across 2+ trip intents; 5 usability walkthroughs; low/base/high category economics.
-**Gate G3:** GO only if supply, demand, information quality, maintenance economics and legal path all have evidence. Missing or contradictory evidence means REVISE/HOLD, not a synthetic PASS.
+**Ответственные:** основатель (решение), руководитель операций (каталог, партнёры и спрос), руководитель технологий (доказательства по прототипу), ответственный за финансы/исследования (экономика категорий), внешние юрист/бухгалтер (правовые и налоговые допуски).  
+**Результаты:** сравнение категорий, расчётная модель экономики, подтверждения готовности поставщиков продолжать, сводка спроса, прототип версии 0.3, чек-лист правовой готовности, итоговая записка за 90 дней.  
+**Цели приёмки:** 60 кандидатов нанесены на карту; 30+ пригодных к проверке карточек в выбранных категориях; 3 поставщика из 2+ категорий готовы обсуждать формальные условия; 5 конкретных необязывающих сигналов интереса пользователей из 2+ сценариев; 5 проверок удобства; экономика категорий в низком/базовом/высоком сценариях.  
+**Контрольная точка G3:** решение ПРОДОЛЖАТЬ допустимо только при наличии доказательств по предложению, спросу, качеству информации, экономике поддержки и правовому пути. Недостающие или противоречивые сведения означают ИЗМЕНИТЬ/ПРИОСТАНОВИТЬ, а не условный PASS.
 
+## 5. Бюджет — предельные суммы, не рыночные котировки
 
-## 5. Budget — hard ceilings, not market quotes
+Все суммы — плановые диапазоны в рублях, а не предложения подрядчиков. Для существенных платных работ получить не менее двух предложений. Расходовать средства только после утверждения основателем конкретной задачи и результата. Это расходы на подготовку, они не разрешают коммерческую деятельность.
 
-All amounts are planning envelopes in RUB, not vendor quotations. Obtain at least two quotes for any material paid work. Spend only after the Founder approves the specific task and deliverable. These are preparation costs only; they do not authorise commercial activity.
-
-| Cost category | 90-day planning range | Hard cap |
+| Статья расходов | Плановый диапазон на 90 дней | Жёсткий лимит |
 |---|---:|---:|
-| Legal/tax/accounting consultations and bounded document review | 8,000–18,000 | 18,000 |
-| Domain, hosting, email and basic work tools | 2,000–5,000 | 5,000 |
-| Prototype design/development support (strictly limited; reduce scope if needed) | 0–12,000 | 12,000 |
-| Regional discovery travel / provider visits | 2,000–8,000 | 8,000 |
-| Content, photo rights and basic design assets | 0–3,000 | 3,000 |
-| Safety/insurance specialist scoping | 0–4,000 | 4,000 |
-| Contingency, released only by Founder | 0–10,000 | 10,000 |
-| **Total maximum** | **12,000–60,000** | **60,000** |
+| Юридические, налоговые и бухгалтерские консультации и ограниченная проверка документов | 8 000–18 000 | 18 000 |
+| Домен, хостинг, почта и базовые рабочие инструменты | 2 000–5 000 | 5 000 |
+| Поддержка дизайна/разработки прототипа (строго ограниченная; при необходимости сократить объём) | 0–12 000 | 12 000 |
+| Региональные исследовательские поездки / посещения поставщиков | 2 000–8 000 | 8 000 |
+| Контент, права на фотографии и базовые материалы дизайна | 0–3 000 | 3 000 |
+| Оценка вопросов безопасности/страхования специалистом | 0–4 000 | 4 000 |
+| Резерв, выделяемый только основателем | 0–10 000 | 10 000 |
+| **Общий максимум** | **12 000–60 000** | **60 000** |
 
-Budget controls:
-- Initial release for Days 1–30: maximum 15,000 RUB.
-- Additional release for Days 31–60: maximum 20,000 RUB, only after G1.
-- Additional release for Days 61–90: maximum 15,000 RUB, only after G2.
-- Contingency: maximum 10,000 RUB, requires a separate written Founder decision and reason.
-- Absolute 90-day cash ceiling: 60,000 RUB.
-- Founder labour, any salaries, contractor retainers, company registration, statutory capital, production hosting, payment fees, insurance premiums and commercial launch costs are excluded. If any become necessary, return for a separate budget decision.
-- The 60,000 RUB cap is a ceiling, not a spending target. Prefer free/low-cost tools, public sources and remote interviews; do not spend merely to exhaust a tranche.
-- If no affordable technical support is available, reduce prototype scope; do not exceed the ceiling.
-- Do not pay referral rewards, commissions, salaries or provider advances from this pilot budget.
+Контроль бюджета:
+- Первое выделение на дни 1–30: не более 15 000 ₽.
+- Следующее выделение на дни 31–60: не более 20 000 ₽, только после G1.
+- Следующее выделение на дни 61–90: не более 15 000 ₽, только после G2.
+- Резерв: не более 10 000 ₽, требуется отдельное письменное решение основателя с обоснованием.
+- Абсолютный денежный потолок на 90 дней: 60 000 ₽.
+- Труд основателя, зарплаты, постоянные выплаты подрядчикам, регистрация компании, уставный капитал, производственный хостинг, платёжные комиссии, страховые премии и расходы коммерческого запуска не включены. При необходимости — отдельное бюджетное решение.
+- 60 000 ₽ — потолок, а не цель расходов. Предпочитать бесплатные/недорогие инструменты, публичные источники и дистанционные интервью; не расходовать средства ради освоения транша.
+- Если доступной технической поддержки нет, сократить прототип; не превышать лимит.
+- Не выплачивать из бюджета пилота вознаграждения за рекомендации, комиссии, зарплаты или авансы поставщикам.
 
-Because no legal entity exists, these are personal/pre-incorporation preparation expenditure limits only. Do not represent them as company expenses or promise reimbursement. Obtain accounting advice before treating any pre-incorporation cost as recoverable.
+Поскольку юридического лица пока нет, это только лимиты личных/предрегистрационных расходов на подготовку. Нельзя отражать их как расходы компании или обещать возмещение. До признания предрегистрационных расходов возмещаемыми получить бухгалтерскую консультацию.
 
-## 6. KPI dashboard
+## 6. Панель показателей
 
-| Dimension | 30-day checkpoint | 60-day checkpoint | 90-day checkpoint |
+| Показатель | Контроль на 30-й день | Контроль на 60-й день | Контроль на 90-й день |
 |---|---:|---:|---:|
-| Relevant providers/places mapped across categories | 30 | 60 | 60+ candidates, with source and status |
-| Provider/venue discovery conversations | 15 attempted | 20+ | 20+ |
-| Non-binding interested providers/venue contacts | 8 across 3+ categories | 5 test onboarding records across 3+ categories | 3+ willing to discuss formal terms across 2+ categories |
-| Structured listing/provider information records | 10 | 20 reviewed | 30+ reviewable records across selected categories |
-| Demand discovery interviews | 20 | 25+ | 30+ across at least 3 trip intents |
-| User interest signals | Evidence collected | 3+ repeated category needs | 5 concrete non-binding pilot-interest signals across 2+ categories |
-| Prototype | Clickable v0.1 | Workflow v0.2 | Demonstrable v0.3 |
-| Usability walkthroughs | — | Internal | 5 external participants |
-| Budget consumed | ≤15,000 | ≤35,000 cumulative | ≤50,000 cumulative; 60,000 absolute including contingency |
+| Подходящие поставщики/места, нанесённые на карту по категориям | 30 | 60 | 60+ кандидатов с источником и статусом |
+| Исследовательские разговоры с поставщиками/площадками | 15 попыток | 20+ | 20+ |
+| Необязывающе заинтересованные поставщики/площадки | 8 в 3+ категориях | 5 тестовых карточек в 3+ категориях | 3+ готовы обсуждать формальные условия в 2+ категориях |
+| Структурированные сведения о карточках/поставщиках | 10 | 20 проверенных | 30+ карточек, пригодных к проверке |
+| Интервью исследования спроса | 20 | 25+ | 30+ минимум по 3 сценариям поездок |
+| Сигналы интереса пользователей | Собраны доказательства | 3+ повторяющиеся потребности категорий | 5 конкретных необязывающих сигналов интереса к пилоту в 2+ категориях |
+| Прототип | Интерактивная версия 0.1 | Процессная версия 0.2 | Демонстрационная версия 0.3 |
+| Проверки удобства | — | Внутренние | 5 внешних участников |
+| Израсходованный бюджет | ≤15 000 | ≤35 000 накопительно | ≤50 000 накопительно; абсолютный лимит 60 000 с резервом |
 
-Quality guardrails:
-- No invented provider facts, prices, availability, certifications or insurance statements.
-- Every provider/offer record has a source, check date, owner and status.
-- Unknown, expired, contradictory or missing evidence remains visible and blocks the relevant claim/activity.
-- No real traveller/child/health/passport data in the prototype.
-- No commercial promises or unapproved payouts.
+Требования к качеству:
+- Не придумывать сведения о поставщиках, цены, доступность, сертификаты или страхование.
+- У каждой записи поставщика/предложения есть источник, дата проверки, ответственный и статус.
+- Неизвестные, просроченные, противоречивые или отсутствующие подтверждения остаются видимыми и блокируют соответствующее заявление/действие.
+- В прототипе нет реальных данных путешественников, детей, здоровья или паспортов.
+- Нет коммерческих обещаний и неутверждённых выплат.
 
-## 7. Decision rules
+## 7. Правила принятия решения
 
-### GO — prepare commercial pilot
-Only if:
-- at least 3 providers/venue operators are willing to enter formal discussions across at least 2 catalogue categories;
-- at least 5 concrete user/buyer interest signals exist across at least 2 trip intents;
-- the broad regional catalogue prototype is usable, while a data-backed priority shortlist identifies the first one or two categories for a later transactional pilot;
-- provider onboarding and offer/listing review have been demonstrated;
-- prototype usability is acceptable and key defects are understood;
-- category-level economics show a plausible path under conservative assumptions;
-- counsel/accountant identify a lawful operating, contract and tax route;
-- data/privacy, safety and insurance gates have owners and closure plans.
+### ПРОДОЛЖАТЬ — готовить коммерческий пилот
 
-GO means prepare a separate incorporation and launch package. It does not mean live commercial launch.
-### REVISE / HOLD
-Use if demand or supply signals are promising but incomplete, costs exceed assumptions, legal classification remains open, or evidence is contradictory. Narrow the category, geography or feature scope and repeat the failed test.
+Только если:
+- минимум 3 поставщика/оператора площадок готовы к формальным переговорам в минимум 2 категориях;
+- есть минимум 5 конкретных сигналов интереса пользователей/покупателей в минимум 2 сценариях поездок;
+- прототип широкого регионального каталога удобен, а основанный на данных короткий список определяет первые одну-две категории для будущего пилота со сделками;
+- проверены процессы подключения поставщика и проверки карточек/предложений;
+- удобство прототипа приемлемо, ключевые дефекты известны;
+- экономика категорий показывает реалистичный путь при консервативных допущениях;
+- юрист/бухгалтер определили законный операционный, договорный и налоговый путь;
+- у вопросов данных/конфиденциальности, безопасности и страхования есть ответственные и планы закрытия.
 
-### STOP
-Use if repeated interviews show no material customer problem, providers will not participate, conservative economics cannot support the service, or the legal/safety model is not viable within realistic resources.
+Решение ПРОДОЛЖАТЬ означает подготовить отдельный пакет регистрации и запуска. Оно не означает фактический коммерческий запуск.
 
-## 8. Weekly management cadence
+### ИЗМЕНИТЬ / ПРИОСТАНОВИТЬ
 
-- Monday: Operations Manager updates owners, due dates, blockers and partner pipeline.
-- Midweek: 20-minute workstream check; only blockers and decisions.
-- Friday: 30-minute evidence review led by Founder; update KPI dashboard, cost ledger, risks and next-week commitments.
-- Every decision affecting scope, budget, legal classification or public claims is recorded with owner, date, rationale and evidence.
-- No status is marked VERIFIED solely because a task owner reports completion; the acceptance evidence must be linked.
+Использовать, если спрос или предложение выглядят перспективно, но доказательств недостаточно; затраты выше ожиданий; правовая классификация открыта; либо данные противоречивы. Сузить категорию, географию или набор функций и повторить неудачную проверку.
 
-## 9. Required artefacts
+### ОСТАНОВИТЬ
 
-- Partner prospect register and provider intake records.
-- Customer discovery interview guide and anonymised synthesis.
-- Role cards for active contributors.
-- Work instructions for provider onboarding, offer review, content correction, complaint routing and incident escalation.
-- Risk register and decision log.
-- Prototype and synthetic dataset.
-- Budget ledger and quote comparisons.
-- Unit-economics workbook with low/base/high assumptions.
-- 90-day decision memo and next-stage proposal.
+Использовать, если повторные интервью не показывают значимой проблемы клиента, поставщики не готовы участвовать, консервативная экономика не поддерживает сервис или правовая/безопасностная модель нереалистична при доступных ресурсах.
 
-## 10. Risks and mitigations
+## 8. Еженедельный управленческий ритм
 
-| Risk | Mitigation |
+- Понедельник: руководитель операций обновляет ответственных, сроки, препятствия и воронку поставщиков.
+- Середина недели: 20-минутная проверка направлений; обсуждаются только препятствия и решения.
+- Пятница: 30-минутная проверка доказательств под руководством основателя; обновляются показатели, журнал расходов, риски и обязательства на следующую неделю.
+- Каждое решение, влияющее на объём, бюджет, правовую классификацию или публичные заявления, фиксируется с ответственным, датой, обоснованием и доказательствами.
+- Статус нельзя отмечать как ПРОВЕРЕНО только со слов исполнителя; должна быть приложена информация, подтверждающая приёмку.
+
+## 9. Обязательные рабочие материалы
+
+- Реестр потенциальных партнёров и записи приёма поставщиков.
+- Сценарий интервью с пользователями и обезличенная сводка.
+- Карточки ролей активных участников.
+- Рабочие инструкции по подключению поставщиков, проверке предложений, исправлению контента, маршрутизации жалоб и эскалации инцидентов.
+- Реестр рисков и журнал решений.
+- Прототип и синтетический набор данных.
+- Бюджетный журнал и сравнение предложений подрядчиков.
+- Расчётная модель экономики с низкими/базовыми/высокими допущениями.
+- Итоговая записка за 90 дней и предложение следующего этапа.
+
+## 10. Риски и меры снижения
+
+| Риск | Мера |
 |---|---|
-| Scope expands into a generic travel super-app | Freeze first wedge; change only by recorded decision |
-| Providers show interest but do not supply evidence | Require structured information packs and track drop-off |
-| Survey enthusiasm is mistaken for demand | Ask about past behaviour, alternatives, budget and decision authority |
-| Unauthorised agency/tour-operator activity | Keep partner-as-seller discovery only; obtain written legal classification |
-| NPD/agent compensation mismatch | No referral payouts until actual activity and tax model are reviewed |
-| Personal data collected too early | No live inquiry form; synthetic data; privacy gate first |
-| Child/transport/medical safety exposure | Keep these categories out of pilot activation |
-| Prototype consumes budget without validation | Stage-gated spend and reduce scope before exceeding cap |
-| One person becomes a bottleneck | Named backup and documented handoffs for critical processes |
+| Расширение объёма до универсального туристического суперприложения | Зафиксировать первый объём; менять его только отдельным записанным решением |
+| Поставщики выражают интерес, но не предоставляют доказательства | Запрашивать структурированные пакеты сведений и учитывать причины отказа |
+| Энтузиазм в опросах принимается за спрос | Спрашивать о прошлом поведении, альтернативах, бюджете и полномочиях принимать решение |
+| Несанкционированная агентская/туроператорская деятельность | Ограничиться исследованием модели «партнёр — продавец»; получить письменную правовую классификацию |
+| Несоответствие налогового режима выплатам агентам | Не выплачивать вознаграждения до проверки фактической деятельности и налоговой модели |
+| Слишком ранний сбор персональных данных | Не включать действующую форму запросов; использовать синтетические данные; сначала пройти проверку конфиденциальности |
+| Риски безопасности детей, транспорта и медицины | Не включать эти категории в операционный запуск пилота |
+| Прототип расходует бюджет без проверки гипотез | Поэтапное выделение средств; сокращать объём до превышения лимита |
+| Один человек становится узким местом | Назначить резервного исполнителя и документировать передачу критических процессов |
 
-## 11. Start authorisation checklist
+## 11. Контрольный список допуска к старту
 
-Before Day 1:
-- [ ] Founder approves the pilot wedge and exclusions.
-- [ ] Founder approves the 60,000 RUB absolute ceiling and 15,000 RUB first tranche.
-- [ ] Interim role owners are named.
-- [ ] Work board, CRM and cost ledger exist.
-- [ ] Discovery scripts and non-binding provider language are approved.
-- [ ] No commercial activity, live lead capture or real traveller data is enabled.
-- [ ] Named role owners are assigned and accept their role cards.
-- [ ] Day 1 start date and first review date are recorded; the 90-day clock does not start before this checklist is complete.
+До первого дня:
+- [ ] Основатель утвердил направление пилота и исключения.
+- [ ] Основатель утвердил абсолютный потолок 60 000 ₽ и первый транш 15 000 ₽.
+- [ ] Назначены временные ответственные по ролям.
+- [ ] Созданы рабочая доска, реестр партнёров и журнал расходов.
+- [ ] Утверждены сценарии исследования и необязывающие формулировки для поставщиков.
+- [ ] Не включены коммерческая деятельность, действующий сбор обращений и реальные данные путешественников.
+- [ ] Ответственные назначены и подтвердили согласие с карточками ролей.
+- [ ] Записаны дата начала первого дня и дата первой проверки; 90-дневный отсчёт не начинается до выполнения всего списка.
 
-Document owner: Founder / Product Owner.
-Process owner: Operations & Partner Manager.
-Review cadence: weekly; formal gates on Days 30, 60 and 90.
+Владелец документа: основатель / владелец продукта.  
+Владелец процесса: руководитель операций и партнёрской сети.  
+Периодичность проверки: еженедельно; формальные контрольные точки — дни 30, 60 и 90.
