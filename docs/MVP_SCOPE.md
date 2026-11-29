@@ -1,67 +1,77 @@
-# MVP Scope — RusTuristo INDUSTRY
+# RusTuristo — Объём минимально жизнеспособного продукта (MVP)
 
-Status: DRAFT / implementation target
+Статус: ЧЕРНОВИК / целевой объём реализации
 
-## Product hypothesis
-Schools, families, adult groups and travel agencies need a trustworthy way to discover industrial and educational visits, understand restrictions and request a programme from the actual provider or qualified organiser.
+## Гипотеза продукта
 
-## MVP user roles
-- Visitor/customer.
-- Enterprise/provider representative.
-- Travel-company representative.
-- RusTuristo moderator/admin.
+Школам, семьям, взрослым группам и туристическим компаниям нужен надёжный способ находить промышленные и образовательные посещения, понимать ограничения и запрашивать программу непосредственно у поставщика или квалифицированного организатора.
 
-## MVP features
-### Public catalogue
-- Search and filters by region, category, audience, age limits, duration, season, group size and accessibility.
-- Offer detail page with provider identity, location, programme, price basis, restrictions, safety requirements, evidence date and contact/request action.
-- Clear status: DRAFT, PENDING_VERIFICATION, VERIFIED, TEMPORARILY_UNAVAILABLE, EXPIRED, REJECTED.
+## Роли пользователей MVP
 
-### Provider intake
-- Application form for legal entity/sole proprietor.
-- Contact person and authority to represent provider.
-- Offer details, operating conditions, group size, ages, dates, prices and cancellation terms.
-- Upload/record evidence references: company details, visitor rules, safety induction, insurance evidence, permits/licences if applicable.
-- No automatic publication.
+- Посетитель/клиент.
+- Представитель предприятия/поставщика.
+- Представитель туристической компании.
+- Модератор/администратор RusTuristo.
 
-### Customer inquiry
-- Name/contact and group type.
-- Requested date/window, number of participants and age band.
-- Optional school/organisation details.
-- Consent and privacy notice.
-- Inquiry routed only to selected provider/organiser according to disclosed data-sharing basis.
-- No card data, passport details or child health data in MVP.
+## Функции MVP
 
-### Admin
-- Verify provider identity.
-- Review each offer and evidence.
-- Track evidence expiry.
-- Approve/reject/suspend.
-- Audit log of status changes.
-- Export inquiries for operational follow-up.
+### Публичный каталог
 
-## Explicitly out of scope
-- Instant booking or payment.
-- Platform-held customer funds.
-- Tour packaging or sale by RusTuristo.
-- Transport dispatch.
-- Children's group booking confirmation.
-- Medical recommendations or health outcome claims.
-- Open user-generated listings without moderation.
-- International transactions.
-- Automatic AI approval of providers or safety evidence.
+- Поиск и фильтры по региону, категории, аудитории, возрастным ограничениям, длительности, сезону, размеру группы и доступности.
+- Страница предложения с идентичностью поставщика, местом, программой, принципом формирования цены, ограничениями, требованиями безопасности, датой проверки сведений и действием для связи/запроса.
+- Понятные статусы: ЧЕРНОВИК, ОЖИДАЕТ ПРОВЕРКИ, ПРОВЕРЕНО, ВРЕМЕННО НЕДОСТУПНО, СРОК ИСТЁК, ОТКЛОНЕНО.
 
-## MVP acceptance criteria
-1. A provider cannot publish without admin approval.
-2. An offer cannot become VERIFIED with missing provider identity, location, audience restrictions, safety notes or evidence review.
-3. Expired/unknown insurance evidence blocks child-group activation and paid booking capability.
-4. Inquiry captures minimal data and shows privacy notice and separate marketing consent.
-5. Customer sees the actual provider and who will contact them.
-6. Every offer and inquiry has stable ID and timestamps.
-7. Status transitions are logged with actor and reason.
-8. No payment endpoint or card data collection exists in MVP.
-9. Admin can suspend an offer immediately.
-10. Automated tests cover role permissions, validation, expiry and audit log.
+### Приём сведений от поставщика
 
-## First pilot
-One region, 3–5 providers, adult/family visits first, no transport included, no children’s group bookings until legal and safety gates are approved.
+- Форма заявки для юридического лица/ИП.
+- Контактное лицо и подтверждение полномочий представлять поставщика.
+- Сведения о предложении, условиях работы, размере группы, возрасте участников, датах, ценах и правилах отмены.
+- Загрузка/фиксация ссылок на подтверждения: реквизиты компании, правила посещения, инструктаж по безопасности, страховые документы, разрешения/лицензии при необходимости.
+- Автоматическая публикация запрещена.
+
+### Запрос клиента
+
+- Имя/контакт и тип группы.
+- Желаемая дата/период, число участников и возрастная группа.
+- При необходимости — сведения о школе/организации.
+- Уведомление о конфиденциальности и согласие.
+- Запрос передаётся только выбранному поставщику/организатору в соответствии с раскрытым основанием передачи данных.
+- В MVP не собирать данные банковских карт, паспортов и здоровья детей.
+
+### Администрирование
+
+- Проверка идентичности поставщика.
+- Проверка каждого предложения и подтверждений.
+- Контроль сроков действия подтверждений.
+- Одобрение/отклонение/приостановка.
+- Журнал аудита изменений статусов.
+- Выгрузка обращений для операционной обработки после прохождения правового допуска.
+
+## Явно вне объёма
+
+- Мгновенное бронирование или оплата.
+- Хранение денег клиентов платформой.
+- Формирование пакетных туров или продажа их от имени RusTuristo.
+- Диспетчеризация транспорта.
+- Подтверждение бронирования детских групп.
+- Медицинские рекомендации или заявления о результатах лечения.
+- Открытые пользовательские карточки без модерации.
+- Международные сделки.
+- Автоматическое одобрение поставщиков или подтверждений безопасности с помощью ИИ.
+
+## Критерии приёмки MVP
+
+1. Поставщик не может опубликовать предложение без одобрения администратора.
+2. Предложение не получает статус ПРОВЕРЕНО при отсутствии идентичности поставщика, места, ограничений аудитории, заметок по безопасности или проверки подтверждений.
+3. Просроченное/неизвестное страховое подтверждение блокирует включение детских групп и возможность платного бронирования.
+4. Форма запроса собирает минимум данных и показывает уведомление о конфиденциальности и отдельное согласие на маркетинг.
+5. Клиент видит фактического поставщика и того, кто свяжется с ним.
+6. У каждого предложения и обращения есть постоянный идентификатор и временные метки.
+7. Переходы статусов записываются с указанием участника и причины.
+8. В MVP отсутствуют платёжная точка API и сбор данных банковских карт.
+9. Администратор может немедленно приостановить предложение.
+10. Автоматические тесты проверяют права ролей, валидацию, сроки действия и журнал аудита.
+
+## Первый пилот
+
+Один регион, 3–5 поставщиков, в первую очередь посещения для взрослых/семей, без включённого транспорта и без бронирования детских групп до утверждения правовых и безопасностных допусков.
