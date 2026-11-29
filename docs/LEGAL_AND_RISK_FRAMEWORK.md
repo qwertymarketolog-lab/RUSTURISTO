@@ -1,155 +1,170 @@
-# Legal and Risk Framework
+# RusTuristo — Правовая модель и реестр рисков
 
-Status: DRAFT — requires review by Russian tourism counsel and accountant before commercial launch.  
-Jurisdiction assumption: Russian Federation for the first operating entity and initial domestic offers.
+Статус: ЧЕРНОВИК — до коммерческого запуска необходима проверка юристом по туристическому праву РФ и бухгалтером.  
+Предполагаемая юрисдикция: Российская Федерация для первого оператора и первоначальных внутренних предложений.
 
-## 1. Role classification before each offer
-Every product must be classified before publication:
-- Directory/listing only.
-- Advertising / lead generation.
-- Information service.
-- Agent acting on behalf of a disclosed principal.
-- Excursion service provider.
-- Tour agent selling a tour product formed by a tour operator.
-- Tour operator forming and selling a tourist product.
-- Transport organizer / charterer / carrier.
-- Accommodation or wellness service provider.
+## 1. Классификация роли до публикации каждого предложения
 
-The label in the UI does not determine the legal role. Actual conduct, contracts, money flow, offer composition and customer communications determine it.
+Каждый продукт необходимо классифицировать до публикации:
+- только справочная запись/карточка каталога;
+- реклама / привлечение обращений;
+- информационная услуга;
+- агент, действующий от имени раскрытого принципала;
+- поставщик экскурсионной услуги;
+- турагент, продающий туристский продукт, сформированный туроператором;
+- туроператор, формирующий и продающий туристский продукт;
+- организатор перевозки / фрахтователь / перевозчик;
+- поставщик размещения или оздоровительной услуги.
 
-## 2. MVP permitted workflow
-1. Provider submits an offer and legal details.
-2. Platform verifies provider identity and evidence.
-3. Customer submits an inquiry; no payment is collected by the platform.
-4. Platform transfers the inquiry to the named provider only under a documented data-sharing basis.
-5. Provider communicates the offer, confirms availability, contracts with customer and receives payment directly.
-6. Platform records referral attribution and, if contractually agreed, invoices the provider for a platform/marketing service after the agreed event.
+Название роли в интерфейсе не определяет её юридически. Значение имеют фактические действия, договоры, движение денег, состав предложения и коммуникации с клиентом.
 
-This workflow still requires legal review of consumer, advertising, data and agency implications.
+## 2. Допустимый процесс MVP
 
-## 3. Tour operator / travel agent boundary
-Before selling or packaging accommodation + transport + other travel services, obtain a written classification from counsel under Federal Law 132-FZ. If activity qualifies as tour-operator activity, required registry entry and financial security must be in place before activity begins. If acting as a travel agent, verify applicable registry, agency agreement, disclosure and e-voucher duties for the exact transaction. Do not rely on a generic “we are only a platform” clause.
+1. Поставщик направляет предложение и юридические сведения.
+2. Платформа проверяет личность поставщика и подтверждающие документы.
+3. Клиент направляет запрос; платформа не принимает оплату.
+4. Платформа передаёт запрос указанному поставщику только при документированном правовом основании передачи данных.
+5. Поставщик сообщает условия, подтверждает доступность, заключает договор с клиентом и получает оплату напрямую.
+6. Платформа фиксирует атрибуцию обращения и, если это согласовано договором, выставляет поставщику документы за услугу платформы/маркетинга после наступления согласованного события.
 
-## 4. Consumer and advertising requirements
-- Identify the actual service provider and seller prominently.
-- Show full price, what is included/excluded, dates, cancellation/refund terms, restrictions and contact details before a customer commits.
-- Distinguish sponsored placements from organic results.
-- Substantiate every material claim, including accessibility, age suitability, safety, health and treatment claims.
-- Provide complaint and cancellation routes.
-- Do not use dark patterns or misleading scarcity/availability.
+Даже этот процесс требует правовой проверки с точки зрения защиты потребителей, рекламы, данных и агентских отношений.
 
-## 5. Personal data
-Before collecting personal data:
-- Identify the legal data operator and processing purposes.
-- Prepare privacy notice, lawful basis/consent flows, data processing and transfer agreements.
-- Assess Roskomnadzor notification requirements before processing.
-- For Russian citizens' data collected online, design primary collection, recording, systematization, accumulation, storage, clarification and extraction using databases in Russia, subject to legal exceptions.
-- Minimize data; do not collect passport, health, child or emergency-contact data in MVP unless strictly necessary and legally reviewed.
-- Define retention, deletion, access control, incident response and vendor/subprocessor list.
-- Separate consent for marketing from processing needed to answer an inquiry.
+## 3. Граница между туроператором и турагентом
 
-## 6. Children and education groups
-Children’s group products are a restricted launch category. Before enabling:
-- Written agreement with school/parent/customer and named organizer.
-- Parent/legal representative consent and lawful handling of child data.
-- Named responsible adults, supervision ratios and safeguarding protocol.
-- Emergency contacts, medical/emergency process and incident log.
-- Age restrictions and site-specific hazard assessment.
-- Transport provider due diligence and compliance with current child-bus rules where applicable.
-- Insurance coverage confirmed for children, group activities, transport and the specific site.
-- Written enterprise visitor rules, PPE, induction, prohibited zones and evacuation procedure.
-Until the checklist is approved, the MVP may display a general information page but must not accept bookings or payments for children’s group trips.
+До продажи или объединения размещения, перевозки и иных туристических услуг необходимо получить письменную классификацию юриста по 132-ФЗ. Если деятельность является туроператорской, до её начала должны быть выполнены требования к реестру и финансовому обеспечению. При турагентской деятельности проверить применимые требования к реестру, агентскому договору, раскрытию информации и электронным путёвкам для конкретной сделки. Не полагаться на общую оговорку «мы только платформа».
 
-## 7. Health and wellness listings
-Use neutral factual descriptions. Do not claim diagnosis, treatment, cure, rehabilitation result or medical efficacy unless the provider's legal status, licence, service and advertising claims have been checked. Distinguish a spa/recreation service from licensed medical services. Display provider identity and source/date for claims.
+## 4. Требования к потребительской информации и рекламе
 
-## 8. Cross-border
-International destinations require a separate country review: seller/agency rules, consumer protection, sanctions/payment availability, insurance territory, visas, data transfers, taxes and local provider licensing. Do not infer that Russian domestic approval authorizes international sales.
+- Ясно указывать фактического поставщика услуги и продавца.
+- До принятия решения клиентом показывать полную цену, состав и исключения, даты, условия отмены/возврата, ограничения и контакты.
+- Отличать спонсируемые размещения от обычных результатов.
+- Подтверждать каждое существенное утверждение, включая доступность, возрастные ограничения, безопасность, здоровье и лечение.
+- Предоставлять понятный порядок жалоб и отмены.
+- Не использовать манипулятивные интерфейсные приёмы и вводящие в заблуждение заявления о дефиците/доступности.
 
-## 9. Mandatory launch blockers
-- Unclear seller or contractual party.
-- Unclear tour-operator / agent status.
-- Missing provider identity or contract.
-- Missing safety/insurance evidence for the activity.
-- Child-related controls not approved.
-- Payment or fiscal receipt role unresolved.
-- Personal-data processing not legally configured.
-- Material claims cannot be substantiated.
+## 5. Персональные данные
 
-## Sources for legal review
-- Federal Law 132-FZ, current version and amendments.
-- Federal Law 152-FZ on personal data.
-- Federal Law 54-FZ on cash-register equipment.
-- Consumer Protection Law 2300-1.
-- Advertising Law 38-FZ.
-- Current rules for organized transport of children, including Government Decree 680 dated 02.06.2026, effective 01.09.2026.
-- Applicable regional, municipal, industrial-site and sector-specific rules.
+До сбора персональных данных:
+- определить юридического оператора данных и цели обработки;
+- подготовить уведомление о конфиденциальности, правовые основания/согласия, договоры обработки и передачи данных;
+- до начала обработки оценить необходимость уведомления Роскомнадзора;
+- для данных граждан РФ, собираемых через интернет, спроектировать первичный сбор, запись, систематизацию, накопление, хранение, уточнение и извлечение с использованием баз данных в России с учётом предусмотренных законом исключений;
+- минимизировать данные; не собирать в MVP паспортные, медицинские, детские сведения или контакты для экстренной связи, если это не строго необходимо и не проверено юристом;
+- определить сроки хранения, удаление, контроль доступа, реагирование на инциденты и перечень поставщиков/обработчиков;
+- отделить согласие на маркетинг от обработки, необходимой для ответа на запрос.
 
-This document is a product risk baseline, not a legal opinion.
+## 6. Дети и организованные образовательные группы
 
+Предложения для детских групп относятся к категории с ограниченным допуском. До включения необходимо:
+- письменное соглашение со школой/родителем/клиентом и назначенным организатором;
+- согласие родителя/законного представителя и законная обработка данных ребёнка;
+- назначенные ответственные взрослые, нормативы сопровождения и протокол защиты детей;
+- экстренные контакты, медицинский/экстренный процесс и журнал инцидентов;
+- возрастные ограничения и оценка опасностей конкретной площадки;
+- проверка перевозчика и соблюдение действующих правил перевозки детей автобусами, если применимо;
+- подтверждённое страхование детей, групповых мероприятий, перевозки и конкретной площадки;
+- письменные правила посещения предприятия, СИЗ, инструктаж, запрещённые зоны и порядок эвакуации.
 
-## 10. Confirmed pilot decisions (2026-11-29)
-- Jurisdiction: Russian Federation.
-- Pilot region: Sverdlovsk Oblast.
-- Commercial architecture: hybrid, implemented as separately gated modes described in COMMERCIAL_MODES_AND_GATES.md.
-- MVP default: named partner/provider is intended to be the disclosed seller and contractual supplier; customer contracts with and pays that provider directly.
-- RusTuristo does not accept, hold, pool, split or refund customer funds in the MVP.
-- Partner-paid platform, advertising, SaaS or lead-generation services require separate written terms and accounting/tax review.
-- Agency/travel-agent mode is disabled pending transaction-specific legal classification, current registry checks, agency contract, disclosures, tax and KKT review.
-- RusTuristo acting as seller, organiser or tour operator is outside MVP and not approved.
-- The legal entity/IP operating RusTuristo itself is still undecided. It must not be confused with the partner/provider that sells a listed service. Identify the platform operator and personal-data operator before commercial launch and before configuring production data processing.
+До утверждения чек-листа MVP может показывать общую информационную страницу, но не должен принимать бронирования или оплату детских групповых поездок.
 
-The partner-as-seller model is an operating decision, not a legal conclusion for every possible offer. Actual contracts, offer composition, communications, customer journey, payment flow and operational control may change the classification. Review each offer before publication.
+## 7. Карточки здоровья и оздоровления
 
-## 11. Important statutory interpretation safeguards
-- Under Federal Law 132-FZ, tour-operator and travel-agent status must be assessed against the actual activity and current law. Do not infer exemption from registration or financial-security requirements solely from the fact that a product is called an excursion.
-- The statutory exception concerning excursion services in the Russian Federation for no more than 24 consecutive hours relates to the specified financial-security requirement; it does not waive other consumer, safety, contract, tax, advertising, personal-data or sector-specific obligations.
-- For agent payment flows, the exact supplier/agent roles and cash-register receipt attributes must be reviewed. Do not assume that an acquiring bank, payment provider or another agent automatically assumes the supplier's KKT obligations.
-- Personal-data localisation and Roskomnadzor notification must be assessed for the actual platform operator, data categories, purposes, systems and any cross-border transfers. Do not start production collection before the responsible operator and legal basis are identified.
+Использовать нейтральные фактические описания. Не заявлять о диагностике, лечении, излечении, результате реабилитации или медицинской эффективности, пока не проверены правовой статус поставщика, лицензия, услуга и рекламные утверждения. Отличать SPA/отдых от лицензируемых медицинских услуг. Для утверждений указывать поставщика, источник и дату.
 
+## 8. Международные направления
 
-## 12. Pre-incorporation control
-No RusTuristo operating entity has been selected. This is a deliberate pre-incorporation phase, not a permission to operate commercially as an unidentified person. Until the entity and data operator are identified:
-- do not sell ads, paid listings, subscriptions or lead services;
-- do not issue invoices or accept customer/partner funds on behalf of RusTuristo;
-- do not collect production traveller personal data, children’s data, passport data or health data;
-- use synthetic data in development and test environments;
-- keep partner discovery limited to proportionate business information, with a documented purpose and access control;
-- do not represent a project brand, domain, app or community as a registered legal entity.
+Для зарубежных направлений требуется отдельная проверка страны: правила продавца/агента, защита потребителей, санкции и доступность платежей, территория страхования, визы, передача данных, налоги и лицензирование местных поставщиков. Нельзя считать, что российское внутреннее разрешение даёт право продавать услуги за рубежом.
 
-## 13. Website, applications and community channels
-The website/PWA is the canonical product and source of current offer terms. Mobile applications, social communities and messaging channels must link back to canonical offer pages and must not create inconsistent price, seller, safety, insurance or cancellation claims.
+## 9. Обязательные блокирующие условия запуска
 
-Before launch, maintain:
-- operator and contact details, public offer/terms where applicable, privacy policy and data subject request process;
-- cookie/analytics/SDK inventory and consent/notice behaviour as legally required;
-- accessible and understandable user notices, including short-form summaries;
-- content moderation, complaint, correction, takedown and partner suspension procedures;
-- platform-store privacy disclosures and account/data deletion workflow if registration exists;
-- records of marketing consent and unsubscribe/suppression for direct marketing channels;
-- a current register of domains, apps, communities, administrators, vendors and data processors.
+- Неясен продавец или сторона договора.
+- Неясен статус туроператора/турагента.
+- Нет идентификации поставщика или договора.
+- Нет подтверждений безопасности/страхования для активности.
+- Не утверждены меры защиты детей.
+- Не определены получатель оплаты или роль в выдаче кассового чека.
+- Обработка персональных данных юридически не настроена.
+- Существенные утверждения невозможно подтвердить.
 
-## 14. Internet advertising and monetisation controls
-For every paid or otherwise promotional internet placement, determine whether it is advertising under Federal Law 38-FZ based on substance and context. Do not assume all partner listings are advertising or that all are exempt; maintain a written classification per placement format.
+## Источники для правовой проверки
 
-Where advertising rules apply, design for:
-- visible "Реклама" marking and advertiser identification;
-- ERID obtained through a registered advertising data operator before distribution, and placed in the required form;
-- transmission of complete and accurate campaign/contract/creative/placement data through the applicable ORD to ERIR;
-- post-placement reporting, corrections and evidence retention;
-- allocation of responsibility between advertiser, distributor, intermediary and advertising-system operator in the contract and workflow;
-- pre-publication screening of restricted/prohibited subject matter and internet resources where advertising is prohibited;
-- assessment of Article 18.2 mandatory contributions and the applicable calculation/filing process;
-- consent and legal basis for email, SMS, push and other direct marketing where required.
+- 132-ФЗ, действующая редакция и изменения.
+- 152-ФЗ о персональных данных.
+- 54-ФЗ о применении контрольно-кассовой техники.
+- Закон РФ №2300-1 о защите прав потребителей.
+- 38-ФЗ о рекламе.
+- Действующие правила организованной перевозки детей, включая ПП РФ №680 от 02.06.2026, вступающее в силу 01.09.2026.
+- Применимые региональные, муниципальные, отраслевые правила и правила промышленных площадок.
 
-Advertising integrations must fail closed: no paid campaign goes live if advertiser identity, classification, required ERID, marking, reporting owner or required approvals are missing. Keep organic editorial content, partner factual listing and paid promotion distinguishable in UI and data.
+Документ задаёт продуктовую основу управления рисками и не является юридическим заключением.
 
-## 15. Technical security and privacy controls
-Security requirements are risk-based and must be mapped to the actual information system and personal-data categories. Before production:
-- data inventory, purpose/retention schedule, data-flow map and processor register;
-- threat model and access matrix; MFA for administrators and partner staff; least privilege;
-- encryption in transit, managed secrets, secure session/token handling, rate limiting and abuse controls;
-- backups, restore tests, incident response, vulnerability management and security logging;
-- secure development, dependency scanning, code review, staging and release approvals;
-- data-subject request, correction, export and deletion processes as applicable;
-- assess FSTEC/Russian Government security requirements for the actual personal-data information system; do not claim a specific compliance class before assessment.
+## 10. Подтверждённые решения пилота (29.11.2026)
+
+- Юрисдикция: Российская Федерация.
+- Регион пилота: Свердловская область.
+- Коммерческая архитектура: гибридная, реализуемая через отдельные режимы допуска, описанные в COMMERCIAL_MODES_AND_GATES.md.
+- Базовая модель MVP: указанный партнёр/поставщик предполагается раскрытым продавцом и стороной договора; клиент заключает договор и платит поставщику напрямую.
+- RusTuristo не принимает, не хранит, не объединяет, не разделяет и не возвращает деньги клиентов в MVP.
+- Услуги платформы, реклама, SaaS или привлечение обращений с оплатой партнёром требуют отдельных письменных условий и бухгалтерской/налоговой проверки.
+- Агентский/турагентский режим отключён до правовой классификации конкретной сделки, проверки актуальных реестров, агентского договора, раскрытия информации, налогов и ККТ.
+- RusTuristo как продавец, организатор или туроператор не входит в MVP и не разрешён.
+- Юридическое лицо/ИП — оператор самого RusTuristo — ещё не выбрано. Его нельзя путать с партнёром/поставщиком, продающим размещённую услугу. До коммерческого запуска и настройки производственной обработки данных необходимо определить оператора платформы и оператора персональных данных.
+
+Модель «партнёр — продавец» является операционным решением, а не юридическим заключением для любого возможного предложения. Фактические договоры, состав предложения, коммуникации, путь клиента, движение денег и операционный контроль могут изменить классификацию. Проверять каждое предложение до публикации.
+
+## 11. Важные предостережения по толкованию закона
+
+- По 132-ФЗ статус туроператора и турагента оценивается исходя из фактической деятельности и действующей редакции закона. Нельзя делать вывод об освобождении от реестра или финансового обеспечения только потому, что продукт назван экскурсией.
+- Законодательное исключение для экскурсионных услуг в РФ продолжительностью не более 24 часов подряд относится к указанному требованию финансового обеспечения; оно не отменяет прочие обязанности по защите потребителей, безопасности, договорам, налогам, рекламе, персональным данным и отраслевым правилам.
+- Для агентских платёжных схем необходимо проверить точные роли поставщика/агента и реквизиты кассового чека. Нельзя считать, что банк-эквайер, платёжный провайдер или другой агент автоматически принимает на себя обязанности поставщика по ККТ.
+- Локализацию персональных данных и уведомление Роскомнадзора необходимо оценивать для фактического оператора, категорий данных, целей, систем и трансграничных передач. Не начинать производственный сбор до определения ответственного оператора и правового основания.
+
+## 12. Контроль до регистрации оператора
+
+Оператор RusTuristo ещё не выбран. Это намеренный подготовительный этап до регистрации, а не разрешение вести коммерческую деятельность от имени неопределённого лица. Пока оператор и оператор данных не определены:
+- не продавать рекламу, платные карточки, подписки или услуги по привлечению обращений;
+- не выставлять счета и не принимать деньги клиентов/партнёров от имени RusTuristo;
+- не собирать производственные персональные данные путешественников, детей, паспортные или медицинские сведения;
+- использовать синтетические данные в разработке и тестировании;
+- ограничить изучение партнёров соразмерными деловыми сведениями с документированной целью и контролем доступа;
+- не представлять бренд, домен, приложение или сообщество проекта как зарегистрированное юридическое лицо.
+
+## 13. Сайт, приложения и каналы сообществ
+
+Сайт/PWA — канонический продукт и источник действующих условий предложений. Мобильные приложения, сообщества в социальных сетях и каналы мессенджеров должны вести на канонические страницы и не создавать противоречивые заявления о цене, продавце, безопасности, страховании или отмене.
+
+До запуска поддерживать:
+- сведения об операторе и контакты, публичную оферту/условия при необходимости, политику конфиденциальности и процесс запросов субъектов данных;
+- реестр cookie/аналитики/SDK и предусмотренное законом поведение согласий/уведомлений;
+- доступные и понятные уведомления для пользователей, включая краткие версии;
+- процедуры модерации, жалоб, исправлений, снятия публикаций и приостановки партнёров;
+- сведения о конфиденциальности для магазинов приложений и процесс удаления учётной записи/данных, если предусмотрена регистрация;
+- записи согласий на маркетинг и отписки/подавления для каналов прямого маркетинга;
+- актуальный реестр доменов, приложений, сообществ, администраторов, поставщиков и обработчиков данных.
+
+## 14. Контроль интернет-рекламы и монетизации
+
+Для каждого платного или иного рекламного интернет-размещения определять, является ли оно рекламой по 38-ФЗ с учётом сути и контекста. Не считать автоматически, что все карточки партнёров являются рекламой или что все они освобождены от требований; вести письменную классификацию каждого формата.
+
+Если применяются рекламные требования, предусмотреть:
+- видимую маркировку «Реклама» и идентификацию рекламодателя;
+- получение ERID через зарегистрированного оператора рекламных данных до распространения и размещение идентификатора в установленной форме;
+- передачу полных и точных сведений о кампании/договоре/материале/размещении через соответствующий ОРД в ЕРИР;
+- отчётность после размещения, исправления и хранение доказательств;
+- распределение ответственности между рекламодателем, рекламораспространителем, посредником и оператором рекламной системы в договоре и процессе;
+- проверку запрещённой тематики и интернет-ресурсов до публикации;
+- оценку обязательных отчислений по статье 18.2 и порядка расчёта/отчётности;
+- согласие и правовое основание для email, SMS, push и других каналов прямого маркетинга, когда требуется.
+
+Рекламные интеграции должны работать по принципу отказа при неопределённости: платная кампания не запускается, если отсутствуют сведения о рекламодателе, классификация, обязательный ERID, маркировка, ответственный за отчётность или необходимые согласования. Органический редакционный контент, фактические карточки партнёров и платное продвижение должны различаться в интерфейсе и данных.
+
+## 15. Техническая безопасность и конфиденциальность
+
+Требования безопасности должны учитывать риск и соответствовать фактической информационной системе и категориям персональных данных. До производственного запуска:
+- инвентаризация данных, цели/сроки хранения, карта потоков и реестр обработчиков;
+- модель угроз и матрица доступа; MFA администраторам и сотрудникам партнёров; минимально необходимые права;
+- шифрование при передаче, управление секретами, безопасная работа с сессиями/токенами, ограничение частоты запросов и защита от злоупотреблений;
+- резервные копии, тесты восстановления, реагирование на инциденты, управление уязвимостями и журналы безопасности;
+- безопасная разработка, сканирование зависимостей, проверка кода, тестовая среда и согласование выпуска;
+- процессы запросов субъектов данных, исправления, экспорта и удаления по применимости;
+- оценка требований ФСТЭК и Правительства РФ к фактической информационной системе персональных данных; не заявлять класс соответствия до оценки.
