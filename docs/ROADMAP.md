@@ -162,3 +162,18 @@ Track provider prospects and approval rate; offer evidence completeness and fres
 - No paid advertising before format classification, advertiser identity, required ERID/marking/reporting and fiscal treatment are ready.
 - No claims of certification, blanket insurance or verification without scope-specific evidence.
 - A missing document or external status is UNKNOWN, not proof of failure or success.
+
+
+## First 90-day pilot execution plan
+
+The detailed stage-gated plan is maintained in `docs/PILOT_90_DAY_PLAN.md`. It is the execution baseline for the first validation cycle.
+
+- **Pilot wedge:** industrial and production visits in Sverdlovsk Oblast for adults and organised adult groups. Child-group operations, transport, medical services, package tours and customer-money flows remain out of scope.
+- **Days 1–7:** mobilise owners, freeze scope, create partner CRM, discovery scripts, task board and risk register.
+- **Days 8–30:** map 30 providers, document 15 provider conversations, target 8 non-binding interested providers and 5 information packs; conduct 20 demand interviews; produce clickable synthetic-data website prototype.
+- **Days 31–60:** test onboarding with 5 provider records, simulate the lead handoff using synthetic data, deliver catalogue/provider/offer prototype and obtain bounded legal/tax/privacy review.
+- **Days 61–90:** validate unit economics, obtain provider continuation and buyer-interest signals, conduct 5 usability walkthroughs, produce GO / REVISE / STOP decision memo.
+- **Initial core:** Founder/Product Owner, Operations & Partner Manager, fractional Product/Technology Lead, provider acquisition support and external legal/tax/accounting specialists as needed. Additional roles are activated only against measured workload.
+- **Budget:** planning envelope 30,000–115,000 RUB, with an absolute 115,000 RUB ceiling. First tranche ≤25,000 RUB; later tranches require G1/G2 acceptance. These are pre-incorporation preparation limits, not company expenses or authorisation to promise reimbursement.
+- **Release gates:** G1 Day 30 supply/demand signal; G2 Day 60 repeatable workflow, honest evidence states and plausible legal path; G3 Day 90 evidence-backed GO / REVISE / STOP. GO authorises preparation of a separate incorporation/launch package, not commercial launch.
+- **Commercial boundary:** no referral rewards, commission, salaries, paid placements, paid ads, live inquiry forms, customer funds or production traveller data during this validation cycle.
