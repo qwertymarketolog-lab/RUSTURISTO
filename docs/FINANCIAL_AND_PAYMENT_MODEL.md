@@ -1,129 +1,136 @@
-# Financial and Payment Model
+# RusTuristo — Финансовая модель и модель платежей
 
-Status: DRAFT — accountant, tax adviser, acquiring bank and counsel review required.  
-Jurisdiction: Russian Federation. Pilot: Sverdlovsk Oblast. Commercial architecture: hybrid.
+Статус: ЧЕРНОВИК — требуется проверка бухгалтером, налоговым консультантом, банком-эквайером и юристом.  
+Юрисдикция: Российская Федерация. Пилот: Свердловская область. Коммерческая архитектура: гибридная.
 
-## 1. Approved MVP money flow — partner is seller
-- Customer submits an inquiry through RusTuristo.
-- Named provider confirms availability and final terms directly with customer.
-- Customer contracts with and pays the provider directly.
-- Provider issues the legally required fiscal receipt/document for its service.
-- RusTuristo invoices the provider for a separately documented platform, advertising, SaaS or lead-generation service, if the agreed contractual trigger is met.
-- No customer funds pass through RusTuristo; no deposits, wallets, pooling, split settlements, payment links in the platform's name or refunds on behalf of providers.
+## 1. Утверждённый денежный поток MVP — продавец партнёр
 
-This is the approved default for the Sverdlovsk Oblast pilot, subject to legal review of the actual customer journey and offer.
+- Клиент направляет запрос через RusTuristo.
+- Указанный поставщик напрямую с клиентом подтверждает доступность и окончательные условия.
+- Клиент заключает договор с поставщиком и платит ему напрямую.
+- Поставщик выдаёт предусмотренный законом кассовый чек/документ за свою услугу.
+- RusTuristo выставляет поставщику документы за отдельно оформленную услугу платформы, рекламы, SaaS или привлечения обращений, если наступило согласованное договором событие.
+- Деньги клиента не проходят через RusTuristo; нет депозитов, кошельков, объединения средств, разделённых расчётов, платёжных ссылок от имени платформы или возвратов за поставщиков.
 
-## 2. Hybrid revenue modes — separate contracts and gates
-| Mode | Revenue source | Customer money handled by RusTuristo? | Status |
+Это утверждённая базовая модель для пилота в Свердловской области при условии правовой проверки фактического пути клиента и предложения.
+
+## 2. Гибридные режимы выручки — отдельные договоры и допуски
+
+| Режим | Источник выручки | RusTuristo обрабатывает деньги клиента? | Статус |
 |---|---|---:|---|
-| A. Lead generation | Fixed qualified-lead fee or agreed success fee from provider | No | MVP candidate; contract and attribution rules required |
-| B. Partner platform services | SaaS subscription, listing or advertising fee | No | After entity, tax, invoicing and ad disclosures are configured |
-| C. Disclosed agency / travel-agent | Commission under agency agreement | Potentially, depending on payment design | DISABLED pending legal classification, registry, contract, KKT and tax review |
-| D. Platform seller / tour operator | Sale of own service or tourist product | Yes / potentially | OUT OF MVP; separate approval and statutory readiness required |
+| А. Привлечение обращений | Фиксированная плата за квалифицированное обращение или согласованная плата за результат от поставщика | Нет | Кандидат для MVP; нужны договор и правила атрибуции |
+| Б. Услуги платформы партнёрам | SaaS-подписка, плата за карточку или рекламу | Нет | После регистрации оператора, настройки налогов, документов и рекламных раскрытий |
+| В. Раскрытая агентская/турагентская деятельность | Вознаграждение по агентскому договору | Возможно, зависит от платёжной схемы | ОТКЛЮЧЕНО до правовой классификации, проверки реестра, договора, ККТ и налогов |
+| Г. Платформа как продавец/туроператор | Продажа собственной услуги или туристского продукта | Да / возможно | ВНЕ MVP; требуется отдельное разрешение и готовность по закону |
 
-“Hybrid” does not mean one transaction can obscure who sells, performs, receives payment or bears refund obligations. The role must be explicit for every offer and transaction.
+«Гибридная» модель не означает, что в одной сделке можно скрыть, кто продаёт, оказывает услугу, получает оплату или отвечает за возврат. Роль должна быть явно определена для каждого предложения и каждой сделки.
 
-## 3. Partner fee design
-Before charging a partner, record:
-- legal name, INN/OGRNIP/OGRN and authorised signatory;
-- exact service supplied by RusTuristo;
-- fee basis: fixed subscription, published placement, accepted qualified lead or success fee;
-- objective definition of a qualified lead and duplicate/invalid lead treatment;
-- attribution window and evidence source for success fees;
-- invoice/act/document workflow and payment due date;
-- VAT/tax status and tax treatment confirmed by accountant;
-- cancellation, dispute and adjustment rules;
-- advertising labelling and placement disclosure where relevant.
+## 3. Модель платы партнёра
 
-Do not recognise platform revenue solely because a customer opened a listing or submitted an unqualified form. Recognise revenue according to the signed contract and applicable accounting/tax rules.
+До взимания платы с партнёра зафиксировать:
+- юридическое наименование, ИНН/ОГРНИП/ОГРН и уполномоченного подписанта;
+- точную услугу, которую оказывает RusTuristo;
+- основание платы: фиксированная подписка, опубликованное размещение, принятое квалифицированное обращение или плата за результат;
+- объективное определение квалифицированного обращения и правила обработки дублей/недействительных обращений;
+- окно атрибуции и источник доказательств для платы за результат;
+- процесс счетов/актов/документов и срок оплаты;
+- статус НДС/налоговый режим и налоговый учёт, подтверждённые бухгалтером;
+- правила отмены, споров и корректировок;
+- маркировку рекламы и раскрытие размещения, если применимо.
 
-## 4. Future agency and customer-payment modes — hard gate
-Before enabling any agent or payment feature, obtain written review covering:
-- exact legal classification under Federal Law 132-FZ and other applicable law;
-- whether activity requires travel-agent/tour-operator registry entry or other status;
-- disclosed principal, authority, scope of agency and customer-facing disclosures;
-- seller/recipient of funds and legal role of each payment intermediary;
-- KKT user, receipt issuer, required agent and supplier attributes, including supplier identity/INN where applicable;
-- tax recognition of principal and agent revenue;
-- settlement reconciliation, refunds, partial refunds, cancellations, chargebacks and complaints;
-- bank/acquirer approval and payment-provider contract;
-- customer support ownership and evidence/audit trail.
+Не признавать выручку платформы только потому, что клиент открыл карточку или отправил неквалифицированную форму. Выручку признавать по подписанному договору и применимым правилам бухгалтерского/налогового учёта.
 
-A payment provider or agent does not automatically remove supplier or agent statutory KKT duties. Receipt configuration must be tested against the actual contract and payment flow.
+## 4. Будущая агентская модель и приём платежей клиентов — строгий допуск
 
-## 5. Unit economics
-Track per lead and per completed provider-reported booking:
-- qualified leads and duplicate/invalid rate;
-- provider acceptance rate;
-- conversion to paid service (provider-confirmed);
-- gross booking value (informational only in MVP);
-- platform revenue by fee type;
-- acquisition cost;
-- variable moderation, verification and support cost;
-- refunds/cancellations and chargebacks only where borne by platform;
-- contribution margin and collection delay.
+До включения любой агентской или платёжной функции получить письменную проверку:
+- точной правовой классификации по 132-ФЗ и другим применимым законам;
+- необходимости включения в реестр турагентов/туроператоров или получения иного статуса;
+- раскрытого принципала, полномочий, объёма агентирования и информации для клиента;
+- продавца/получателя денег и юридической роли каждого платёжного посредника;
+- пользователя ККТ, лица, выдающего чек, обязательных реквизитов агента и поставщика, включая идентичность/ИНН поставщика, если требуется;
+- налогового признания выручки принципала и агента;
+- сверки расчётов, возвратов, частичных возвратов, отмен, оспаривания платежей и жалоб;
+- одобрения банка/эквайера и договора с платёжным провайдером;
+- ответственности за поддержку клиентов и доказательную/аудиторскую историю.
 
-Contribution margin = recognised platform revenue − variable acquisition cost − variable moderation/verification/support cost − payment fees borne by platform − refunds/chargebacks borne by platform.
+Платёжный провайдер или агент автоматически не снимает предусмотренные законом обязанности поставщика или агента по ККТ. Настройка чека должна проверяться на фактическом договоре и платёжном потоке.
 
-Gross booking value is not RusTuristo revenue.
+## 5. Экономика единицы
 
-## 6. Financial controls
-- Operate through a legally identified business entity/IP; do not mix business and personal funds.
-- No customer funds accepted in MVP.
-- Maintain numbered lead IDs and immutable attribution history.
-- Reconcile partner lead reports and success-fee statements monthly.
-- Issue invoices/acts and maintain accounting records under the selected entity's tax regime.
-- Do not promise guaranteed bookings or guaranteed partner revenue.
-- No customer-money handling until the separate payment gate is approved.
+Отслеживать по каждому обращению и завершённому бронированию, подтверждённому поставщиком:
+- квалифицированные обращения и долю дублей/недействительных;
+- долю принятия обращений поставщиками;
+- конверсию в оплаченную услугу (подтверждённую поставщиком);
+- общий объём бронирований (только справочный показатель в MVP);
+- выручку платформы по типам платы;
+- стоимость привлечения;
+- переменные расходы на модерацию, проверку и поддержку;
+- возвраты/отмены и оспаривания платежей только там, где их несёт платформа;
+- маржинальный доход и задержку поступления оплаты.
 
-## 7. Cost and capital policy
-“No own capital” means no owned inventory, transport fleet or advance purchase of tour capacity. It does not mean zero operating costs. Budget for legal/accounting review, data protection, hosting, moderation, verification, insurance appropriate to the platform's own activities and customer support. Validate demand before paid integrations.
+Маржинальный доход = признанная выручка платформы − переменная стоимость привлечения − переменные расходы на модерацию/проверку/поддержку − платёжные комиссии за счёт платформы − возвраты/оспаривания за счёт платформы.
 
+Общий объём бронирований не является выручкой RusTuristo.
 
-## 8. Pre-incorporation / no-entity state
-As of 2026-11-29, no legal entity or individual entrepreneur has been selected to operate RusTuristo. Therefore:
-- no commercial invoice, paid listing, subscription, commission, ad placement sale or platform fee may be issued/collected in the name of RusTuristo;
-- no contract may imply that an unformed RusTuristo entity is the supplier or commercial operator;
-- do not use a founder's personal bank account as a substitute for a business settlement account;
-- no customer funds, deposits or partner funds may be received;
-- continue non-commercial discovery, product design and partner interviews; record any pre-contractual commitments as non-binding until a proper contracting party exists;
-- before paid activity, choose the legal form, register it, confirm tax regime/accounting, open required accounts and approve contract templates with Russian counsel/accountant.
+## 6. Финансовый контроль
 
-## 9. Advertising revenue and statutory-cost gate
-Advertising is a potential future revenue stream, not currently enabled. Before selling or distributing paid advertising, classify RusTuristo's actual role for each placement: advertiser, advertising distributor, advertising system operator, intermediary/agent or service provider. Contract labels alone do not decide the role.
+- Работать через юридически определённое юрлицо/ИП; не смешивать личные и деловые деньги.
+- В MVP не принимать деньги клиентов.
+- Вести нумерованные идентификаторы обращений и неизменяемую историю атрибуции.
+- Ежемесячно сверять отчёты поставщиков по обращениям и ведомости платы за результат.
+- Выставлять счета/акты и вести учёт по налоговому режиму выбранного оператора.
+- Не обещать гарантированные бронирования или выручку партнёрам.
+- Не обрабатывать деньги клиентов до отдельного допуска платёжной модели.
 
-The financial model must account for:
-- ORD/ERIR workflow and ERID token acquisition before distribution where required;
-- mandatory "Реклама" label and advertiser identification where required;
-- campaign, creative, contract, placement, impression/statistics and correction records;
-- role allocation for reporting and evidence retention;
-- possible mandatory contribution under Article 18.2 of Federal Law 38-FZ (currently 3% of the applicable income base for covered internet-advertising distribution activity), subject to the statutory scope, exclusions, calculation rules and Government Decree No. 1224;
-- VAT/tax treatment and whether the revenue is advertising distribution or another platform service;
-- moderation, prohibited-content and restricted-resource checks.
+## 7. Политика расходов и капитала
 
-Do not automatically apply 3% to all RusTuristo revenue. Equally, do not assume that calling a placement "listing", "promotion" or "platform service" excludes it. Obtain written accountant/legal classification before pricing or invoicing.
+«Без собственного капитала» означает отсутствие собственного товарного запаса, транспортного парка или предварительной покупки туристических мощностей. Это не означает нулевых операционных расходов. Планировать расходы на юридическую/бухгалтерскую проверку, защиту данных, хостинг, модерацию, проверку, страхование собственной деятельности платформы и поддержку клиентов. Проверять спрос до платных интеграций.
 
+## 8. Этап до регистрации / отсутствие оператора
 
-## 10. Future referral acquisition cost and money distribution
+По состоянию на 29.11.2026 юридическое лицо или ИП для RusTuristo не выбрано. Поэтому:
+- нельзя выставлять/получать от имени RusTuristo коммерческие счета, плату за карточки, подписки, комиссии, продажу рекламы или плату за услуги платформы;
+- договор не должен создавать впечатление, что не созданное юрлицо RusTuristo является поставщиком или коммерческим оператором;
+- личный банковский счёт основателя нельзя использовать вместо расчётного счёта бизнеса;
+- нельзя принимать деньги клиентов, предоплаты или средства партнёров;
+- можно продолжать некоммерческое исследование, проектирование продукта и интервью с партнёрами; преддоговорные договорённости должны оставаться необязывающими до появления надлежащей стороны договора;
+- до платной деятельности выбрать правовую форму, зарегистрировать её, подтвердить налоговый режим/учёт, открыть необходимые счета и согласовать шаблоны договоров с российским юристом/бухгалтером.
 
-This section is a design control only; referral payouts are disabled while RusTuristo is pre-incorporation.
+## 9. Рекламная выручка и обязательные расходы
 
-Potential separately contracted service chain, after approval:
-1. Customer pays the named service provider directly for the provider's service.
-2. Provider pays RusTuristo for its separately documented platform or lead-generation service.
-3. RusTuristo pays a referral publisher for a separately documented, accepted marketing/information distribution service under a separate contract.
+Реклама — возможный будущий источник выручки, сейчас функция отключена. До продажи или распространения платной рекламы классифицировать фактическую роль RusTuristo для каждого размещения: рекламодатель, рекламораспространитель, оператор рекламной системы, посредник/агент или поставщик услуги. Одних договорных названий для определения роли недостаточно.
 
-This is not a split of customer funds and must not be represented as one. The referral publisher does not receive customer money and has no authority to bind the provider or RusTuristo.
+Финансовая модель должна учитывать:
+- процесс ОРД/ЕРИР и получение ERID до распространения, когда требуется;
+- обязательную маркировку «Реклама» и идентификацию рекламодателя, когда требуется;
+- сведения о кампании, материале, договоре, размещении, показах/статистике и исправлениях;
+- распределение ответственности за отчётность и хранение подтверждений;
+- возможное обязательное отчисление по статье 18.2 38-ФЗ (сейчас 3% от применимой базы дохода для подпадающей под норму деятельности по распространению интернет-рекламы) с учётом сферы действия закона, исключений, правил расчёта и ПП РФ №1224;
+- НДС/налоговый режим и классификацию выручки как распространения рекламы или иной услуги платформы;
+- модерацию, проверку запрещённого контента и ограниченных ресурсов.
 
-Before activation, approve:
-- whether the actual activity is advertising/information distribution, lead generation, intermediary or agency activity;
-- the exact legal form and tax regime available to the referral publisher;
-- objective deliverable and acceptance trigger (for example, a valid, unique, non-fraudulent qualified introduction);
-- attribution window, duplicate/self-referral rules, provider acknowledgement and dispute evidence;
-- contract, invoice/act/receipt and withholding/reporting treatment;
-- data access and disclosure limits;
-- unit economics after both acquisition and fulfilment costs.
+Не применять 3% автоматически ко всей выручке RusTuristo. Но и не считать, что название размещения «карточка», «продвижение» или «услуга платформы» исключает его из нормы. До определения цены или выставления документов получить письменную правовую/бухгалтерскую классификацию.
 
-Do not assume that NPD/self-employed status is compatible with an agency, commission or mandate agreement. If a referral publisher is authorised to represent a principal, negotiate terms, accept bookings or conclude transactions, the workflow must be reclassified and the relevant legal/tax gate repeated.
+## 10. Будущая стоимость привлечения через рекомендации и распределение выплат
 
-A referral payout must never be calculated as a percentage of customer funds received by RusTuristo, because the MVP does not receive those funds. Any success-linked formula must be separately reviewed for agency/intermediary, advertising and tax implications.
+Этот раздел — только проектное правило; выплаты за рекомендации отключены на этапе до регистрации RusTuristo.
+
+Возможная цепочка отдельно оформленных услуг после допуска:
+1. Клиент напрямую платит указанному поставщику за его услугу.
+2. Поставщик платит RusTuristo за отдельно документированную услугу платформы или привлечения обращений.
+3. RusTuristo платит распространителю рекомендаций за отдельно документированную и принятую услугу маркетинга/распространения информации по отдельному договору.
+
+Это не разделение денег клиента и не должно так представляться. Распространитель рекомендаций не получает деньги клиента и не имеет полномочий связывать обязательствами поставщика или RusTuristo.
+
+До включения утвердить:
+- является ли фактическая деятельность рекламой/распространением информации, привлечением обращений, посредничеством или агентской деятельностью;
+- допустимую правовую форму и налоговый режим распространителя рекомендаций;
+- объективный результат и условие приёмки (например, действительное, уникальное, не мошенническое квалифицированное знакомство);
+- окно атрибуции, правила дублей/саморекомендаций, подтверждение поставщика и доказательства для споров;
+- договор, счёт/акт/чек и налоговую отчётность/удержания;
+- ограничения доступа к данным и раскрытия информации;
+- экономику единицы с учётом затрат привлечения и оказания услуги.
+
+Не считать, что режим НПД/самозанятость совместимы с агентским договором, договором комиссии или поручения. Если распространитель уполномочен представлять принципала, согласовывать условия, принимать бронирования или заключать сделки, процесс должен быть переклассифицирован и пройти соответствующую правовую/налоговую проверку повторно.
+
+Вознаграждение за рекомендацию никогда не должно рассчитываться как доля денег клиента, поступивших RusTuristo: в MVP платформа эти деньги не получает. Любая формула оплаты за результат отдельно проверяется на агентские/посреднические, рекламные и налоговые последствия.
