@@ -1,294 +1,323 @@
-# RusTuristo Operating Model and Role Playbook
+# RusTuristo — Операционная модель и справочник ролей
 
-Status: DRAFT — operating baseline; legal, tax and accounting review required before engagement or payment
-Date: 2026-11-29
-Jurisdiction: Russian Federation
-Pilot: Sverdlovsk Oblast
-Current state: pre-incorporation; non-commercial preparation
+Статус: ЧЕРНОВИК — операционная основа; до привлечения людей и выплат требуется правовая, налоговая и бухгалтерская проверка  
+Дата: 29.11.2026  
+Юрисдикция: Российская Федерация  
+Пилот: Свердловская область  
+Текущее состояние: подготовка до регистрации; без коммерческой деятельности
 
-## 1. Purpose
+## 1. Назначение
 
-This document defines how RusTuristo work is divided, assigned, checked and rewarded. It is the operating instruction for founders, employees, contractors, referral partners and service providers.
+Документ определяет, как работа RusTuristo распределяется, назначается, проверяется и вознаграждается. Это рабочая инструкция для основателей, сотрудников, подрядчиков, партнёров по рекомендациям и поставщиков услуг.
 
-The platform is not built by hiring a large staff. It starts with a small accountable core, external specialists for regulated or infrequent work, and a partner network. A person may hold several roles during the pilot, but each task/result has exactly one accountable owner.
+Платформа не строится путём найма большого штата. Начинаем с небольшого ответственного ядра, внешних специалистов для регулируемых или нерегулярных задач и партнёрской сети. Один человек может совмещать несколько ролей, но у каждой задачи/результата ровно один ответственный за итог.
 
-## 2. Current legal and operating boundary
+## 2. Текущие правовые и операционные ограничения
 
-Until an operating legal entity or individual entrepreneur is selected and registered, and the relevant contracts and legal controls are approved:
-- work is limited to research, product design, prototype development, non-binding partner discovery and internal preparation;
-- no one may promise paid work, commissions, employment, revenue share or payment on behalf of RusTuristo;
-- no commercial referral programme, paid lead routing, paid placement, subscription, invoice, customer-money flow or production traveller-data collection may start;
-- draft role cards and templates are planning documents, not offers of employment or contracts;
-- no person may use a founder's personal bank account as the platform's business account.
+Пока оператор RusTuristo (юрлицо или ИП) не выбран и не зарегистрирован, а необходимые договоры и контрольные меры не утверждены:
+- работа ограничивается исследованиями, проектированием продукта, разработкой прототипа, необязывающим изучением партнёров и внутренней подготовкой;
+- нельзя обещать оплачиваемую работу, комиссии, трудоустройство, долю выручки или выплаты от имени RusTuristo;
+- нельзя запускать коммерческую программу рекомендаций, платную передачу обращений, платные размещения, подписки, счета, денежные потоки клиентов или производственный сбор данных путешественников;
+- черновые карточки ролей и шаблоны являются плановыми документами, а не предложениями о работе или договорами;
+- личный банковский счёт основателя нельзя использовать как расчётный счёт платформы.
 
-After registration, each role is activated only with an approved engagement model, written scope, deliverables, compensation trigger, tax/document process and access permissions.
+После регистрации каждая роль активируется только при наличии утверждённой модели отношений, письменного объёма работ, результатов, условия вознаграждения, налогового/документального процесса и разрешений доступа.
 
-## 3. Lean team: who is needed first
+## 3. Компактная команда: кто нужен в первую очередь
 
-### Core operating group — first pilot
-1. Founder / Product Owner — one accountable decision-maker for mission, priorities, budget limits, product acceptance and release gates.
-2. Operations & Partner Manager — coordinates provider onboarding, task flow, service quality, deadlines and partner communication. Initially can be a part-time role or founder-held responsibility; do not create a permanent payroll position before workload is proven.
-3. Product/Technology Lead — owns architecture, delivery, security baseline, technical quality and releases. May be a fractional contractor or development studio under a defined statement of work.
-4. External legal/tax/accounting support — engaged for bounded reviews and documents; not a full-time hire at MVP.
-5. Provider partners — actual enterprises, guides, accommodation/recreation providers and other service suppliers. They remain responsible for their own service and customer contract where the approved model says they are the seller.
+### Основная операционная группа — первый пилот
 
-### Add only when a measured bottleneck exists
-- Regional Coordinator — manages provider coverage and local verification in a defined territory.
-- Referral Partner — independently introduces potential customers or providers through an attributable link/code, subject to approved legal model.
-- Content & SEO Editor — creates and maintains factual catalogue content.
-- Safety / Quality Reviewer — reviews activity-specific safety evidence; independent specialist for higher-risk categories.
-- Customer Support Specialist — handles customer requests and complaint routing under approved privacy and service procedures.
-- Advertising & Growth Specialist — runs classified and compliant campaigns after the advertising gate.
-- Finance / Reconciliation Specialist — reconciles provider lead reports, invoices and partner fees after commercial activation.
+1. **Основатель / владелец продукта** — единственный ответственный за миссию, приоритеты, бюджетные лимиты, приёмку продукта и контрольные решения о выпуске.
+2. **Руководитель операций и партнёрской сети** — координирует подключение поставщиков, поток задач, качество сервиса, сроки и коммуникации. На старте это может быть частичная занятость или ответственность основателя; не создавать постоянную штатную единицу до подтверждения нагрузки.
+3. **Руководитель продукта / технологий** — отвечает за архитектуру, реализацию, базовую безопасность, техническое качество и выпуски. Может работать частично или как студия разработки по чёткому техническому заданию.
+4. **Внешняя правовая/налоговая/бухгалтерская поддержка** — привлекается для ограниченных проверок и документов; не требуется постоянный специалист в MVP.
+5. **Поставщики-партнёры** — реальные предприятия, гиды, объекты размещения/отдыха и другие поставщики услуг. Они отвечают за собственную услугу и договор с клиентом, если утверждённая модель определяет их продавцами.
 
-Do not hire all roles at once. One person can cover several functions, but incompatible approvals must be separated where a conflict of interest exists (for example, a person should not be the sole creator and approver of their own high-risk verification decision).
+### Добавлять только при подтверждённом узком месте
 
-## 4. Role catalogue and responsibility boundaries
+- Региональный координатор — отвечает за охват поставщиков и локальную проверку в определённой территории.
+- Партнёр по рекомендациям — самостоятельно знакомит потенциальных клиентов или поставщиков через отслеживаемую ссылку/код в рамках утверждённой правовой модели.
+- Редактор контента и SEO — создаёт и поддерживает фактический контент каталога.
+- Специалист по безопасности/качеству — проверяет доказательства безопасности конкретной активности; для повышенного риска привлекается независимый специалист.
+- Специалист поддержки клиентов — обрабатывает запросы и направляет жалобы по утверждённым процедурам конфиденциальности и обслуживания.
+- Специалист по рекламе и продвижению — проводит классифицированные и соответствующие закону кампании после рекламного допуска.
+- Специалист по финансам/сверке — сверяет отчёты поставщиков, счета и партнёрские платежи после коммерческой активации.
 
-### R-01 Founder / Product Owner
-**Mission:** protect the product direction and allocate scarce resources.
-- Sets quarterly outcomes, pilot category and geographic scope.
-- Approves roadmap changes, budgets, pricing principles and commercial-model changes.
-- Appoints one accountable owner for every workstream.
-- Accepts or rejects release evidence; may stop a launch.
-- Does not bypass legal, safety, privacy or evidence gates.
-**Outputs:** approved priorities, decision log, budget envelope, release decisions.
-**Measures:** milestone acceptance, validated demand, runway discipline, unresolved critical risks.
-**Cannot:** promise unapproved services, override a statutory restriction or mark evidence VERIFIED without review.
+Не нанимать всех одновременно. Один человек может выполнять несколько функций, но несовместимые согласования следует разделять при конфликте интересов (например, человек не должен быть единственным автором и утверждающим собственного решения о проверке высокорисковой активности).
 
-### R-02 Operations & Partner Manager
-**Mission:** make partner operations predictable and consistent.
-- Maintains partner pipeline, onboarding status, owners and next actions.
-- Coordinates collection and review of provider evidence.
-- Ensures each offer has a named provider, current facts, clear service scope and responsible reviewer.
-- Coordinates handoffs between referral partners, providers, moderation, support and product.
-- Tracks response times, stale records, complaints and corrective actions.
-- Escalates safety, legal, privacy, fraud and reputation risks immediately.
-**Outputs:** partner CRM, weekly operating report, overdue queue, issue log, partner status changes with reasons.
-**Measures:** onboarding cycle time, evidence completeness, provider response rate, stale-offer rate, complaint resolution time.
-**Cannot:** independently approve legal classification, insurance sufficiency, medical claims or high-risk child activities.
+## 4. Каталог ролей и границы ответственности
 
-### R-03 Provider Acquisition / Partner Manager
-**Mission:** recruit suitable service providers and convert interest into complete onboarding.
-- Identifies target providers in the pilot region.
-- Explains RusTuristo's current role and limitations accurately.
-- Collects business identity, authority, offer facts and evidence through approved channels.
-- Records objections, commercial expectations and next steps.
-- Does not guarantee bookings, customer volume, ranking or certification.
-**Outputs:** qualified provider prospects, completed intake packs, documented follow-ups.
-**Measures:** qualified prospects, completed applications, approval rate, active offer coverage and partner retention.
-**Boundary:** may not sign contracts or agree commercial terms without delegated authority.
+### R-01 Основатель / владелец продукта
 
-### R-04 Referral Partner / Referral Publisher
-**Mission:** introduce a potential customer or provider using a unique referral URL, code or campaign identifier.
-- Shares approved links and factual descriptions.
-- Does not alter prices, promise availability or make safety/health guarantees.
-- Does not negotiate, accept bookings, sign on behalf of RusTuristo/provider, collect money or access unnecessary personal data.
-- Discloses the referral relationship where legally required.
-- Uses only approved brand assets and copy.
-- Reports suspected spam, fraud, misleading claims or complaints.
-**Outputs:** attributable visits or introductions, according to the programme rules.
-**Measures:** valid unique referrals, qualified inquiries, invalid/fraud rate, cost per qualified inquiry, downstream conversion where lawfully and reliably reported.
-**Compensation:** no payment is promised in the pre-incorporation stage. After legal activation, the programme may use a fixed fee for a defined marketing/information service or another reviewed mechanism. A percentage tied to a transaction must be reviewed for agency/intermediary classification. NPD/self-employed status must not be assumed valid for agency, commission or mandate activity.
-**Boundary:** referral does not confer authority to represent the platform or provider.
+**Миссия:** защищать направление продукта и распределять ограниченные ресурсы.
+- Определяет квартальные результаты, категории пилота и географический объём.
+- Утверждает изменения дорожной карты, бюджеты, принципы ценообразования и изменения коммерческой модели.
+- Назначает одного ответственного за каждое направление.
+- Принимает или отклоняет доказательства готовности; может остановить выпуск.
+- Не обходит правовые, безопасностные, информационные или доказательные допуски.
 
-### R-05 Regional Coordinator
-**Mission:** maintain accurate local supply and local operating knowledge.
-- Builds a regional provider map and relationship register.
-- Arranges provider fact-checks and site visits only with permission.
-- Records visit date, scope, evidence and unresolved issues.
-- Coordinates local partner communications and escalations.
-**Outputs:** regional coverage map, verified source notes, provider follow-up queue.
-**Measures:** active provider coverage, completeness/freshness of local information, unresolved issue age.
-**Boundary:** a site visit is not a certification, safety audit or insurance guarantee.
+**Результаты:** утверждённые приоритеты, журнал решений, бюджетный лимит, решения о выпуске.  
+**Показатели:** приёмка этапов, подтверждённый спрос, дисциплина расходов, незакрытые критические риски.  
+**Не вправе:** обещать неутверждённые услуги, обходить законодательные ограничения или отмечать подтверждение как ПРОВЕРЕНО без проверки.
 
-### R-06 Content & SEO Editor
-**Mission:** publish useful, accurate and accessible information.
-- Writes provider and offer pages from attributable sources.
-- Maintains source URL/document, checked date, author and reviewer.
-- Labels estimates and unknowns; does not invent prices, availability, ratings or claims.
-- Obtains rights/permissions for text, photographs, logos and video.
-- Sends regulated, safety, child, medical and advertising claims for specialist review.
-**Outputs:** approved content records, correction log, content calendar.
-**Measures:** factual error rate, freshness, organic discovery and useful engagement.
-**Boundary:** cannot publish unreviewed offers or paid placements.
+### R-02 Руководитель операций и партнёрской сети
 
-### R-07 Safety / Quality Reviewer
-**Mission:** assess evidence within a defined competence and scope.
-- Reviews activity-specific route, restrictions, emergency arrangements, supervision, PPE and relevant insurance evidence.
-- Records what was checked, by whom, when, against which checklist and what remains unknown.
-- Blocks or escalates incomplete, expired or contradictory evidence.
-**Outputs:** review record, risk findings, conditions and re-review date.
-**Measures:** review completeness, overdue rechecks, incident trend and corrective-action closure.
-**Boundary:** no blanket certification; no review outside professional competence.
+**Миссия:** сделать работу с партнёрами предсказуемой и единообразной.
+- Ведёт воронку партнёров, статусы подключения, ответственных и следующие действия.
+- Координирует сбор и проверку подтверждений поставщиков.
+- Обеспечивает наличие у каждого предложения указанного поставщика, актуальных фактов, ясного объёма услуги и ответственного проверяющего.
+- Координирует передачу задач между партнёрами по рекомендациям, поставщиками, модерацией, поддержкой и продуктовой командой.
+- Отслеживает сроки ответа, устаревшие записи, жалобы и корректирующие действия.
+- Немедленно эскалирует риски безопасности, права, конфиденциальности, мошенничества и репутации.
 
-### R-08 Customer Support
-**Mission:** route requests and resolve platform-side service issues.
-- Identifies whether the issue concerns RusTuristo or the named provider.
-- Uses approved scripts and minimum necessary customer data.
-- Records case ID, owner, timestamps, response and escalation.
-- Does not promise refunds or outcomes outside its authority.
-**Outputs:** case log, resolution status, recurring-issue report.
-**Measures:** first response time, resolution time, reopen rate, complaint themes.
-**Boundary:** provider-service refunds remain with the provider unless a future approved model says otherwise.
+**Результаты:** CRM партнёров, недельный операционный отчёт, список просроченных задач, журнал проблем, изменения статусов партнёров с причинами.  
+**Показатели:** длительность подключения, полнота подтверждений, доля ответов поставщиков, доля устаревших предложений, срок решения жалоб.  
+**Не вправе:** самостоятельно утверждать правовую классификацию, достаточность страхования, медицинские заявления или высокорисковые активности с детьми.
 
-### R-09 Product / Technology Lead
-**Mission:** deliver a secure, maintainable platform with evidence-backed releases.
-- Owns architecture, API contracts, code review, test strategy, security and deployment controls.
-- Keeps synthetic data in development until data gates pass.
-- Implements role-based access, audit events and consent/data controls when authorised.
-- Maintains vendor portability and rollback procedures.
-**Outputs:** working increments, architecture decisions, test and release evidence, incident records.
-**Measures:** accepted milestones, defect escape rate, availability, security findings and delivery predictability.
-**Boundary:** no production data or payment/ad integration before corresponding approval.
+### R-03 Специалист по привлечению поставщиков
 
-### R-10 Legal / Tax / Accounting Specialists
-**Mission:** provide bounded professional review and maintain current legal/tax treatment.
-- Review entity form, contracts, advertising roles, referral/agency classification, consumer disclosures, data processing and regulated service categories.
-- Approve tax and document flow for each compensation model.
-- Record assumptions, source date, scope, limitations and open questions.
-**Outputs:** written opinions/checklists, approved templates, tax/accounting instructions.
-**Measures:** closure of assigned legal/tax gates and timeliness of reviews.
-**Boundary:** do not present an informal conversation as a formal legal opinion.
+**Миссия:** находить подходящих поставщиков услуг и превращать интерес в полный пакет подключения.
+- Находит целевых поставщиков в регионе пилота.
+- Точно объясняет текущую роль и ограничения RusTuristo.
+- Собирает деловые сведения, подтверждение полномочий, факты об услугах и документы через утверждённые каналы.
+- Записывает возражения, коммерческие ожидания и следующие шаги.
+- Не гарантирует бронирования, поток клиентов, рейтинг или сертификацию.
 
-### R-11 Advertising & Growth Specialist
-**Mission:** acquire audiences through lawful, measurable channels.
-- Uses approved creatives, channels, targeting and budgets.
-- Classifies placements and obtains required advertiser data, ERID/marking/reporting before distribution where applicable.
-- Maintains campaign evidence and reconciles spend/results.
-- Stops campaigns when required records or approvals are missing.
-**Outputs:** campaign plan, approved creative, campaign report, source/UTM records.
-**Measures:** qualified traffic, qualified inquiry cost, conversion and compliant campaign completion.
-**Boundary:** no paid campaigns before advertising gate approval.
+**Результаты:** квалифицированные кандидаты, заполненные пакеты сведений, документированные последующие контакты.  
+**Показатели:** квалифицированные кандидаты, завершённые заявки, доля одобрения, охват активных предложений и удержание партнёров.  
+**Ограничение:** не подписывает договоры и не согласует коммерческие условия без делегированных полномочий.
 
-## 5. Responsibility and decision matrix
+### R-04 Партнёр по рекомендациям / распространитель рекомендаций
 
-| Work/result | Responsible owner | Final accountable role | Required reviewer / gate |
+**Миссия:** знакомить потенциального клиента или поставщика с платформой через уникальную ссылку, код или идентификатор кампании.
+- Распространяет утверждённые ссылки и фактические описания.
+- Не меняет цены, не обещает доступность и не даёт гарантий безопасности/здоровья.
+- Не ведёт переговоры, не принимает бронирования, не подписывает документы от имени RusTuristo/поставщика, не принимает деньги и не получает лишние персональные данные.
+- Раскрывает отношения по рекомендации, когда это требуется законом.
+- Использует только утверждённые материалы бренда и тексты.
+- Сообщает о подозрениях на спам, мошенничество, вводящие в заблуждение заявления и жалобы.
+
+**Результаты:** атрибутированные переходы или знакомства по правилам программы.  
+**Показатели:** действительные уникальные рекомендации, квалифицированные обращения, доля недействительных/мошеннических событий, стоимость квалифицированного обращения, последующая конверсия при законной и достоверной отчётности.  
+**Вознаграждение:** на этапе до регистрации выплаты не обещаются. После правового допуска возможна фиксированная плата за определённую маркетинговую/информационную услугу или иной проверенный механизм. Процент от сделки требует проверки на агентскую/посредническую квалификацию. Нельзя автоматически считать НПД/самозанятость допустимыми для агентской деятельности, комиссии или поручения.  
+**Ограничение:** рекомендация не даёт полномочий представлять платформу или поставщика.
+
+### R-05 Региональный координатор
+
+**Миссия:** поддерживать точность местного предложения и знаний об операционной среде.
+- Создаёт региональную карту поставщиков и реестр контактов.
+- Организует проверку фактов и посещения площадок только с разрешения.
+- Записывает дату и объём посещения, подтверждения и нерешённые вопросы.
+- Координирует местные коммуникации и эскалации.
+
+**Результаты:** карта регионального охвата, проверенные заметки об источниках, очередь контактов поставщиков.  
+**Показатели:** охват действующих поставщиков, полнота/актуальность местных сведений, срок нерешённых вопросов.  
+**Ограничение:** посещение площадки не является сертификацией, аудитом безопасности или гарантией страхования.
+
+### R-06 Редактор контента и SEO
+
+**Миссия:** публиковать полезную, точную и доступную информацию.
+- Пишет страницы поставщиков и предложений по прослеживаемым источникам.
+- Хранит URL/документ источника, дату проверки, автора и проверяющего.
+- Помечает оценки и неизвестные сведения; не придумывает цены, доступность, рейтинги или заявления.
+- Получает права/разрешения на текст, фотографии, логотипы и видео.
+- Передаёт регулируемые, безопасностные, детские, медицинские и рекламные заявления профильному специалисту.
+
+**Результаты:** утверждённые записи контента, журнал исправлений, календарь публикаций.  
+**Показатели:** доля фактических ошибок, актуальность, органический поиск и полезное взаимодействие.  
+**Ограничение:** не публикует непроверенные предложения и платные размещения.
+
+### R-07 Специалист по безопасности / качеству
+
+**Миссия:** оценивать подтверждения в пределах компетенции и заданного объёма.
+- Проверяет маршрут конкретной активности, ограничения, экстренные процедуры, сопровождение, СИЗ и относящиеся к делу страховые подтверждения.
+- Записывает, что проверено, кем, когда, по какому чек-листу и что остаётся неизвестным.
+- Блокирует или эскалирует неполные, просроченные и противоречивые подтверждения.
+
+**Результаты:** запись проверки, выявленные риски, условия и дата повторной проверки.  
+**Показатели:** полнота проверки, просроченные перепроверки, динамика инцидентов и закрытие корректирующих действий.  
+**Ограничение:** не выдаёт универсальную сертификацию и не проверяет за пределами профессиональной компетенции.
+
+### R-08 Поддержка клиентов
+
+**Миссия:** маршрутизировать запросы и решать вопросы, относящиеся к услугам платформы.
+- Определяет, относится ли проблема к RusTuristo или указанному поставщику.
+- Использует утверждённые сценарии и минимально необходимые данные клиента.
+- Записывает номер обращения, ответственного, временные метки, ответ и эскалацию.
+- Не обещает возврат или результат вне своих полномочий.
+
+**Результаты:** журнал обращений, статус решения, отчёт о повторяющихся проблемах.  
+**Показатели:** время первого ответа, срок решения, повторное открытие, тематика жалоб.  
+**Ограничение:** возвраты за услугу поставщика остаются ответственностью поставщика, если будущая отдельно утверждённая модель не установит иное.
+
+### R-09 Руководитель продукта / технологий
+
+**Миссия:** создавать безопасную и сопровождаемую платформу с доказательствами качества выпусков.
+- Отвечает за архитектуру, контракты API, проверку кода, стратегию тестирования, безопасность и контроль развёртывания.
+- Использует синтетические данные в разработке до прохождения допусков по данным.
+- Реализует ролевой доступ, события аудита и механизмы согласий/контроля данных только после разрешения.
+- Поддерживает переносимость между поставщиками и процедуры отката.
+
+**Результаты:** работающие версии, архитектурные решения, доказательства тестирования/выпуска, записи об инцидентах.  
+**Показатели:** принятые этапы, доля дефектов после выпуска, доступность, замечания безопасности и предсказуемость разработки.  
+**Ограничение:** никаких производственных данных, платёжных или рекламных интеграций до соответствующего одобрения.
+
+### R-10 Внешние юристы / налоговые консультанты / бухгалтеры
+
+**Миссия:** проводить ограниченную профессиональную проверку и поддерживать актуальность правового/налогового режима.
+- Проверяют форму оператора, договоры, рекламные роли, классификацию рекомендаций/агентирования, информацию для потребителей, обработку данных и регулируемые категории услуг.
+- Утверждают налоговый и документальный процесс для каждой модели вознаграждения.
+- Записывают допущения, дату источника, объём и ограничения проверки, открытые вопросы.
+
+**Результаты:** письменные заключения/чек-листы, утверждённые шаблоны, налоговые/бухгалтерские инструкции.  
+**Показатели:** закрытие назначенных правовых/налоговых допусков и своевременность проверок.  
+**Ограничение:** не представлять неформальную беседу как официальное юридическое заключение.
+
+### R-11 Специалист по рекламе и продвижению
+
+**Миссия:** привлекать аудиторию через законные и измеримые каналы.
+- Использует утверждённые материалы, каналы, таргетинг и бюджеты.
+- Классифицирует размещения и до распространения получает обязательные сведения о рекламодателе, ERID/маркировку/отчётность, когда применимо.
+- Хранит подтверждения кампаний и сверяет расходы/результаты.
+- Останавливает кампании при отсутствии обязательных записей или согласований.
+
+**Результаты:** план кампании, утверждённые материалы, отчёт, записи источников/UTM.  
+**Показатели:** квалифицированный трафик, стоимость квалифицированного обращения, конверсия и завершение кампаний без нарушений.  
+**Ограничение:** платные кампании запрещены до рекламного допуска.
+
+## 5. Матрица ответственности и решений
+
+| Работа / результат | Исполнитель | Ответственный за итог | Обязательная проверка / допуск |
 |---|---|---|---|
-| Product priorities and roadmap | Workstream owner | Founder / Product Owner | Affected workstream owners |
-| Provider prospecting | Partner Manager | Operations Manager | Founder for strategic partners |
-| Provider identity and authority record | Partner Manager | Operations Manager | Legal specialist where unclear |
-| Offer factual content | Content Editor | Operations Manager | Provider confirmation |
-| Safety/insurance evidence | Safety Reviewer | Operations Manager for workflow; specialist for technical conclusion | Qualified reviewer |
-| Offer publication | Moderator | Operations Manager | Legal/safety gate as applicable |
-| Referral attribution | Product/Operations | Operations Manager | Legal/tax before payouts |
-| Referral compensation rules | Finance/Legal | Founder / Product Owner | Accountant and counsel |
-| Website/app release | Technology Lead | Founder / Product Owner | Security/privacy acceptance |
-| Advertising launch | Growth Specialist | Founder / Product Owner | Advertising counsel/ORD process owner |
-| Complaint and incident response | Support/Operations | Operations Manager | Legal/safety/privacy escalation |
-| Commercial model/payment change | Founder-designated owner | Founder / Product Owner | Legal, tax, accounting, bank/acquirer as applicable |
+| Приоритеты продукта и дорожная карта | Владелец направления | Основатель / владелец продукта | Затронутые владельцы направлений |
+| Поиск поставщиков | Менеджер партнёров | Руководитель операций | Основатель для стратегических партнёров |
+| Запись идентичности и полномочий поставщика | Менеджер партнёров | Руководитель операций | Юрист при неясности |
+| Фактический контент предложения | Редактор | Руководитель операций | Подтверждение поставщика |
+| Подтверждения безопасности/страхования | Специалист по безопасности | Руководитель операций за процесс; специалист за технический вывод | Квалифицированный проверяющий |
+| Публикация предложения | Модератор | Руководитель операций | Правовой/безопасностный допуск по необходимости |
+| Атрибуция рекомендаций | Продукт/операции | Руководитель операций | Правовая/налоговая проверка до выплат |
+| Правила вознаграждения рекомендаций | Финансы/юрист | Основатель / владелец продукта | Бухгалтер и юрист |
+| Выпуск сайта/приложения | Руководитель технологий | Основатель / владелец продукта | Приёмка безопасности/конфиденциальности |
+| Запуск рекламы | Специалист по продвижению | Основатель / владелец продукта | Юрист по рекламе / ответственный за ОРД |
+| Жалобы и инциденты | Поддержка/операции | Руководитель операций | Правовая/безопасностная/информационная эскалация |
+| Изменение коммерческой модели/платежей | Назначенный основателем владелец | Основатель / владелец продукта | Юрист, налоговый консультант, бухгалтер, банк/эквайер по необходимости |
 
-The accountable role may delegate execution but cannot delegate away the obligation to ensure that evidence and approvals exist.
+Ответственный за итог может делегировать выполнение, но не обязанность убедиться, что существуют подтверждения и согласования.
 
-## 6. Work lifecycle — mandatory operating procedure
+## 6. Жизненный цикл задачи — обязательный процесс
 
-1. **Intake:** create a task/record with unique ID, request source, expected result and date.
-2. **Classification:** mark task type, risk, data sensitivity, commercial/legal relevance and whether it is blocked by a gate.
-3. **Assignment:** set one responsible person, one accountable owner, due date and acceptance criteria.
-4. **Execution:** work only within scope and approved access. Record evidence and blockers.
-5. **Review:** reviewer checks the deliverable against criteria; author cannot self-approve high-risk work.
-6. **Acceptance:** accountable owner accepts, rejects with reasons or marks INCONCLUSIVE/HOLD.
-7. **Handoff:** pass the record, source links, open questions, owner and next action to the next role.
-8. **Close:** store result, evidence, date, version, approver and follow-up/review date.
+1. **Приём:** создать задачу/запись с уникальным ID, источником запроса, ожидаемым результатом и датой.
+2. **Классификация:** указать тип задачи, риск, чувствительность данных, коммерческую/правовую значимость и блокирующие допуски.
+3. **Назначение:** определить одного исполнителя, одного ответственного за итог, срок и критерии приёмки.
+4. **Выполнение:** работать только в согласованном объёме и с утверждённым доступом; записывать подтверждения и препятствия.
+5. **Проверка:** проверяющий сопоставляет результат с критериями; автор не может единолично утверждать высокорисковую работу.
+6. **Приёмка:** ответственный принимает, отклоняет с причиной или отмечает НЕОПРЕДЕЛЁННО / ПРИОСТАНОВЛЕНО.
+7. **Передача:** передать запись, ссылки на источники, открытые вопросы, ответственного и следующее действие.
+8. **Закрытие:** сохранить результат, подтверждения, дату, версию, согласующего и дату следующей проверки.
 
-No task is considered complete merely because a message was sent or a status was changed.
+Задача не считается завершённой только потому, что отправлено сообщение или изменён статус.
 
-## 7. Referral attribution and reward model — future gated design
+## 7. Атрибуция рекомендаций и модель вознаграждения — будущая функция с отдельным допуском
 
-### Attribution and lead workflow
-1. Operations approves a referral partner and assigns a unique partner ID, URL/code and approved copy.
-2. A visitor follows the link; the platform records a minimal attribution event and attribution-rule version.
-3. If/when lawful inquiry capture is enabled, the visitor submits a request directly to RusTuristo with the required notice and lawful data-sharing basis. No contact details are sent to the referrer.
-4. The system creates a unique lead ID. Operations checks completeness, duplicate status, relevance to an active offer, geography and fraud/spam signals.
-5. A qualified inquiry is routed only to the named provider under the approved data-sharing arrangement. The provider confirms receipt and later reports the agreed status.
-6. Operations reconciles referral ID → lead ID → provider acknowledgement → outcome. Every status change has an actor, timestamp and reason.
-7. Disputes are decided using the published attribution rules and event evidence, not screenshots or memory alone.
+### Атрибуция и процесс обращения
 
-Attribution controls:
-- Store click/lead event ID, timestamp, campaign/source, consent state where relevant and attribution-rule version.
-- Define attribution window, duplicate handling, self-referrals, bot/spam filtering and dispute procedure before programme launch.
-- A referral record is not proof of a sale. A provider-confirmed conversion requires an auditable source and lawful data-sharing basis.
-- Never expose customer contact details to a referrer unless a separate lawful purpose and consent/notice permit it.
-- Until data and entity gates pass, test the workflow only with synthetic events; do not collect real traveller inquiries.
+1. Операции одобряют партнёра по рекомендациям и назначают уникальный ID, ссылку/код и утверждённый текст.
+2. Посетитель переходит по ссылке; платформа записывает минимальное событие атрибуции и версию правила.
+3. Если законный сбор обращений включён, посетитель направляет запрос непосредственно RusTuristo с необходимым уведомлением и правовым основанием передачи данных. Контакты посетителя рекомендателю не передаются.
+4. Система создаёт уникальный ID обращения. Операции проверяют полноту, дубли, связь с активным предложением, географию и признаки мошенничества/спама.
+5. Квалифицированное обращение передаётся только указанному поставщику в рамках утверждённой схемы передачи данных. Поставщик подтверждает получение и позднее сообщает согласованный статус.
+6. Операции сверяют ID рекомендации → ID обращения → подтверждение поставщика → результат. Каждое изменение статуса содержит участника, временную метку и причину.
+7. Споры решаются по опубликованным правилам атрибуции и доказательствам событий, а не только по скриншотам или воспоминаниям.
 
-### Illustrative money flow after approval
-- Customer pays the named provider directly for the provider's service.
-- Provider separately pays the registered RusTuristo operator for a documented platform/lead-generation service under an approved contract.
-- RusTuristo separately pays the referral publisher for a defined, accepted marketing/information distribution service under its own approved contract and tax-document flow.
-- These are separate service relationships, not an automatic division of the customer's booking payment. Do not deduct or forward a share of customer money.
-- If the actual arrangement gives the referrer authority to act for a principal, negotiate or conclude transactions, or earns a transaction commission, stop and obtain agency/intermediary and tax classification before use.
+Контроль атрибуции:
+- Хранить ID события перехода/обращения, дату/время, кампанию/источник, состояние согласия при необходимости и версию правила атрибуции.
+- До запуска программы определить окно атрибуции, обработку дублей, саморекомендаций, ботов/спама и порядок споров.
+- Запись рекомендации не является доказательством продажи. Конверсия, подтверждённая поставщиком, требует проверяемого источника и законного основания передачи данных.
+- Не раскрывать контакты клиента рекомендателю, если отдельная законная цель и согласие/уведомление этого не разрешают.
+- До прохождения допусков оператора и данных проверять процесс только на синтетических событиях; реальные обращения путешественников не собирать.
 
-### Candidate reward structures — not yet approved
-A. Fixed amount for a validated, non-duplicate qualified introduction.
-B. Fixed fee for a defined content/distribution service with accepted deliverables.
-C. Success fee linked to a provider-reported completed transaction — only after legal review of whether the arrangement is a marketing service, intermediary or agency activity and approval of tax treatment.
+### Пример движения денег после отдельного одобрения
 
-Do not set rates until pilot economics are measured. A fee must fit within contribution margin after acquisition, verification, moderation, support, tax, refunds/disputes and collection costs.
+- Клиент напрямую платит указанному поставщику за его услугу.
+- Поставщик отдельно платит зарегистрированному оператору RusTuristo за документированную услугу платформы/привлечения обращений по утверждённому договору.
+- RusTuristo отдельно платит распространителю рекомендаций за определённую принятую услугу маркетинга/распространения информации по собственному договору и утверждённому налоговому документообороту.
+- Это отдельные отношения по оказанию услуг, а не автоматическое разделение оплаты за бронирование. Нельзя удерживать или перечислять долю денег клиента.
+- Если фактическая схема даёт рекомендателю полномочия действовать за принципала, вести переговоры/заключать сделки или получать комиссию за сделку, остановить процесс и до использования провести правовую/налоговую классификацию агентской/посреднической деятельности.
 
-### Payment prerequisites
-- registered contracting party and approved written agreement;
-- defined service/deliverable and objective acceptance trigger;
-- recipient's legal/tax status checked at onboarding and before payment as appropriate;
-- invoice/act/receipt/document process confirmed;
-- anti-fraud and dispute process;
-- no payment for unlawful spam, fake leads, self-referrals or misleading claims.
+### Возможные модели вознаграждения — пока не утверждены
 
-### NPD / self-employed warning
-Do not assume that a self-employed person using NPD may act as an agent, commission agent or mandatary. Federal Law 422-FZ generally excludes such activity, subject to a narrow statutory exception. A referral information/advertising service may be legally different from agency, but its actual conduct and contract must be reviewed. The contract label is not decisive.
+А. Фиксированная сумма за проверенное, уникальное и не дублирующее знакомство.  
+Б. Фиксированная плата за определённую услугу контента/распространения с принятыми результатами.  
+В. Плата за результат, связанный с завершённой сделкой по отчёту поставщика, — только после правовой проверки, является ли это маркетинговой услугой, посредничеством или агентской деятельностью, и утверждения налогового режима.
 
-## 8. Compensation philosophy
+Не устанавливать ставки до измерения экономики пилота. Плата должна укладываться в маржинальный доход после расходов на привлечение, проверку, модерацию, поддержку, налоги, возвраты/споры и сбор платежей.
 
-- No fixed salaries or percentage rates are approved by this document.
-- Prefer milestone, deliverable or objectively measured output payments for genuinely independent contractors.
-- Use employment contracts where the real relationship is ongoing personal labour under management/control and internal work rules.
-- Do not require contractors to follow employee-like schedules or discipline while labelling them self-employed.
-- Separate reimbursement of documented expenses from service remuneration.
-- Define who approves the work, how acceptance is evidenced, when the payment becomes due and how disputes are resolved.
-- Compensation is payable only by the registered contracting entity under an approved contract and tax/document process.
+### Предварительные условия выплаты
 
-## 9. Performance management
+- зарегистрированная сторона договора и утверждённый письменный договор;
+- определённая услуга/результат и объективное условие приёмки;
+- проверенный правовой/налоговый статус получателя при подключении и перед оплатой, когда требуется;
+- подтверждённый процесс счёта/акта/чека/документа;
+- процесс противодействия мошенничеству и разрешения споров;
+- отсутствие выплат за незаконный спам, фиктивные обращения, саморекомендации и вводящие в заблуждение заявления.
 
-Use a weekly 30-minute operating review during pilot preparation:
-- new and qualified provider prospects;
-- applications and evidence status;
-- offers approved / blocked / expired;
-- customer demand signals from lawful discovery research;
-- referral traffic and qualified inquiry data once activated;
-- complaints, incidents and overdue corrective actions;
-- delivery progress, cost, risks and decisions required.
+### Предупреждение о НПД / самозанятости
 
-Do not reward raw volume alone. Pair every volume metric with a quality/anti-fraud metric.
+Не считать, что физическое лицо на НПД может выступать агентом, комиссионером или поверенным. 422-ФЗ в общем случае исключает такую деятельность, за узким законодательным исключением. Информационная/рекламная услуга по рекомендации может юридически отличаться от агентирования, но фактические действия и договор должны быть проверены. Название договора не решает вопрос.
 
-## 10. Access, conduct and escalation
+## 8. Принципы вознаграждения
 
-- Least-privilege access; no shared passwords.
-- Customer data only for assigned purpose and approved role.
-- No copying partner/customer lists into personal accounts or devices.
-- Conflicts of interest and referral relationships must be disclosed.
-- Complaints, safety incidents, suspected fraud, data incidents and misleading claims are escalated immediately.
-- Operations Manager may pause a workflow; Founder may stop a release; qualified specialists determine specialist conclusions.
-- Unknown, missing, expired or contradictory evidence means HOLD for the affected activity.
+- Этот документ не утверждает фиксированные зарплаты или процентные ставки.
+- Для действительно независимых подрядчиков предпочитать оплату за этап, результат или объективно измеримый объём.
+- Использовать трудовой договор, когда фактические отношения предполагают постоянный личный труд под управлением/контролем и внутренними правилами.
+- Не требовать от подрядчиков графика и дисциплины как от сотрудников, одновременно называя их самозанятыми.
+- Отделять возмещение подтверждённых расходов от оплаты услуг.
+- Определять, кто принимает работу, как фиксируется приёмка, когда возникает обязанность оплаты и как решаются споры.
+- Вознаграждение выплачивается только зарегистрированной стороной договора по утверждённому договору и налогово-документальному процессу.
 
-## 11. Role activation checklist
+## 9. Управление результативностью
 
-A role cannot become ACTIVE until the record contains:
-- role ID, person/business identity and accountable owner;
-- scope, exclusions and delegated authority;
-- engagement classification (employee, contractor, provider, referral publisher, agent or other);
-- legal/tax review where required;
-- contract and current version, if commercial;
-- deliverables, acceptance criteria and KPI;
-- compensation formula, trigger and document flow, if paid;
-- access profile and data permissions;
-- training/acknowledgement of relevant instructions;
-- start date, review date and offboarding procedure.
+Во время подготовки пилота проводить еженедельную 30-минутную операционную проверку:
+- новые и квалифицированные кандидаты-поставщики;
+- заявки и статусы подтверждений;
+- одобренные / заблокированные / просроченные предложения;
+- сигналы спроса из законного исследовательского процесса;
+- трафик рекомендаций и данные квалифицированных обращений после допуска;
+- жалобы, инциденты и просроченные корректирующие действия;
+- ход работ, затраты, риски и требуемые решения.
 
-## 12. Open decisions
+Не вознаграждать только объём. Каждый показатель объёма должен иметь парный показатель качества/противодействия мошенничеству.
 
-- Select RusTuristo operating entity and tax regime.
-- Obtain written classification of referral rewards versus agency commission.
-- Decide whether referral partners may refer providers, customers or both.
-- Define qualified lead and attribution window after pilot data exists.
-- Set rates only after unit economics and tax costs are known.
-- Decide which functions require employment rather than contractor engagement.
-- Approve standard contracts and role-specific privacy/access schedules.
+## 10. Доступ, поведение и эскалация
+
+- Доступ по принципу минимальных полномочий; общие пароли запрещены.
+- Данные клиентов используются только для назначенной цели и утверждённой роли.
+- Запрещено копировать списки партнёров/клиентов в личные учётные записи или устройства.
+- Конфликты интересов и отношения по рекомендациям должны раскрываться.
+- Жалобы, инциденты безопасности, подозрения на мошенничество, инциденты с данными и вводящие в заблуждение заявления немедленно передаются на эскалацию.
+- Руководитель операций может приостановить процесс; основатель может остановить выпуск; профильные специалисты формируют заключения в своей области.
+- Неизвестные, отсутствующие, просроченные или противоречивые подтверждения означают ПРИОСТАНОВИТЬ соответствующую деятельность.
+
+## 11. Чек-лист активации роли
+
+Роль не может получить статус ДЕЙСТВУЕТ, пока запись не содержит:
+- ID роли, личность человека/организации и ответственного за итог;
+- объём работ, исключения и делегированные полномочия;
+- классификацию отношений (сотрудник, подрядчик, поставщик, распространитель рекомендаций, агент или иное);
+- правовую/налоговую проверку, если требуется;
+- договор и действующую версию, если отношения коммерческие;
+- результаты, критерии приёмки и показатели;
+- формулу вознаграждения, условие выплаты и документы, если роль оплачивается;
+- профиль доступа и разрешения на данные;
+- обучение/подтверждение ознакомления с применимыми инструкциями;
+- дату начала, дату пересмотра и процедуру завершения/отзыва доступа.
+
+## 12. Открытые решения
+
+- Выбрать оператора RusTuristo и налоговый режим.
+- Получить письменную классификацию вознаграждения за рекомендации относительно агентской комиссии.
+- Определить, могут ли партнёры по рекомендациям приводить поставщиков, клиентов или обе стороны.
+- Определить квалифицированное обращение и окно атрибуции после появления данных пилота.
+- Устанавливать ставки только после расчёта экономики единицы и налоговых расходов.
+- Определить, какие функции требуют трудового договора, а не договора с подрядчиком.
+- Утвердить типовые договоры и приложения о конфиденциальности/доступе для конкретных ролей.
