@@ -1,77 +1,77 @@
-# ADR-0005 — Approved 90-Day Regional Catalogue Pilot Scope and Budget
+# ADR-0005 — Утверждённые объём и бюджет 90-дневного пилота регионального каталога
 
-Status: ACCEPTED
-Date: 2026-11-29
-Decision owner: Founder / Product Owner
-Applies to: RusTuristo, Sverdlovsk Oblast, first 90-day validation cycle
+Статус: ПРИНЯТО  
+Дата: 29.11.2026  
+Владелец решения: основатель / владелец продукта  
+Применение: RusTuristo, Свердловская область, первый 90-дневный цикл проверки гипотез
 
-## Context
+## Контекст
 
-RusTuristo has no registered operating legal entity. The project is in a pre-incorporation, non-commercial preparation phase. The initial pilot direction and budget must be explicit before the execution clock starts. The founder has confirmed:
-- pilot direction: broad travel catalogue;
-- geography: Sverdlovsk Oblast;
-- maximum preparation budget: 60,000 RUB;
-- start condition: the 90-day clock begins only after the plan is approved and responsible role owners are assigned.
+У RusTuristo нет зарегистрированного оператора. Проект находится на этапе подготовки до регистрации и не ведёт коммерческую деятельность. Направление первого пилота и бюджет должны быть явно зафиксированы до начала отсчёта. Основатель подтвердил:
+- направление пилота: широкий каталог путешествий;
+- география: Свердловская область;
+- максимальный бюджет подготовки: 60 000 ₽;
+- условие старта: 90-дневный отсчёт начинается только после утверждения плана и назначения ответственных по ролям.
 
-## Decision
+## Решение
 
-1. The first 90-day pilot validates a **broad regional discovery catalogue**, not a single-category industrial-tourism product.
-2. The catalogue research covers a representative sample of:
-   - attractions, landmarks, museums and cultural venues;
-   - excursions, local guides and organised experiences;
-   - industrial and production visits;
-   - accommodation, recreation bases and camping;
-   - nature, outdoor activities and seasonal destinations;
-   - non-medical wellness, spa and recreation;
-   - local events and informational family-friendly places;
-   - relevant food and hospitality venues.
-3. Transport may be referenced only as third-party information if reviewed; RusTuristo does not arrange, sell, bundle or resell transport in this pilot.
-4. The 90-day work is validation of category coverage, discoverability, provider willingness, information quality, user needs and category-level economics. It is not an exhaustive directory, booking service or commercial marketplace.
-5. The absolute pre-incorporation preparation budget ceiling is **60,000 RUB**, including contingency. Spending is released in tranches:
-   - Days 1–30: up to 15,000 RUB;
-   - Days 31–60: up to 20,000 RUB, only after G1;
-   - Days 61–90: up to 15,000 RUB, only after G2;
-   - contingency: up to 10,000 RUB, only by a separate written Founder decision.
-6. The 60,000 RUB cap is a ceiling, not a target. No tranche is automatically spent. Obtain quotes and approve task-specific deliverables before paid work.
-7. The 90-day clock **has not started**. It starts only after:
-   - named role owners are assigned and accept role cards;
-   - task board, regional catalogue register and cost ledger are ready;
-   - category taxonomy, interview scripts and non-binding provider wording are approved;
-   - risk register and no-commercial-activity controls are in place;
-   - Founder records a start date and first review date.
+1. Первый 90-дневный пилот проверяет **широкий региональный каталог поиска**, а не продукт только одной категории промышленного туризма.
+2. Исследование каталога охватывает представительную выборку:
+   - достопримечательности, памятники, музеи и культурные площадки;
+   - экскурсии, местные гиды и организованные впечатления;
+   - промышленные и производственные посещения;
+   - размещение, базы отдыха и кемпинги;
+   - природа, активный отдых и сезонные направления;
+   - немедицинские wellness, SPA и отдых;
+   - местные события и информационные семейные места;
+   - подходящие объекты питания и гостеприимства.
+3. Транспорт можно упоминать только как информацию о стороннем поставщике после проверки; RusTuristo не организует, не продаёт, не объединяет в пакет и не перепродаёт транспорт в этом пилоте.
+4. 90-дневная работа проверяет охват категорий, удобство поиска, готовность поставщиков, качество сведений, потребности пользователей и экономику категорий. Это не исчерпывающий справочник, сервис бронирования или коммерческая площадка.
+5. Абсолютный потолок предрегистрационного бюджета подготовки — **60 000 ₽**, включая резерв. Расходы выделяются траншами:
+   - дни 1–30: до 15 000 ₽;
+   - дни 31–60: до 20 000 ₽, только после G1;
+   - дни 61–90: до 15 000 ₽, только после G2;
+   - резерв: до 10 000 ₽ только по отдельному письменному решению основателя.
+6. 60 000 ₽ — потолок, а не цель. Ни один транш не расходуется автоматически. До платной работы получить предложения и утвердить результат конкретной задачи.
+7. 90-дневный отсчёт **ещё не начался**. Он начнётся только после того, как:
+   - назначенные ответственные по ролям будут определены и примут карточки ролей;
+   - будут готовы рабочая доска, региональный реестр каталога и журнал расходов;
+   - будут утверждены таксономия категорий, сценарии интервью и необязывающие формулировки для поставщиков;
+   - будут действовать реестр рисков и ограничения на коммерческую деятельность;
+   - основатель зафиксирует дату старта и дату первой проверки.
 
-## Non-commercial and safety boundaries
+## Некоммерческие ограничения и безопасность
 
-Until a separate legal/operator decision and relevant reviews:
-- no booking, customer inquiry capture, payment, customer funds, paid lead routing, referral reward, commission, paid listing, subscription, paid advertising or salary commitment;
-- no production traveller, child, health or passport data;
-- no child-group operations, transport arranging/resale, medical services or package tours;
-- no binding partnership, availability or revenue promises;
-- no claims that a listing/provider/offer is verified, certified, insured or available without scope-specific evidence.
+До отдельного решения об операторе и соответствующих проверок:
+- нет бронирований, сбора обращений клиентов, платежей, денег клиентов, платной передачи обращений, вознаграждений за рекомендации, комиссий, платных карточек, подписок, платной рекламы или обязательств по зарплате;
+- нет производственных данных путешественников, детей, здоровья или паспортов;
+- нет операций с детскими группами, организации/перепродажи транспорта, медицинских услуг или пакетных туров;
+- нет обязательных обещаний о партнёрстве, доступности или выручке;
+- нет утверждений, что карточка/поставщик/предложение проверены, сертифицированы, застрахованы или доступны, без подтверждений для конкретного объёма.
 
-Use synthetic data for prototype interactions. Public facts must be sourced and dated; provider-supplied information requires an appropriate permission basis before publication. Missing, stale, contradictory or unconfirmed facts remain visibly unresolved and block the relevant claim.
+Для взаимодействий прототипа использовать синтетические данные. Публичные факты должны иметь источник и дату; сведения от поставщика требуют надлежащего основания/разрешения до публикации. Отсутствующие, устаревшие, противоречивые или неподтверждённые факты остаются явно неразрешёнными и блокируют соответствующее утверждение.
 
-## Acceptance measures
+## Показатели приёмки
 
-The detailed targets are maintained in `docs/PILOT_90_DAY_PLAN.md`, including:
-- 30 candidates mapped across at least 5 categories by Day 30;
-- 60 candidates mapped by Day 60 and at least 60 by Day 90;
-- 30+ reviewable listing records across selected categories by Day 90;
-- provider/venue continuation signals across at least 2 categories;
-- user-interest signals across at least 2 trip intents;
-- five external usability walkthroughs;
-- low/base/high category economics;
-- documented GO / REVISE / STOP decision.
+Подробные цели ведутся в `docs/PILOT_90_DAY_PLAN.md`, включая:
+- 30 кандидатов в минимум 5 категориях к 30-му дню;
+- 60 кандидатов к 60-му дню и не менее 60 к 90-му дню;
+- 30+ карточек, пригодных к проверке, в выбранных категориях к 90-му дню;
+- сигналы готовности поставщиков продолжать работу минимум в 2 категориях;
+- сигналы интереса пользователей минимум по 2 сценариям поездок;
+- пять внешних проверок удобства;
+- экономику категорий в низком/базовом/высоком сценариях;
+- документированное решение ПРОДОЛЖАТЬ / ИЗМЕНИТЬ / ОСТАНОВИТЬ.
 
-Targets are validation thresholds, not permission to invent or inflate records. Evidence gaps must be reported.
+Цели — пороги проверки гипотез, а не разрешение придумывать или завышать количество записей. Пробелы в доказательствах должны быть отражены.
 
-## Consequences
+## Последствия
 
-- The first prototype must support multiple categories, regional filtering and transparent listing/evidence states.
-- Research and operations must compare category-specific supply, demand, update burden, legal/safety complexity and economics.
-- The Day-90 GO decision only permits preparation of a separate incorporation and commercial-pilot proposal. It does not authorise commercial launch.
-- The operating model and roadmap must retain role assignment as a prerequisite to starting the 90-day clock.
+- Первый прототип должен поддерживать несколько категорий, фильтрацию по региону и прозрачные статусы карточек/подтверждений.
+- Исследования и операции должны сравнивать предложение, спрос, нагрузку на обновление, правовую/безопасностную сложность и экономику по категориям.
+- Решение ПРОДОЛЖАТЬ на 90-й день разрешает только подготовить отдельное предложение о регистрации и коммерческом пилоте. Оно не разрешает коммерческий запуск.
+- Операционная модель и дорожная карта должны сохранять назначение ответственных как обязательное условие начала 90-дневного отсчёта.
 
-## Review
+## Пересмотр
 
-Review at G1 (Day 30), G2 (Day 60) and G3 (Day 90), measured from the formally recorded start date. Any change to geography, budget ceiling, commercial boundary or pilot direction requires a new recorded decision.
+Проверки G1 (день 30), G2 (день 60) и G3 (день 90) отсчитываются от официально зафиксированной даты старта. Любое изменение географии, бюджетного потолка, коммерческих ограничений или направления пилота требует нового зафиксированного решения.
