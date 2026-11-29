@@ -86,3 +86,23 @@ International destinations require a separate country review: seller/agency rule
 - Applicable regional, municipal, industrial-site and sector-specific rules.
 
 This document is a product risk baseline, not a legal opinion.
+
+
+## 10. Confirmed pilot decisions (2026-11-29)
+- Jurisdiction: Russian Federation.
+- Pilot region: Sverdlovsk Oblast.
+- Commercial architecture: hybrid, implemented as separately gated modes described in COMMERCIAL_MODES_AND_GATES.md.
+- MVP default: named partner/provider is intended to be the disclosed seller and contractual supplier; customer contracts with and pays that provider directly.
+- RusTuristo does not accept, hold, pool, split or refund customer funds in the MVP.
+- Partner-paid platform, advertising, SaaS or lead-generation services require separate written terms and accounting/tax review.
+- Agency/travel-agent mode is disabled pending transaction-specific legal classification, current registry checks, agency contract, disclosures, tax and KKT review.
+- RusTuristo acting as seller, organiser or tour operator is outside MVP and not approved.
+- The legal entity/IP operating RusTuristo itself is still undecided. It must not be confused with the partner/provider that sells a listed service. Identify the platform operator and personal-data operator before commercial launch and before configuring production data processing.
+
+The partner-as-seller model is an operating decision, not a legal conclusion for every possible offer. Actual contracts, offer composition, communications, customer journey, payment flow and operational control may change the classification. Review each offer before publication.
+
+## 11. Important statutory interpretation safeguards
+- Under Federal Law 132-FZ, tour-operator and travel-agent status must be assessed against the actual activity and current law. Do not infer exemption from registration or financial-security requirements solely from the fact that a product is called an excursion.
+- The statutory exception concerning excursion services in the Russian Federation for no more than 24 consecutive hours relates to the specified financial-security requirement; it does not waive other consumer, safety, contract, tax, advertising, personal-data or sector-specific obligations.
+- For agent payment flows, the exact supplier/agent roles and cash-register receipt attributes must be reviewed. Do not assume that an acquiring bank, payment provider or another agent automatically assumes the supplier's KKT obligations.
+- Personal-data localisation and Roskomnadzor notification must be assessed for the actual platform operator, data categories, purposes, systems and any cross-border transfers. Do not start production collection before the responsible operator and legal basis are identified.
