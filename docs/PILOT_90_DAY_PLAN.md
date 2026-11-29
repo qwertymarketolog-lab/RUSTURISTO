@@ -104,96 +104,96 @@ Tasks:
 **Deliverables:** approved scope, owner list, task board, CRM schema, interview scripts, risk register, first budget ledger.
 **Acceptance:** every workstream has an owner, deliverable, due date and acceptance criteria; no commercial activity is enabled.
 
-### Phase 1 — Days 8–30: prove supply and demand signals
+### Phase 1 — Days 8–30: map the regional landscape and discover demand
 
-**Objective:** establish whether there is a real, reachable supply base and identifiable customer demand.
+**Objective:** test whether a broad regional travel catalogue can be populated with sufficiently reliable information and whether users have repeated discovery problems.
 
-Provider work:
-- Build a longlist of at least 30 relevant enterprises/providers in Sverdlovsk Oblast.
-- Prioritise 20 prospects using fit, access, visitor-readiness, public evidence and geographic spread.
-- Attempt 15 documented discovery conversations.
-- Target 8 providers expressing non-binding interest in further discussion.
-- Obtain 5 permission-based provider information packs (service scope, group size, seasonality, restrictions, contact role, indicative public price if they choose to share, cancellation and safety questions).
-- Do not describe interest as a signed partnership or confirmed availability.
+Supply and catalogue research:
+- Build a candidate list of at least 30 places/providers across at least 5 intended categories.
+- Prioritise a representative mix across locations and trip intents; do not overconcentrate on one city or one supplier type.
+- Document 15 provider/venue discovery conversations where contact is possible and relevant.
+- Target 8 non-binding expressions of interest across at least 3 categories.
+- Create 10 structured listing records with source, check date, permission/public-source basis, category, geography, seasonality, contact role where appropriate, and missing-evidence flags.
+- Do not describe a public listing as a partnership, verified offer, current availability or booking option.
 
 Demand work:
-- Conduct at least 20 discovery interviews with adults who organise or influence group visits (employers, clubs, adult community organisers, tourism professionals and prospective visitors).
-- Ask about past behaviour, current alternatives, group size, planning pain, lead time, decision-maker, budget range and reasons for not booking.
+- Conduct at least 20 discovery interviews with adults across at least 3 trip intents (e.g. weekend recreation, excursions/culture, nature/outdoor, accommodation-based trips, industrial visits).
+- Ask about past behaviour, current search methods, planning friction, destination choice, travel radius, group composition, decision-maker, indicative budget and what makes information trustworthy.
 - Do not collect passport, health, child or unnecessary contact data.
 - Do not treat likes, survey hypotheticals or compliments as proof of willingness to pay.
 
 Technology and content:
-- Create a public-facing landing-page prototype using synthetic examples.
-- Create a catalogue prototype with provider and offer status visibly distinguished: draft, awaiting evidence, reviewed for prototype only, blocked.
+- Create a public-facing landing-page and catalogue prototype using synthetic examples.
+- Demonstrate category navigation, region/location filters and visible listing evidence/status labels.
 - No live inquiry form, payment button, booking calendar or paid placement.
 
 **Owners:** Operations Manager (accountable for research), Provider Acquisition (supply), Founder (demand interview quality), Technology Lead (prototype).
-**Deliverables:** prospect register, interview notes, provider information packs, demand evidence summary, clickable website prototype.
-**Acceptance targets:** 30 mapped prospects; 15 provider conversations attempted/documented; 8 non-binding interested providers; 5 usable information packs; 20 demand interviews; 1 synthesised problem statement.
-**Gate G1:** if fewer than 5 providers are willing to provide structured information or interviews reveal no repeated customer problem, revise the wedge before spending on deeper development.
+**Deliverables:** regional category map, prospect/listing register, interview notes, 10 structured listing records, demand evidence summary, clickable website prototype.
+**Acceptance targets:** 30 mapped candidates across 5 categories; 15 provider/venue conversations attempted/documented; 8 non-binding interested contacts across 3 categories; 10 structured listing records; 20 demand interviews; one evidence-backed category and user-problem synthesis.
+**Gate G1:** if the team cannot build a balanced regional sample, fewer than 5 providers/venues provide structured information, or interviews show no repeated discovery problem, revise the category mix and user proposition before further spend.
 
-### Phase 2 — Days 31–60: validate repeatable operations and product prototype
+### Phase 2 — Days 31–60: validate catalogue operations and prototype
 
-**Objective:** test whether the team can turn a provider prospect into a reviewed catalogue offer using a repeatable process.
+**Objective:** test whether RusTuristo can maintain a broad catalogue with consistent evidence quality and clear user navigation.
 
 Operations:
-1. Run 5 provider records through the complete onboarding checklist.
-2. Test provider identity/contact authority, factual offer review, permission to publish, source freshness and evidence gaps.
-3. Create an offer review checklist with clear HOLD reasons.
-4. Run a tabletop simulation of a customer request from discovery to provider handoff using synthetic data only.
-5. Run complaint, cancellation, inaccurate-information and safety-incident tabletop scenarios.
-6. Record cycle time, handoff failures and unresolved questions.
+1. Expand the candidate register to at least 60 places/providers across the chosen category taxonomy.
+2. Run 5 records from different categories through the full intake and review checklist.
+3. Check source reliability, publication permission/basis, factual accuracy, source freshness, seasonal constraints and missing evidence.
+4. Create distinct statuses for candidate, draft, awaiting provider confirmation, reviewed for prototype only, stale and blocked.
+5. Simulate content correction, complaint, inaccurate listing, closure/seasonality and safety escalation scenarios.
+6. Record time per record, failed handoffs and cost per reviewed listing.
 
 Technology:
-- Deliver website prototype pages: home, catalogue, map concept, provider/offer detail, about/how-it-works, partner interest page (non-submitting prototype only).
-- Implement admin-side synthetic provider/offer records or a controlled content workflow.
-- Add unique provider and offer IDs, source/check date, status, owner and audit history in the prototype data model.
-- Demonstrate responsive mobile web/PWA-ready layout; do not build native apps.
-- Add no advertising SDK, payment integration or live analytics that collects personal data.
+- Deliver prototype pages: home, broad catalogue, category pages, map concept, listing detail, about/how-it-works and partner interest page (non-submitting prototype only).
+- Implement synthetic catalogue records with unique IDs, category, geography, source/check date, permission status, owner, evidence status and audit history.
+- Demonstrate mobile-responsive web and accessible navigation; do not build native apps.
+- Add no advertising SDK, payment integration or live analytics collecting personal data.
 
 Legal / tax / privacy:
-- Obtain bounded review of the proposed provider-as-seller wording and platform role.
-- Obtain written classification questions/answers for future referral reward models (fixed marketing service vs transaction-linked/agency).
-- Review the data map, privacy notice outline, hosting/localisation assumptions and whether notification to Roskomnadzor is required for the intended operator.
-- Identify which first pilot offers require specialist safety/insurance review.
+- Obtain bounded review of directory/listing vs advertising classification for proposed page formats.
+- Review provider publication permission, third-party content/photo rights and correction/takedown workflow.
+- Review data map, privacy notice outline, hosting/localisation assumptions and whether notification to Roskomnadzor is required for the intended operator.
+- Identify categories requiring separate licensing, safety, insurance or sector-specific review before any later commercial activation.
 
 **Owners:** Operations Manager (workflow), Technology Lead (prototype), Founder (acceptance), external specialists (their written scope).
-**Deliverables:** 5 test onboarding records, offer checklist, simulated lead workflow, prototype v0.2, risk/legal action list, time/cost observations.
-**Acceptance targets:** at least 3 offers have complete enough facts for a controlled demonstration; all missing evidence is explicitly marked; 100% of simulated handoffs have a named owner and event record; no unresolved critical privacy/security issue in the prototype.
-**Gate G2:** proceed only if the provider workflow is repeatable, the prototype can represent unknown/incomplete evidence honestly, and legal review identifies a plausible lawful path (not necessarily final approval) to a future pilot.
+**Deliverables:** 60-candidate regional register, 5 test onboarding records across categories, listing quality checklist, prototype v0.2, risk/legal action list, time/cost observations.
+**Acceptance targets:** at least 3 categories represented in the prototype; 5 test records have traceable sources and explicit evidence states; every missing fact is marked; 100% of simulated correction/complaint handoffs have a named owner and event record; no unresolved critical privacy/security issue in the prototype.
+**Gate G2:** proceed only if catalogue records can be reviewed consistently, prototype navigation is understandable, evidence gaps remain visible, and legal review identifies a plausible lawful path for a future public directory.
 
-### Phase 3 — Days 61–90: validate economics and decide whether to incorporate
+### Phase 3 — Days 61–90: validate category economics and decide next step
 
-**Objective:** decide whether there is enough evidence to fund the next stage.
+**Objective:** decide whether the broad catalogue has enough user value and supply quality to justify incorporation planning and a later, narrower commercial pilot.
 
-Commercial model research:
+Business-model research:
 - Compare at least 3 future monetisation hypotheses: provider-paid qualified lead/platform service; fixed provider subscription after value is proven; paid advertising/placement as a separately gated later capability.
 - Do not sell any of them during this phase.
-- Model low/base/high scenarios using actual interview/provider inputs where available and clearly labelled assumptions otherwise.
-- Include acquisition, verification, support, content, payment/document, tax, legal, refund/dispute and insurance-related costs.
-- Estimate contribution margin per qualified inquiry and per active provider; identify break-even volume.
+- Compare category-level acquisition and maintenance costs: finding records, confirming facts, rights/permission, updates, moderation and support.
+- Model low/base/high scenarios with clearly labelled evidence and assumptions. Do not manufacture revenue from untested conversion rates.
+- Identify which categories may support a lawful and economically plausible first commercial pilot.
 
-Partner and customer validation:
-- Confirm whether at least 3 providers are willing to continue into formal contract discussions after entity formation.
-- Seek at least 5 concrete expressions of pilot interest from relevant adult group organisers or buyers; distinguish non-binding interest from orders.
-- Test whether at least one narrow offer category and one geography can support a coherent catalogue.
+Partner and user validation:
+- Confirm whether at least 3 providers/venue operators across at least 2 categories are willing to continue into formal discussions after entity formation.
+- Seek at least 5 concrete expressions of interest from users/group organisers across at least 2 trip intents; distinguish non-binding interest from orders.
+- Conduct a category comparison using demand frequency, supply completeness, update burden, safety/legal complexity and likely acquisition cost.
 - Identify top 5 objections and what evidence would resolve them.
 
 Product:
-- Deliver prototype v0.3 and a short demonstration script.
+- Deliver prototype v0.3 and a demonstration script for at least 3 catalogue categories.
 - Run 5 usability walkthroughs with people who did not build the prototype.
-- Record task success, confusion points and factual trust issues.
+- Record task success, search/navigation confusion, missing filters and trust/factual issues.
 - Prepare a release-readiness backlog; do not launch live forms or payments.
 
 Governance:
 - Complete a 90-day evidence review: targets achieved/missed, cost ledger, assumptions, risks, decisions and unresolved questions.
 - Founder chooses GO / REVISE / STOP.
-- If GO, prepare a separate incorporation and commercial-pilot decision package; do not automatically register or launch merely because the 90-day plan ends.
+- If GO, prepare a separate incorporation and commercial-pilot decision package with a proposed first one or two categories; do not automatically register or launch merely because the 90-day plan ends.
 
-**Owners:** Founder (decision), Operations Manager (partner and demand evidence), Technology Lead (prototype evidence), Finance/Research owner (economics), external counsel/accountant (legal and tax gates).
-**Deliverables:** unit-economics workbook, provider continuation evidence, customer demand summary, prototype v0.3, legal readiness checklist, 90-day decision memo.
-**Acceptance targets:** 3 providers willing to enter formal discussions; 5 concrete non-binding buyer/group expressions of interest; 5 usability walkthroughs; low/base/high economics; documented GO/REVISE/STOP decision.
-**Gate G3:** GO only if supply, demand, economics and legal path all have evidence. Missing or contradictory evidence means REVISE/HOLD, not a synthetic PASS.
+**Owners:** Founder (decision), Operations Manager (catalogue, partner and demand evidence), Technology Lead (prototype evidence), Finance/Research owner (category economics), external counsel/accountant (legal and tax gates).
+**Deliverables:** category comparison, unit-economics workbook, provider continuation evidence, user demand summary, prototype v0.3, legal readiness checklist, 90-day decision memo.
+**Acceptance targets:** 60 candidates mapped; 30+ reviewable listing records across selected categories; 3 providers/venues willing to discuss formal terms across 2+ categories; 5 concrete non-binding user-interest signals across 2+ trip intents; 5 usability walkthroughs; low/base/high category economics.
+**Gate G3:** GO only if supply, demand, information quality, maintenance economics and legal path all have evidence. Missing or contradictory evidence means REVISE/HOLD, not a synthetic PASS.
+
 
 ## 5. Budget — hard ceilings, not market quotes
 
@@ -227,10 +227,10 @@ Because no legal entity exists, these are personal/pre-incorporation preparation
 
 | Dimension | 30-day checkpoint | 60-day checkpoint | 90-day checkpoint |
 |---|---:|---:|---:|
-| Relevant providers/places mapped across categories | 30 | 60+ | 100+ candidates, with source and status |
-| Provider discovery conversations | 15 attempted | 15+ | 20+ |
-| Non-binding interested providers/venue contacts | 8 across 3+ categories | 5 test onboarding records across 3+ categories | 3+ willing to discuss formal terms, with category mix recorded |
-| Usable listing/provider information records | 10 | 20 reviewed | 30+ reviewable records across selected categories |
+| Relevant providers/places mapped across categories | 30 | 60 | 60+ candidates, with source and status |
+| Provider/venue discovery conversations | 15 attempted | 20+ | 20+ |
+| Non-binding interested providers/venue contacts | 8 across 3+ categories | 5 test onboarding records across 3+ categories | 3+ willing to discuss formal terms across 2+ categories |
+| Structured listing/provider information records | 10 | 20 reviewed | 30+ reviewable records across selected categories |
 | Demand discovery interviews | 20 | 25+ | 30+ across at least 3 trip intents |
 | User interest signals | Evidence collected | 3+ repeated category needs | 5 concrete non-binding pilot-interest signals across 2+ categories |
 | Prototype | Clickable v0.1 | Workflow v0.2 | Demonstrable v0.3 |
