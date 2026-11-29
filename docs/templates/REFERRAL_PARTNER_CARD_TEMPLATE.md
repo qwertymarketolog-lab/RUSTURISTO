@@ -1,61 +1,69 @@
-# Referral Partner Card — [PARTNER ID]
+# Карточка партнёра по рекомендациям — [ИДЕНТИФИКАТОР ПАРТНЁРА]
 
-Status: DRAFT / NOT ACTIVE
-Version: 1.0
-Region / audience: [scope]
-Owner: [operations role]
-Legal review: NOT STARTED
+Статус: ЧЕРНОВИК / НЕ АКТИВНА  
+Версия: 1.0  
+Регион / аудитория: [объём]  
+Ответственный: [роль в операциях]  
+Правовая проверка: НЕ НАЧАТА
 
-> This card is an operational instruction, not a contract or an offer of payment. No referral activity for reward may begin until RusTuristo has a registered contracting party and the referral model, contract, tax treatment and privacy flow are approved.
+> Эта карточка — рабочая инструкция, а не договор и не предложение о выплате. Деятельность за вознаграждение по рекомендациям не начинается до появления зарегистрированной стороны договора RusTuristo и утверждения модели рекомендаций, договора, налогового режима и процесса обработки данных.
 
-## 1. Purpose
-Introduce potential customers or providers to approved RusTuristo public information using a unique link or code.
+## 1. Назначение
 
-## 2. What the referral partner may do
-- Share the assigned URL/code and approved description.
-- Explain factual information visible on the canonical RusTuristo page.
-- Refer questions to the named RusTuristo or provider contact.
-- Report broken links, incorrect facts or suspected abuse.
+Знакомить потенциальных клиентов или поставщиков с утверждённой публичной информацией RusTuristo с помощью уникальной ссылки или кода.
 
-## 3. What the referral partner must not do
-- Claim to be an employee, representative, agent or authorised seller unless separately appointed in writing.
-- Negotiate or alter prices, terms, availability or cancellation conditions.
-- Accept bookings, sign contracts, make promises or accept customer/provider money.
-- Collect passports, health details, children's data or unnecessary contact lists.
-- Send spam, buy fake traffic, create self-referrals or mislead users.
-- Publish unapproved advertising claims or creatives.
+## 2. Что может делать партнёр по рекомендациям
 
-## 4. Attribution setup
-Referral ID: [ID]
-URL/code: [unique URL or code]
-Campaign: [campaign ID]
-Attribution rule version: [version]
-Attribution window: [TBD]
-Duplicate / invalid rules: [link]
-Data visible to referrer: [minimum permitted data only]
+- Распространять назначенную ссылку/код и утверждённое описание.
+- Объяснять фактическую информацию, размещённую на канонической странице RusTuristo.
+- Направлять вопросы назначенному контакту RusTuristo или поставщика.
+- Сообщать о неработающих ссылках, неточных фактах или подозрениях на злоупотребления.
 
-## 5. Reward model
-Status: NOT APPROVED
-Potential basis: [fixed qualified introduction / fixed content distribution service / other reviewed model]
-Trigger: [objective accepted event]
-Rate: [TBD after legal/tax and unit-economics review]
-Required evidence: [event ID, acceptance record, invoice/act/receipt]
-Tax status and contract: [review required]
+## 3. Что партнёру по рекомендациям запрещено
 
-Do not describe a referral reward as an agency commission unless the arrangement has been legally classified and the correct engagement/tax model approved. NPD/self-employed status is not automatically suitable for agency, commission or mandate activity.
+- Представляться сотрудником, представителем, агентом или уполномоченным продавцом без отдельного письменного назначения.
+- Согласовывать или менять цены, условия, доступность или правила отмены.
+- Принимать бронирования, подписывать договоры, давать обещания или принимать деньги клиентов/поставщиков.
+- Собирать паспорта, медицинские сведения, данные детей или ненужные списки контактов.
+- Рассылать спам, покупать искусственный трафик, создавать саморекомендации или вводить пользователей в заблуждение.
+- Публиковать неутверждённые рекламные заявления или материалы.
 
-## 6. Quality rules
-- Valid unique referral only.
-- No duplicate, bot, fraudulent or self-generated traffic.
-- No reward for unapproved offers or prohibited claims.
-- Disputes are reviewed against event logs and the published attribution rules.
+## 4. Настройка атрибуции
 
-## 7. Escalation
-Contact: [operations role]
-Escalate complaints, data incidents, fraud, safety concerns and misleading content immediately.
+Идентификатор рекомендации: [ID]  
+Ссылка/код: [уникальная ссылка или код]  
+Кампания: [ID кампании]  
+Версия правила атрибуции: [версия]  
+Окно атрибуции: [НЕ ОПРЕДЕЛЕНО]  
+Правила дублей/недействительных событий: [ссылка]  
+Данные, видимые рекомендателю: [только минимально разрешённые данные]
 
-## 8. Acknowledgement
-Partner: [name/business]
-Instruction version: [version]
-Acknowledged on: [date]
-Contract reference, if approved: [reference]
+## 5. Модель вознаграждения
+
+Статус: НЕ УТВЕРЖДЕНА  
+Возможное основание: [фиксированная плата за квалифицированное знакомство / фиксированная плата за услугу распространения контента / иная проверенная модель]  
+Условие выплаты: [объективное принятое событие]  
+Ставка: [определить после правовой/налоговой проверки и оценки экономики]  
+Необходимые подтверждения: [ID события, запись приёмки, счёт/акт/чек]  
+Налоговый статус и договор: [требуется проверка]
+
+Не называть вознаграждение за рекомендацию агентской комиссией, если схема не классифицирована юристом и не утверждены соответствующая модель отношений и налогообложение. Статус НПД/самозанятого автоматически не подходит для агентской деятельности, комиссии или поручения.
+
+## 6. Правила качества
+
+- Только действительные уникальные рекомендации.
+- Никаких дублей, ботов, мошеннического или самостоятельно сгенерированного трафика.
+- Никаких выплат за неутверждённые предложения или запрещённые заявления.
+- Споры проверяются по журналам событий и опубликованным правилам атрибуции.
+
+## 7. Эскалация
+
+Контакт: [роль в операциях]  
+Немедленно сообщать о жалобах, инцидентах с данными, мошенничестве, рисках безопасности и вводящем в заблуждение контенте.
+
+## 8. Подтверждение ознакомления
+
+Партнёр: [имя/организация]  
+Версия инструкции: [версия]  
+Дата ознакомления: [дата]  
+Номер договора, если утверждён: [ссылка]
