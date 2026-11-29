@@ -105,6 +105,48 @@ Acceptance:
 ### P6 — Booking, agency and payments (future, separate approval)
 No implementation until a separate ADR and written legal/accounting/acquirer review approves seller/agent roles, 132-FZ, 54-FZ, tax, refunds, chargebacks, settlement and customer support. Tour-operator/seller functionality remains a separate business decision.
 
+
+## People, responsibilities and operating model
+
+The platform is built with a lean core and a network of independent providers and specialists. Do not create a large permanent team before the pilot proves workload and unit economics. See:
+- `docs/OPERATING_MODEL_AND_ROLE_PLAYBOOK.md` — role catalogue, responsibilities, authority limits, RACI, work lifecycle, compensation and escalation.
+- `docs/decisions/ADR-0004-operating-model-and-role-governance.md` — proposed governance decision and activation gates.
+- `docs/templates/ROLE_CARD_TEMPLATE.md` — reusable role description and acceptance/KPI record.
+- `docs/templates/WORK_INSTRUCTION_TEMPLATE.md` — reusable step-by-step process instruction.
+- `docs/templates/REFERRAL_PARTNER_CARD_TEMPLATE.md` — referral partner operating rules and attribution record.
+
+### Initial team configuration
+- Founder / Product Owner: product direction, priorities, budget limits, final acceptance and release decisions.
+- Operations & Partner Manager: partner pipeline, onboarding coordination, service consistency, handoffs, overdue work and escalations.
+- Product / Technology Lead: architecture, software delivery, security baseline, tests and release evidence; initially fractional/contracted where appropriate.
+- External legal, tax and accounting specialists: bounded professional reviews before contracts, paid work, data processing and regulated activity.
+- Service-provider partners: supply the actual travel, excursion, accommodation or other service and remain responsible for it under the approved offer model.
+
+Regional coordination, referral publishing, content/SEO, safety review, customer support, advertising and finance/reconciliation are added only when a measurable workload justifies them. One person may cover multiple roles, but each task has one accountable owner and documented acceptance criteria.
+
+### Role and payment activation gates
+A role is not commercially active merely because a role card exists. Before engagement or payment, identify the contracting party, classify the actual relationship (employment, independent service, provider, referral publisher, agent or other), approve scope and authority, contract, tax/document process, compensation trigger, access and data permissions.
+
+No salary, commission, referral rate or revenue share is approved in this roadmap. Rates are set only after legal/tax review and pilot unit economics. A person performing ongoing managed work under company schedules and control must not be labelled a self-employed contractor merely to reduce cost.
+
+### Referral programme — future gated capability
+Referral links and codes may be prototyped with synthetic data. A paid programme remains disabled until the operating entity is registered and the exact model is reviewed. The referral publisher may share approved links and factual content, but may not negotiate provider terms, promise availability, accept bookings, sign contracts, collect money or act as a representative without separate authority.
+
+Attribution must define unique referral ID, link/code, attribution window, duplicate and fraud rules, qualified-event definition, evidence source, dispute process and permitted data visibility. Candidate remuneration (fixed qualified introduction fee, fixed content/distribution service fee or success fee) is not interchangeable: a transaction-linked fee may create intermediary/agency classification risk. Do not assume a self-employed person under NPD may act under an agency, commission or mandate agreement; Federal Law 422-FZ generally excludes such activity subject to a narrow statutory exception. Obtain written Russian legal and accounting approval before launch.
+
+### Operational readiness sequence
+1. Approve the operating model and role cards.
+2. Assign named owners for product, operations, technology and external legal/tax review.
+3. Create the first provider pipeline and intake records; use business contact details only through a reviewed, proportionate process.
+4. Pilot the task lifecycle: intake → classification → assignment → execution → review → acceptance/HOLD → handoff → closure.
+5. Define the first provider and offer quality checklists; keep high-risk child, transport and medical activity gated.
+6. Validate referral attribution using synthetic events; do not promise or pay rewards before the commercial gates pass.
+7. Measure workload and unit economics before adding headcount or fixed recurring costs.
+8. Activate each role and any compensation only after the relevant entity, contract, tax, privacy and authority gates pass.
+
+### Operating metrics
+Track provider prospects and approval rate; offer evidence completeness and freshness; provider response time; qualified inquiry volume and duplicate/fraud rate once lawful lead capture is enabled; customer complaint and resolution times; acquisition and verification cost; contribution margin per accepted lead/partner; and workload per role. Never reward raw referral or lead volume without quality and fraud guardrails.
+
 ## Cross-cutting workstreams
 - Legal: entity, contracts, consumer disclosures, 132-FZ/152-FZ/38-FZ/54-FZ applicability.
 - Finance: tax regime, invoicing, partner fee design, ad contribution assessment, unit economics.
