@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ural-50 text-ural-900 antialiased;
+  }
+
+  /* Visible focus state for all interactive elements (INTERFACE_SPEC §10) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none ring-2 ring-copper-500 ring-offset-2 ring-offset-ural-50;
+  }
+
+  /* Respect reduced motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-shell px-4 md:px-6 xl:px-8;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-ural-200 bg-white shadow-sm;
+  }
+
+  .demo-badge {
+    @apply inline-flex items-center rounded-md bg-copper-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-copper-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-ural-200 bg-white px-3 py-1.5 text-sm text-ural-700 transition-colors;
+  }
+
+  .chip-active {
+    @apply border-copper-400 bg-copper-500 text-white;
+  }
+
+  .link-quiet {
+    @apply text-sm font-medium text-ural-600 underline-offset-4 hover:text-copper-600 hover:underline;
+  }
+}
