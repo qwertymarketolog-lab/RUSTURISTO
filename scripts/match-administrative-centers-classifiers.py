@@ -137,6 +137,10 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
             aggregate=next((r for r in rows if r[5]=="1" and r[1:4]==["000","000","000"] and r[0] in okato_prefixes and "муниципальные образования" in norm(r[6])),None)
             if aggregate:
                 candidates=[aggregate]
+        if not candidates and status.startswith("not_applicable_"):
+            aggregate=next((r for r in rows if r[5]=="1" and r[1:4]==["000","000","000"] and r[0] in okato_prefixes and "муниципальные образования" in norm(r[6])),None)
+            if aggregate:
+                candidates=[aggregate]
         if not candidates:
             candidates=[None]
         for row in candidates:
@@ -202,7 +206,8 @@ def main():
             "not_found":sum(v.endswith("no_exact_candidate") for v in by_region.values()),
             "not_applicable":sum(v.endswith("not_applicable_external_federal_city_center") or v.endswith("not_applicable_federal_city_subject") for v in by_region.values()),
             "parent_rows_found":sum(r.get("parent_match_status")=="found" for r in rows),
-            "parent_rows_missing":sum(r.get("parent_match_status")=="missing" for r in rows)
+            "parent_rows_missing":sum(r.get("parent_match_status")=="missing" for r in rows),
+            "aggregate_codes_found":sum(r.get("parent_match_status")=="root" for r in rows)
         }
     manifest={
         "warning":"Historical candidates only. Do not transfer codes into the canonical register or mark records verified.",
@@ -211,6 +216,7 @@ def main():
         "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
         "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
         "structure_schema_status":"official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only",
+        "future_amendments_effective":"2027-01-01",
         "future_amendments_effective":"2027-01-01"
     }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
