@@ -96,6 +96,9 @@ def load_gns_rows(zip_path):
             text=io.TextIOWrapper(raw,encoding="utf-8-sig",newline="")
             reader=csv.DictReader(text,delimiter="\\t")
             if not reader.fieldnames: raise ValueError("GNS data file has no header row")
+            required={"ufi","lat_dd","long_dd","adm1","full_name","desig_cd","fc"}
+            missing=required-set(reader.fieldnames)
+            if missing: raise ValueError("GNS schema mismatch; missing required fields: "+", ".join(sorted(missing)))
             return list(reader), preferred, reader.fieldnames
 
 def compare(pcgn_rows, gns_rows):
