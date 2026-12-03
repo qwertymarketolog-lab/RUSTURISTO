@@ -123,3 +123,12 @@ Tag distribution in the 63 fetched nodes:
 Recomputed OSM↔PCGN distances: median ~1,096 m; 35/63 exceed 1 km; 5/63 exceed 3 km. Largest offsets: Ufa ~9,101 m; Saint Petersburg ~5,716 m; Ryazan ~3,285 m; Perm ~3,248 m; Vladivostok ~3,071 m.
 
 These OSM nodes are reference objects, not official administrative-center coordinates. `place=city`, `capital` and `admin_level` tags do not establish that a node is the same point concept as the PCGN coordinate. No OSM coordinate was promoted to the canonical register. OSM attribution and ODbL licensing apply.
+
+
+## GKGN ↔ OSM cross-check
+
+Nine official GKGN settlement-coordinate records were compared with the six matching OSM nodes already present in the 63-node API evidence batch. The detailed table is:
+- `data/catalog/review/pcgn-geonames/gkgn-osm-crosscheck-2026-12-04.csv`
+- `docs/GKGN_OSM_CROSSCHECK_2026-12-04.md`
+
+The comparison reinforces that the records may represent different point concepts. No source is selected automatically and no canonical coordinate was changed.
