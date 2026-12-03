@@ -29,4 +29,4 @@ docker compose exec -T api npm run data:import
 
 `prototype/index.html` подключается к API через `window.RUSTURISTO_API_BASE`. При локальном запуске фронтенд автоматически использует `http://localhost:4000/api/v1`; для публичного сайта требуется размещённый HTTPS backend и соответствующий CORS origin. Если API недоступен, прототип показывает явно обозначенные демонстрационные данные.
 
-Документация: [Этап 1 — фундамент](docs/STAGE_1_FOUNDATION.md), [Этап 2 — туристический каталог](docs/STAGE_2_TOURISM_CATALOG.md), [дорожная карта](docs/PRODUCT_DEVELOPMENT_ROADMAP_v1.0.md).
+Публичное подключение PostgreSQL → API → GitHub Pages: [PUBLIC_DEPLOYMENT.md](docs/PUBLIC_DEPLOYMENT.md). Для текущего deployment подготовлены Render Blueprint и ручной workflow импорта; постоянная БД и внешний API URL требуют подключения аккаунтов Neon/Render.\n\nДокументация: [Этап 1 — фундамент](docs/STAGE_1_FOUNDATION.md), [Этап 2 — туристический каталог](docs/STAGE_2_TOURISM_CATALOG.md), [дорожная карта](docs/PRODUCT_DEVELOPMENT_ROADMAP_v1.0.md).
