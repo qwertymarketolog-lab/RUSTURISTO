@@ -160,7 +160,7 @@
     },
     {
       "slug": "respublika-severnaya-osetiya-alaniya",
-      "name": "Республика Северная Осетия — Алания",
+      "name": "Республика Северная Осетия - Алания",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
       "international_status": "not_assessed",
@@ -208,7 +208,7 @@
     },
     {
       "slug": "chuvashskaya-respublika-chuvashiya",
-      "name": "Чувашская Республика — Чувашия",
+      "name": "Чувашская Республика - Чувашия",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
       "international_status": "not_assessed",
@@ -400,7 +400,7 @@
     },
     {
       "slug": "kemerovskaya-oblast-kuzbass",
-      "name": "Кемеровская область — Кузбасс",
+      "name": "Кемеровская область - Кузбасс",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
       "international_status": "not_assessed",
@@ -712,7 +712,7 @@
     },
     {
       "slug": "khanty-mansiyskiy-avtonomnyy-okrug-yugra",
-      "name": "Ханты-Мансийский автономный округ — Югра",
+      "name": "Ханты-Мансийский автономный округ - Югра",
       "region_type": "autonomous_okrug",
       "administrative_basis": "constitution_rf_article_65",
       "international_status": "not_assessed",
