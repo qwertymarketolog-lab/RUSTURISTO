@@ -109,3 +109,17 @@ The centers are Tula, Veliky Novgorod, Khanty-Mansiysk, Vladivostok, Yekaterinbu
 
 Details, original DMS values, GKGN record numbers, source dates and official PDF links:
 `docs/OFFICIAL_GKGN_COORDINATE_REFERENCES_2026-12-04.md`.
+
+
+## Raw OSM API object audit — 2026-12-03
+
+The OSM API 0.6 audit fetched **63/63 explicitly referenced node IDs**, with 0 fetch failures. Two centers in the source register have no explicit OSM node ID: Gorno-Altaysk and Khabarovsk. The raw XML for every fetched node, per-node SHA-256 values, four batch XML files and a structured CSV were preserved in GitHub Actions run 223, artifact `osm-node-evidence-83-centres` (ID 15766531559).
+
+Tag distribution in the 63 fetched nodes:
+- `place=city`: 61; `place=town`: 2.
+- `capital=4`: 57; `capital=3`: 4; `capital=yes`: 1; blank: 1.
+- `admin_level=4`: 51; `admin_level=3`: 3; `admin_level=6`: 2; `admin_level=2`: 1; blank: 6.
+
+Recomputed OSM↔PCGN distances: median ~1,096 m; 35/63 exceed 1 km; 5/63 exceed 3 km. Largest offsets: Ufa ~9,101 m; Saint Petersburg ~5,716 m; Ryazan ~3,285 m; Perm ~3,248 m; Vladivostok ~3,071 m.
+
+These OSM nodes are reference objects, not official administrative-center coordinates. `place=city`, `capital` and `admin_level` tags do not establish that a node is the same point concept as the PCGN coordinate. No OSM coordinate was promoted to the canonical register. OSM attribution and ODbL licensing apply.
