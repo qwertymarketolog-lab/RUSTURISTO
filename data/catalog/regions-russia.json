@@ -1,0 +1,738 @@
+{
+  "dataset": "Russian federal subjects — constitutional reference directory",
+  "dataset_version": "1.0.0",
+  "generated_at": "2026-12-03",
+  "record_count": 89,
+  "scope_note": "Справочник отражает перечень наименований субъектов, приведённый в статье 65 Конституции РФ. Это административно-правовой источник Российской Федерации, а не утверждение о международном признании границ или суверенитета. Для шести территорий со спорным международным статусом добавлена явная пометка. Федеральные округа, федеральная территория «Сириус», муниципалитеты и населённые пункты в этот набор не входят.",
+  "sources": [
+    {
+      "name": "Министерство юстиции РФ — Конституция РФ, статья 65",
+      "url": "https://minjust.gov.ru/ru/documents/8011/",
+      "role": "primary_legal_source"
+    },
+    {
+      "name": "Росстат — методика официальной статистики (указано n=89 с 2026 года)",
+      "url": "https://rosstat.gov.ru/storage/mediabank/MET_N_100002.pdf",
+      "role": "statistical_cross_check"
+    },
+    {
+      "name": "Росстат — Регионы России. Основные характеристики субъектов РФ, 2025",
+      "url": "https://rosstat.gov.ru/storage/mediabank/Region_Subekt_2025.pdf",
+      "role": "regional_reference"
+    }
+  ],
+  "regions": [
+    {
+      "slug": "respublika-adygeya-adygeya",
+      "name": "Республика Адыгея (Адыгея)",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-altay",
+      "name": "Республика Алтай",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-bashkortostan",
+      "name": "Республика Башкортостан",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-buryatiya",
+      "name": "Республика Бурятия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-dagestan",
+      "name": "Республика Дагестан",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "donetskaya-narodnaya-respublika",
+      "name": "Донецкая Народная Республика",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "disputed",
+      "status_note": "Международный статус территории оспаривается. Запись фиксирует только включение наименования в статью 65 Конституции РФ и не является утверждением о международном признании."
+    },
+    {
+      "slug": "respublika-ingushetiya",
+      "name": "Республика Ингушетия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kabardino-balkarskaya-respublika",
+      "name": "Кабардино-Балкарская Республика",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-kalmykiya",
+      "name": "Республика Калмыкия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "karachaevo-cherkesskaya-respublika",
+      "name": "Карачаево-Черкесская Республика",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-kareliya",
+      "name": "Республика Карелия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-komi",
+      "name": "Республика Коми",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-krym",
+      "name": "Республика Крым",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "disputed",
+      "status_note": "Международный статус территории оспаривается. Запись фиксирует только включение наименования в статью 65 Конституции РФ и не является утверждением о международном признании."
+    },
+    {
+      "slug": "luganskaya-narodnaya-respublika",
+      "name": "Луганская Народная Республика",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "disputed",
+      "status_note": "Международный статус территории оспаривается. Запись фиксирует только включение наименования в статью 65 Конституции РФ и не является утверждением о международном признании."
+    },
+    {
+      "slug": "respublika-mariy-el",
+      "name": "Республика Марий Эл",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-mordoviya",
+      "name": "Республика Мордовия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-sakha-yakutiya",
+      "name": "Республика Саха (Якутия)",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-severnaya-osetiya-alaniya",
+      "name": "Республика Северная Осетия — Алания",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-tatarstan-tatarstan",
+      "name": "Республика Татарстан (Татарстан)",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-tyva",
+      "name": "Республика Тыва",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "udmurtskaya-respublika",
+      "name": "Удмуртская Республика",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "respublika-khakasiya",
+      "name": "Республика Хакасия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "chechenskaya-respublika",
+      "name": "Чеченская Республика",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "chuvashskaya-respublika-chuvashiya",
+      "name": "Чувашская Республика — Чувашия",
+      "region_type": "republic",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "altayskiy-kray",
+      "name": "Алтайский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "zabaykalskiy-kray",
+      "name": "Забайкальский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kamchatskiy-kray",
+      "name": "Камчатский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "krasnodarskiy-kray",
+      "name": "Краснодарский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "krasnoyarskiy-kray",
+      "name": "Красноярский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "permskiy-kray",
+      "name": "Пермский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "primorskiy-kray",
+      "name": "Приморский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "stavropolskiy-kray",
+      "name": "Ставропольский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "khabarovskiy-kray",
+      "name": "Хабаровский край",
+      "region_type": "krai",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "amurskaya-oblast",
+      "name": "Амурская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "arkhangelskaya-oblast",
+      "name": "Архангельская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "astrakhanskaya-oblast",
+      "name": "Астраханская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "belgorodskaya-oblast",
+      "name": "Белгородская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "bryanskaya-oblast",
+      "name": "Брянская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "vladimirskaya-oblast",
+      "name": "Владимирская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "volgogradskaya-oblast",
+      "name": "Волгоградская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "vologodskaya-oblast",
+      "name": "Вологодская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "voronezhskaya-oblast",
+      "name": "Воронежская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "zaporozhskaya-oblast",
+      "name": "Запорожская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "disputed",
+      "status_note": "Международный статус территории оспаривается. Запись фиксирует только включение наименования в статью 65 Конституции РФ и не является утверждением о международном признании."
+    },
+    {
+      "slug": "ivanovskaya-oblast",
+      "name": "Ивановская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "irkutskaya-oblast",
+      "name": "Иркутская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kaliningradskaya-oblast",
+      "name": "Калининградская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kaluzhskaya-oblast",
+      "name": "Калужская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kemerovskaya-oblast-kuzbass",
+      "name": "Кемеровская область — Кузбасс",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kirovskaya-oblast",
+      "name": "Кировская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kostromskaya-oblast",
+      "name": "Костромская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kurganskaya-oblast",
+      "name": "Курганская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "kurskaya-oblast",
+      "name": "Курская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "leningradskaya-oblast",
+      "name": "Ленинградская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "lipetskaya-oblast",
+      "name": "Липецкая область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "magadanskaya-oblast",
+      "name": "Магаданская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "moskovskaya-oblast",
+      "name": "Московская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "murmanskaya-oblast",
+      "name": "Мурманская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "nizhegorodskaya-oblast",
+      "name": "Нижегородская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "novgorodskaya-oblast",
+      "name": "Новгородская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "novosibirskaya-oblast",
+      "name": "Новосибирская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "omskaya-oblast",
+      "name": "Омская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "orenburgskaya-oblast",
+      "name": "Оренбургская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "orlovskaya-oblast",
+      "name": "Орловская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "penzenskaya-oblast",
+      "name": "Пензенская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "pskovskaya-oblast",
+      "name": "Псковская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "rostovskaya-oblast",
+      "name": "Ростовская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "ryazanskaya-oblast",
+      "name": "Рязанская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "samarskaya-oblast",
+      "name": "Самарская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "saratovskaya-oblast",
+      "name": "Саратовская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "sakhalinskaya-oblast",
+      "name": "Сахалинская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "sverdlovskaya-oblast",
+      "name": "Свердловская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "smolenskaya-oblast",
+      "name": "Смоленская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "tambovskaya-oblast",
+      "name": "Тамбовская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "tverskaya-oblast",
+      "name": "Тверская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "tomskaya-oblast",
+      "name": "Томская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "tulskaya-oblast",
+      "name": "Тульская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "tyumenskaya-oblast",
+      "name": "Тюменская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "ulyanovskaya-oblast",
+      "name": "Ульяновская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "khersonskaya-oblast",
+      "name": "Херсонская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "disputed",
+      "status_note": "Международный статус территории оспаривается. Запись фиксирует только включение наименования в статью 65 Конституции РФ и не является утверждением о международном признании."
+    },
+    {
+      "slug": "chelyabinskaya-oblast",
+      "name": "Челябинская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "yaroslavskaya-oblast",
+      "name": "Ярославская область",
+      "region_type": "oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "moskva",
+      "name": "Москва",
+      "region_type": "federal_city",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "sankt-peterburg",
+      "name": "Санкт-Петербург",
+      "region_type": "federal_city",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "sevastopol",
+      "name": "Севастополь",
+      "region_type": "federal_city",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "disputed",
+      "status_note": "Международный статус территории оспаривается. Запись фиксирует только включение наименования в статью 65 Конституции РФ и не является утверждением о международном признании."
+    },
+    {
+      "slug": "evreyskaya-avtonomnaya-oblast",
+      "name": "Еврейская автономная область",
+      "region_type": "autonomous_oblast",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "nenetskiy-avtonomnyy-okrug",
+      "name": "Ненецкий автономный округ",
+      "region_type": "autonomous_okrug",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "khanty-mansiyskiy-avtonomnyy-okrug-yugra",
+      "name": "Ханты-Мансийский автономный округ — Югра",
+      "region_type": "autonomous_okrug",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "chukotskiy-avtonomnyy-okrug",
+      "name": "Чукотский автономный округ",
+      "region_type": "autonomous_okrug",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    },
+    {
+      "slug": "yamalo-nenetskiy-avtonomnyy-okrug",
+      "name": "Ямало-Ненецкий автономный округ",
+      "region_type": "autonomous_okrug",
+      "administrative_basis": "constitution_rf_article_65",
+      "international_status": "not_assessed",
+      "status_note": null
+    }
+  ]
+}
