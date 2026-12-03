@@ -1,0 +1,42 @@
+name: GeoNames-PCGN administrative centres review
+
+on:
+  push:
+    branches:
+      - data/administrative-centers-verification-2026-12-03
+    paths:
+      - "scripts/compare-geonames-pcgn-centers.py"
+      - "tests/test_geonames_pcgn_comparison.py"
+      - "data/catalog/review/pcgn-administrative-centers-83.csv"
+      - "data/catalog/review/geonames-admin1-crosswalk-83.csv"
+      - ".github/workflows/geonames-pcgn-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run GeoNames-PCGN unit tests
+        run: python -m unittest discover -s tests -p "test_geonames_pcgn_comparison.py" -v
+      - name: Download official GeoNames Russia extract and compare 83 centres
+        run: |
+          python scripts/compare-geonames-pcgn-centers.py \
+            --pcgn-csv data/catalog/review/pcgn-administrative-centers-83.csv \
+            --crosswalk-csv data/catalog/review/geonames-admin1-crosswalk-83.csv \
+            --out-dir artifacts/geonames-pcgn
+      - name: Preserve GeoNames source files, hashes and comparison outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geonames-pcgn-review-${{ github.run_id }}
+          path: artifacts/geonames-pcgn/
+          if-no-files-found: warn
+          retention-days: 30
