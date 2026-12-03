@@ -1,0 +1,43 @@
+name: Backend foundation CI
+on:
+  push:
+    branches: [product/backend-foundation]
+    paths: ["src/**","tests/**","migrations/**","package.json","Dockerfile","docker-compose.yml",".github/workflows/backend-ci.yml"]
+  pull_request:
+    paths: ["src/**","tests/**","migrations/**","package.json","Dockerfile","docker-compose.yml",".github/workflows/backend-ci.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: rusturisto
+          POSTGRES_USER: rusturisto
+          POSTGRES_PASSWORD: rusturisto
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rusturisto -d rusturisto"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      NODE_ENV: test
+      PORT: 4000
+      DATABASE_URL: postgresql://rusturisto:rusturisto@localhost:5432/rusturisto
+      DATABASE_SSL: "false"
+      CORS_ORIGIN: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Static syntax checks
+        run: npm run check
+      - name: API tests
+        run: npm test
+      - name: Apply database migrations
+        run: npm run db:migrate
+      - name: Verify migrated database
+        run: node -e 'const {Pool}=require("pg"); const p=new Pool({connectionString:process.env.DATABASE_URL}); p.query("SELECT to_regclass(\\u0027public.places\\u0027) AS places").then(r=>{if(!r.rows[0].places)process.exit(1);console.log("places table exists")}).finally(()=>p.end())'
