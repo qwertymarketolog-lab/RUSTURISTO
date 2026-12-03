@@ -93,7 +93,7 @@ The batch prioritizes Ufa, Magas, Saint Petersburg, Krasnoyarsk, Vladivostok, Ke
 ## Raw OSM API evidence snapshot — 2026-12-03
 
 The new fetcher `scripts/fetch-osm-node-evidence.py` retrieved 63/63 unique OSM node objects referenced by the current register and supplemental outlier triage. The run preserved raw XML, object versions, timestamps, tags and SHA-256 hashes in the GitHub Actions artifact:
-https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47181910950
+https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47182785507
 
 The OSM nodes are useful independent reference evidence but are not official administrative-centre coordinates. Five register rows lacked explicit node IDs; three were recovered from the supplemental triage file, leaving Gorno-Altaisk and Khabarovsk unresolved in the source register. See `docs/COORDINATE_OUTLIER_TRIAGE_2026-12-03.md` for the seven priority outliers and the first official GKGN coordinate found for Vladivostok.
 
