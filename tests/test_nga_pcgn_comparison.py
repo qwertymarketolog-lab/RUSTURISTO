@@ -21,7 +21,7 @@ class NgaPcgnComparisonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             archive=Path(tmp)/"Russia.zip"
             with zipfile.ZipFile(archive,"w") as z:
-                z.writestr("Russia.txt","ufi\\tlat_dd\\tlong_dd\\tadm1\\tfull_name\\tdesig_cd\\tfc\\n1\\t55\\t37\\tRU-01\\tAlpha\\tPPLA\\tP\\n")
+                z.writestr("Russia.txt","ufi\tlat_dd\tlong_dd\tadm1\tfull_name\tdesig_cd\tfc\n1\t55\t37\tRU-01\tAlpha\tPPLA\tP\n")
             rows,member,fields=m.load_gns_rows(archive)
             self.assertEqual(member,"Russia.txt")
             self.assertEqual(rows[0]["full_name"],"Alpha")
