@@ -1,7 +1,7 @@
 name: Tourism catalog CI
 on:
   push:
-    branches: [product/backend-foundation, product/tourism-catalog, product/catalog-data-mobile, product/public-deployment, data/full-region-directory-2026-12-03, data/settlement-directory-2026-12-03]
+    branches: [product/backend-foundation, product/tourism-catalog, product/catalog-data-mobile, product/public-deployment, data/full-region-directory-2026-12-03, data/settlement-directory-2026-12-03, data/administrative-centers-verification-2026-12-03]
     paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml","render.yaml",".dockerignore",".env.example",".github/workflows/**"]
   pull_request:
     paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/**"]
@@ -71,3 +71,33 @@ jobs:
       - name: Stop Docker Compose stack
         if: always()
         run: docker compose down
+
+  classifier-review:
+    if: github.ref == 'refs/heads/data/administrative-centers-verification-2026-12-03'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official Rosstat classifier snapshots
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/classifiers
+          curl --fail --location --retry 3 --retry-delay 2 https://rosstat.gov.ru/storage/mediabank/data-20260801T1408-structure-20140709T1807.csv --output .tmp/classifiers/okato.csv
+          curl --fail --location --retry 3 --retry-delay 2 https://rosstat.gov.ru/storage/mediabank/data-20261001T1110-structure-20260210T1102.csv --output .tmp/classifiers/oktmo.csv
+          test -s .tmp/classifiers/okato.csv
+          test -s .tmp/classifiers/oktmo.csv
+          sha256sum .tmp/classifiers/*.csv
+      - name: Generate review-only candidate matches
+        run: |
+          python3 scripts/match-administrative-centers-classifiers.py \
+            --register data/catalog/administrative-centers-verification.csv \
+            --okato .tmp/classifiers/okato.csv \
+            --oktmo .tmp/classifiers/oktmo.csv \
+            --out classifier-review \
+            --manifest classifier-review/manifest.json
+      - name: Upload classifier review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: administrative-centers-classifier-review
+          path: classifier-review/
+          if-no-files-found: error
+          retention-days: 30
