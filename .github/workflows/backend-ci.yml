@@ -80,8 +80,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate classifier matcher
+      - name: Validate classifier matcher and NGA-PCGN review process
         run: |
+          python3 -m py_compile scripts/match-administrative-centers-classifiers.py scripts/compare-nga-pcgn-centers.py tests/test_nga_pcgn_comparison.py
+          python3 -m unittest discover -s tests -p 'test_nga_pcgn_comparison.py' -v
           python3 -m py_compile scripts/match-administrative-centers-classifiers.py
           python3 - <<'PY'
           import runpy
