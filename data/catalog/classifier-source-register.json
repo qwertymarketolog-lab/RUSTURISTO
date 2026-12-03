@@ -133,7 +133,13 @@
           "number": "605/2026",
           "effective_date": "2027-01-01"
         }
-      ]
+      ],
+      "last_current_effective_change": {
+        "number": "578/2026",
+        "effective_date": "2026-11-01"
+      },
+      "future_change_register_url": "https://protect.gost.ru/classificators/changes?month=10&year=2026",
+      "future_change_register_url_november": "https://protect.gost.ru/classificators/changes?month=11&year=2026"
     },
     {
       "classifier": "OKTMO",
@@ -245,7 +251,13 @@
           "number": "976/2026",
           "effective_date": "2027-01-01"
         }
-      ]
+      ],
+      "last_current_effective_change": {
+        "number": "951/2026",
+        "effective_date": "2026-10-01"
+      },
+      "future_change_register_url": "https://protect.gost.ru/classificators/changes?month=10&year=2026",
+      "future_change_register_url_november": "https://protect.gost.ru/classificators/changes?month=11&year=2026"
     }
   ],
   "tls": {
@@ -258,7 +270,6 @@
     "validation": "Root certificate fingerprint is pinned in CI; Rosstat HTTPS requests use curl --cacert with normal hostname and certificate validation. No insecure TLS bypass."
   },
   "matching_status": "current_snapshot_candidates_generated_pending_structure_schema_confirmation_and_admin_role_review",
-  "no_codes_written": true,
   "no_records_verified": true,
   "last_successful_candidate_run": {
     "workflow_run_id": 47089979253,
@@ -302,5 +313,6 @@
     },
     "schema_note": "CSV column counts validated; official structure CSV download returned HTTP 500, so positional field labels still require independent structure/schema confirmation."
   },
-  "as_of_date": "2026-12-03"
+  "as_of_date": "2026-12-03",
+  "no_codes_written_to_canonical_register": true
 }
