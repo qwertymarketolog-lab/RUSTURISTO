@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "batch_id": "regional-attractions-2026-12-04-01",
+  "checked_at": "2026-12-04",
+  "record_count": 15,
+  "status": "draft_only_pending_review",
+  "publication_rule": "All records are imported as verification_status=pending and publication_status=draft. No images are included. Records with ambiguous coordinates keep latitude/longitude null and preserve coordinate candidates in attributes.",
+  "sources": [
+    {
+      "name": "Государственный музей-заповедник «Куликово поле»",
+      "url": "https://en.kulpole.ru/",
+      "source_type": "official",
+      "checked_at": "2026-12-04",
+      "notes": "Официальная страница объектов и GPS-координат; для ряда объектов указано по две точки, их назначение не определено."
+    },
+    {
+      "name": "ФГБУ «Национальный парк «Валдайский»",
+      "url": "https://www.valdaypark.ru/objects",
+      "source_type": "official",
+      "checked_at": "2026-12-04",
+      "notes": "Официальный перечень объектов и координат Большой Валдайской тропы; для нескольких объектов текстовые координаты расходятся с картографическими ссылками."
+    }
+  ],
+  "objects": [
+    {
+      "slug": "kulikovo-field-battlefield-museum",
+      "external_id": "kulpole:battlefield-museum",
+      "name": "Музей Куликовской битвы",
+      "short_description": "Музейная экспозиция, посвящённая Куликовской битве.",
+      "description": "Музей-заповедник представляет историю Куликовской битвы и её исторический контекст. На официальной странице опубликованы две GPS-точки; их назначение пока не разграничено.",
+      "category": "museums",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тульская область, Куркинский район, село Моховое",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "Museum of Kulikovo Battle — GPS coordinates",
+      "coordinate_status": "multiple_official_candidates_unresolved",
+      "coordinate_candidates": [
+        {
+          "latitude": 53.623503,
+          "longitude": 38.67173,
+          "reference": "official page GPS point 1"
+        },
+        {
+          "latitude": 53.625196,
+          "longitude": 38.67234,
+          "reference": "official page GPS point 2"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "red-hill-memorial-kulikovo-field",
+      "external_id": "kulpole:red-hill-memorial",
+      "name": "Мемориал на Красном холме",
+      "short_description": "Мемориальный объект на территории Куликова поля.",
+      "description": "Мемориал на Красном холме входит в комплекс объектов музея-заповедника «Куликово поле». Официальная страница приводит две GPS-точки без пояснения, какая относится к входу или парковке.",
+      "category": "attractions",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тульская область, территория музея-заповедника «Куликово поле»",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "Memorial on Red Hill — GPS coordinates",
+      "coordinate_status": "multiple_official_candidates_unresolved",
+      "coordinate_candidates": [
+        {
+          "latitude": 53.606072,
+          "longitude": 38.671801,
+          "reference": "official page GPS point 1"
+        },
+        {
+          "latitude": 53.607549,
+          "longitude": 38.670959,
+          "reference": "official page GPS point 2"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "monastyrshchino-heroes-memorial-complex",
+      "external_id": "kulpole:monastyrshchino-memorial-complex",
+      "name": "Мемориальный комплекс героям Куликова поля в Монастырщино",
+      "short_description": "Мемориально-музейный комплекс в селе Монастырщино.",
+      "description": "Мемориальный комплекс в Монастырщино посвящён памяти участников Куликовской битвы. Для объекта на официальной странице опубликованы две GPS-точки; до определения их назначения координаты оставлены кандидатными.",
+      "category": "museums",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тульская область, село Монастырщино",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "Museum Memorial Complex of Heroes of Kulikovo Field at Monastyrshchino — GPS coordinates",
+      "coordinate_status": "multiple_official_candidates_unresolved",
+      "coordinate_candidates": [
+        {
+          "latitude": 53.667944,
+          "longitude": 38.640861,
+          "reference": "official page GPS point 1"
+        },
+        {
+          "latitude": 53.670879,
+          "longitude": 38.642541,
+          "reference": "official page GPS point 2"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "merchant-life-museum-epifan",
+      "external_id": "kulpole:merchant-life-epifan",
+      "name": "Музей купеческого быта в Епифани",
+      "short_description": "Музей о купеческой жизни исторического посёлка Епифань.",
+      "description": "Экспозиция музея посвящена купеческому быту Епифани. Официальная страница приводит две GPS-точки, поэтому точное положение входа и основного здания требует отдельного сопоставления.",
+      "category": "museums",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тульская область, посёлок Епифань",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "Merchant Life Museum in Epifan — GPS coordinates",
+      "coordinate_status": "multiple_official_candidates_unresolved",
+      "coordinate_candidates": [
+        {
+          "latitude": 53.827098,
+          "longitude": 38.556797,
+          "reference": "official page GPS point 1"
+        },
+        {
+          "latitude": 53.827499,
+          "longitude": 38.554521,
+          "reference": "official page GPS point 2"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "kulikovo-field-stables",
+      "external_id": "kulpole:stables",
+      "name": "Конный двор «Куликова поля»",
+      "short_description": "Историко-туристический объект музейного комплекса.",
+      "description": "Конный двор указан среди объектов музея-заповедника. На официальной странице размещены две GPS-точки; координаты пока не назначены основной точке объекта.",
+      "category": "attractions",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тульская область, село Монастырщино",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "The Stables — GPS coordinates",
+      "coordinate_status": "multiple_official_candidates_unresolved",
+      "coordinate_candidates": [
+        {
+          "latitude": 53.6686,
+          "longitude": 38.64068,
+          "reference": "official page GPS point 1"
+        },
+        {
+          "latitude": 53.671265,
+          "longitude": 38.643021,
+          "reference": "official page GPS point 2"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "tula-antiquities-exhibition-centre",
+      "external_id": "kulpole:tula-antiquities",
+      "name": "Выставочный центр «Тульские древности»",
+      "short_description": "Выставочный центр музея-заповедника в Туле.",
+      "description": "Выставочный центр «Тульские древности» представляет археологические и исторические материалы региона. На официальной странице указана одна GPS-точка; она остаётся кандидатом до независимой проверки.",
+      "category": "museums",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тула, Россия",
+      "latitude": 54.19376,
+      "longitude": 37.61784,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "Tula Antiquities — GPS coordinates",
+      "coordinate_status": "official_coordinate_candidate_pending_independent_check",
+      "coordinate_candidates": [
+        {
+          "latitude": 54.19376,
+          "longitude": 37.61784,
+          "reference": "official page GPS"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "kulikovo-battlefield-site",
+      "external_id": "kulpole:battlefield",
+      "name": "Поле Куликовской битвы",
+      "short_description": "Историческая территория Куликовской битвы.",
+      "description": "Историческое поле сражения — один из ключевых объектов музея-заповедника «Куликово поле». Официальная страница публикует одну GPS-точку, требующую независимой координатной проверки.",
+      "category": "attractions",
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "address": "Тульская область, Куркинский район",
+      "latitude": 53.641925,
+      "longitude": 38.62796,
+      "source_name": "Государственный музей-заповедник «Куликово поле»",
+      "source_url": "https://en.kulpole.ru/",
+      "source_locator": "Battlefield — GPS coordinates",
+      "coordinate_status": "official_coordinate_candidate_pending_independent_check",
+      "coordinate_candidates": [
+        {
+          "latitude": 53.641925,
+          "longitude": 38.62796,
+          "reference": "official page GPS"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "big-valday-trail-art-object",
+      "external_id": "valdaypark:big-valday-trail-art-object",
+      "name": "Арт-объект «Большая Валдайская тропа»",
+      "short_description": "Арт-объект на маршруте Большая Валдайская тропа.",
+      "description": "Арт-объект расположен на маршруте Большая Валдайская тропа. Координаты в тексте официальной страницы близки к координатам её картографической ссылки; точка оставлена в статусе кандидата.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Валдайский национальный парк, Новгородская область",
+      "latitude": 57.921306,
+      "longitude": 33.249056,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Большая Валдайская тропа — арт-объект",
+      "coordinate_status": "official_text_and_map_link_close_pending_independent_check",
+      "coordinate_candidates": [
+        {
+          "latitude": 57.921306,
+          "longitude": 33.249056,
+          "reference": "official page text"
+        },
+        {
+          "latitude": 57.921348,
+          "longitude": 33.249654,
+          "reference": "map link on official page"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "bridge-over-beaver-dam-valday",
+      "external_id": "valdaypark:bridge-beaver-dam",
+      "name": "Мост над бобровой запрудой у деревни Мысловичи",
+      "short_description": "Мост на маршруте Большая Валдайская тропа.",
+      "description": "Мост проходит над бобровой запрудой у деревни Мысловичи на маршруте Большая Валдайская тропа. Координаты в тексте официальной страницы совпадают с координатами её картографической ссылки.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Окрестности деревни Мысловичи, Новгородская область",
+      "latitude": 57.77392,
+      "longitude": 33.00352,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Мост над бобровой запрудой у деревни Мысловичи",
+      "coordinate_status": "official_text_and_map_link_agree_pending_independent_check",
+      "coordinate_candidates": [
+        {
+          "latitude": 57.77392,
+          "longitude": 33.00352,
+          "reference": "official page text and map link"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "bridge-over-polomet-river-valday",
+      "external_id": "valdaypark:bridge-polomet",
+      "name": "Мост через реку Полометь",
+      "short_description": "Мост через Полометь на территории Валдайского национального парка.",
+      "description": "Мост через реку Полометь указан в перечне объектов парка. Координата в тексте страницы отображается с нарушенным форматированием; картографическая ссылка указывает кандидатную точку 58.043620, 32.865120.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Валдайский национальный парк, Новгородская область",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Мост через реку Полометь",
+      "coordinate_status": "official_page_text_malformed_map_link_candidate_pending",
+      "coordinate_candidates": [
+        {
+          "latitude": 58.04362,
+          "longitude": 32.86512,
+          "reference": "map link on official page; displayed text coordinate is malformed"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "ryzhokha-mountain-observation-tower",
+      "external_id": "valdaypark:ryzhokha-observation-tower",
+      "name": "Смотровая вышка на горе Рыжоха",
+      "short_description": "Смотровая вышка на горе Рыжоха в Валдайском национальном парке.",
+      "description": "Смотровая вышка указана среди природно-туристических объектов парка. Координаты в тексте официальной страницы существенно расходятся с точкой её картографической ссылки; координаты не назначены до проверки.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Валдайский национальный парк, Новгородская область",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Смотровая вышка на горе Рыжоха",
+      "coordinate_status": "official_text_and_map_link_disagree_pending",
+      "coordinate_candidates": [
+        {
+          "latitude": 57.78306,
+          "longitude": 32.9787,
+          "reference": "official page text"
+        },
+        {
+          "latitude": 57.680364,
+          "longitude": 32.668511,
+          "reference": "map link on official page"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "sokolovskie-klyuchi-spring",
+      "external_id": "valdaypark:sokolovskie-klyuchi",
+      "name": "Источник «Соколовские ключи»",
+      "short_description": "Природный источник на территории Валдайского национального парка.",
+      "description": "Источник «Соколовские ключи» включён в официальный перечень объектов парка. Текстовая координата расходится с картографической ссылкой, поэтому обе точки сохранены как кандидаты без публикации на карте.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Валдайский национальный парк, Новгородская область",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Соколовские ключи",
+      "coordinate_status": "official_text_and_map_link_disagree_pending",
+      "coordinate_candidates": [
+        {
+          "latitude": 58.02013,
+          "longitude": 33.18023,
+          "reference": "official page text"
+        },
+        {
+          "latitude": 58.053436,
+          "longitude": 33.404451,
+          "reference": "map link on official page"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "ivanye-lake-valday",
+      "external_id": "valdaypark:ivanye-lake",
+      "name": "Иванье озеро",
+      "short_description": "Озеро в природной территории Валдайского национального парка.",
+      "description": "Иванье озеро включено в официальный перечень природных объектов парка. Текстовая координата и точка картографической ссылки заметно расходятся; координаты оставлены на проверку.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Валдайский национальный парк, Новгородская область",
+      "latitude": null,
+      "longitude": null,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Иванье озеро",
+      "coordinate_status": "official_text_and_map_link_disagree_pending",
+      "coordinate_candidates": [
+        {
+          "latitude": 58.33499,
+          "longitude": 33.1152,
+          "reference": "official page text"
+        },
+        {
+          "latitude": 58.059931,
+          "longitude": 33.198082,
+          "reference": "map link on official page"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "tekunok-spring-valday",
+      "external_id": "valdaypark:tekунok-spring",
+      "name": "Родник Текунок",
+      "short_description": "Родник у западного берега озера Голова.",
+      "description": "Родник Текунок расположен у западного берега озера Голова, рядом с деревней Ужин. Координаты текста официальной страницы и её картографической ссылки близки друг к другу.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Окрестности деревни Ужин, Новгородская область",
+      "latitude": 58.11504,
+      "longitude": 33.290349,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Родник Текунок",
+      "coordinate_status": "official_text_and_map_link_close_pending_independent_check",
+      "coordinate_candidates": [
+        {
+          "latitude": 58.11504,
+          "longitude": 33.290349,
+          "reference": "official page text"
+        },
+        {
+          "latitude": 58.114785,
+          "longitude": 33.290459,
+          "reference": "map link on official page"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    },
+    {
+      "slug": "ozedovaya-ridge-valday",
+      "external_id": "valdaypark:ozedovaya-ridge",
+      "name": "Озовая гряда",
+      "short_description": "Геоморфологический объект на территории Валдайского национального парка.",
+      "description": "Озовая гряда указана среди природных объектов парка. Текстовые координаты официальной страницы близки к точке её картографической ссылки; требуется независимая проверка.",
+      "category": "attractions",
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "address": "Валдайский национальный парк, Новгородская область",
+      "latitude": 57.991039,
+      "longitude": 33.370922,
+      "source_name": "ФГБУ «Национальный парк «Валдайский»",
+      "source_url": "https://www.valdaypark.ru/objects",
+      "source_locator": "Озовая гряда",
+      "coordinate_status": "official_text_and_map_link_close_pending_independent_check",
+      "coordinate_candidates": [
+        {
+          "latitude": 57.991039,
+          "longitude": 33.370922,
+          "reference": "official page text"
+        },
+        {
+          "latitude": 57.991321,
+          "longitude": 33.371591,
+          "reference": "map link on official page"
+        }
+      ],
+      "media_status": "not_added",
+      "license_status": "no_media_added",
+      "source_type": "official"
+    }
+  ]
+}
