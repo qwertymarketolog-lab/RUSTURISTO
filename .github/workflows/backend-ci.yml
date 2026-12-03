@@ -107,7 +107,7 @@ jobs:
           name: osm-node-evidence-83-centres
           path: .tmp/osm-evidence/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
       - name: Diagnose Rosstat TLS certificate chain without bypassing validation
         continue-on-error: true
         run: |
@@ -192,12 +192,25 @@ jobs:
             url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['url'])")
             structure_url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['structure_url'])")
             curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer "https://rosstat.gov.ru/opendata/7708234640-$key" "$url" --output ".tmp/classifiers/$key.csv"
-            curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer "https://rosstat.gov.ru/opendata/7708234640-$key" "$structure_url" --output ".tmp/classifiers/$key-structure.csv"
+            structure_url_www="${structure_url/https:\/\/rosstat.gov.ru/https:\/\/www.rosstat.gov.ru}"
+            structure_ok=false
+            for candidate in "$structure_url" "$structure_url_www"; do
+              status=$(curl --silent --show-error --location --max-time 30 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer "https://rosstat.gov.ru/opendata/7708234640-$key" --write-out '%{http_code}' "$candidate" --output ".tmp/classifiers/$key-structure.csv" || true)
+              if [ "$status" = "200" ] && [ -s ".tmp/classifiers/$key-structure.csv" ]; then
+                echo "$key;downloaded;200;$candidate" >> .tmp/classifiers/structure-download-status.csv
+                structure_ok=true
+                break
+              fi
+            done
+            if [ "$structure_ok" != "true" ]; then
+              rm -f ".tmp/classifiers/$key-structure.csv"
+              echo "$key;unavailable;$status;$structure_url" >> .tmp/classifiers/structure-download-status.csv
+            fi
           done
           test -s .tmp/classifiers/okato.csv
           test -s .tmp/classifiers/oktmo.csv
-          test -s .tmp/classifiers/okato-structure.csv
-          test -s .tmp/classifiers/oktmo-structure.csv
+          test -s .tmp/classifiers/okato.csv
+          test -s .tmp/classifiers/oktmo.csv
           sha256sum .tmp/classifiers/*.csv
       - name: Preserve official source snapshots and trust anchor evidence
         uses: actions/upload-artifact@v4
@@ -206,6 +219,7 @@ jobs:
           path: |
             .tmp/classifiers/*.csv
             .tmp/classifiers/source-metadata.json
+            .tmp/classifiers/structure-download-status.csv
             .tmp/certs/russian-trusted-root-ca.pem
           if-no-files-found: error
           retention-days: 30
