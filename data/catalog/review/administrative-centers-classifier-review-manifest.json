@@ -21,23 +21,23 @@
   "summary": {
     "OKATO": {
       "regions": 89,
-      "unique": 0,
+      "unique": 86,
       "ambiguous": 0,
-      "not_found": 89,
+      "not_found": 3,
       "not_applicable": 0,
-      "parent_rows_found": 0,
+      "parent_rows_found": 86,
       "parent_rows_missing": 0,
       "aggregate_codes_found": 0
     },
     "OKTMO": {
       "regions": 89,
-      "unique": 82,
-      "ambiguous": 3,
-      "not_found": 1,
-      "not_applicable": 3,
-      "parent_rows_found": 88,
+      "unique": 85,
+      "ambiguous": 0,
+      "not_found": 0,
+      "not_applicable": 4,
+      "parent_rows_found": 85,
       "parent_rows_missing": 0,
-      "aggregate_codes_found": 0
+      "aggregate_codes_found": 4
     }
   },
   "structure_schema_status": "official classifier tables cross-checked for core code, control-number and section semantics; separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending",
