@@ -159,7 +159,7 @@ jobs:
               release='-'.join(match.groups())
               metadata[key]={'url':url,'filename':filename,'release':release}
               print(f'{key.upper()} current passport resource: {url} (snapshot {release})')
-          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\\n')
+          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
           PY
           for key in okato oktmo; do
             url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['url'])")
