@@ -1,6 +1,9 @@
 import importlib.util
+import ssl
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "fetch-gkgn-registers.py"
 SPEC = importlib.util.spec_from_file_location("gkgn_fetch", SCRIPT)
@@ -17,6 +20,30 @@ class GKGNFetchTests(unittest.TestCase):
 
     def test_safe_slug(self):
         self.assertEqual(MODULE.safe_slug("Приморский край"), "приморский-край")
+
+    @patch.object(MODULE.urllib.request, "urlopen", side_effect=urllib.error.HTTPError(
+        "https://example.test/file.pdf", 403, "Forbidden", {}, None
+    ))
+    def test_http_403_is_forbidden_and_not_retried(self, mocked):
+        with self.assertRaises(MODULE.FetchFailure) as caught:
+            MODULE.fetch_pdf("https://example.test/file.pdf")
+        self.assertEqual(caught.exception.status, "forbidden")
+        self.assertEqual(mocked.call_count, 1)
+
+    @patch.object(MODULE.urllib.request, "urlopen", side_effect=urllib.error.HTTPError(
+        "https://example.test/file.pdf", 404, "Not Found", {}, None
+    ))
+    def test_http_404_is_not_found(self, mocked):
+        with self.assertRaises(MODULE.FetchFailure) as caught:
+            MODULE.fetch_pdf("https://example.test/file.pdf")
+        self.assertEqual(caught.exception.status, "not_found")
+        self.assertEqual(mocked.call_count, 1)
+
+    @patch.object(MODULE.urllib.request, "urlopen", side_effect=ssl.SSLError("certificate verify failed"))
+    def test_tls_failure_is_classified(self, mocked):
+        with self.assertRaises(MODULE.FetchFailure) as caught:
+            MODULE.fetch_pdf("https://example.test/file.pdf")
+        self.assertEqual(caught.exception.status, "tls_error")
 
 
 if __name__ == "__main__":
