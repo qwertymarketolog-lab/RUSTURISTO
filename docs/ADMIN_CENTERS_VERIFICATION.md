@@ -78,3 +78,12 @@ Workflow запускается при изменениях скрипта, work
 - Москва — `45000000000`, Санкт-Петербург — `40000000000`, Севастополь — `67000000000`; это агрегаты муниципальных образований федеральных городов, не коды населённых пунктов.
 
 CSV-кандидаты зафиксированы в `data/catalog/review/`. Основной реестр помечен `current_snapshot_candidate`, но коды остаются в review-файлах до подтверждения структуры CSV, административной роли каждого центра и координат. Structure CSV endpoint Росстата возвращает HTTP 500; positional schema требует независимого подтверждения.
+
+
+## Evidence register — legal role and coordinates (03.12.2026)
+
+Created `data/catalog/review/administrative-centers-evidence-register.csv` for all 89 records. It separately tracks the claimed role, legal-source URL/type, coordinate status, latitude/longitude, two coordinate sources, precision, and review status. This is an evidence tracker, not a certification of all 89 records.
+
+Initial source discovery found legal-text or government reference material for 11 centers: Махачкала, Улан-Удэ, Уфа, Магас, Нальчик, Черкесск, Петрозаводск, Йошкар-Ола, Саранск, Казань, Кызыл. Source quality is differentiated: some URLs are regional-government or ministry publications, while several legal texts are currently available through legal-reference reproductions and still require confirmation against the original regional official publication. Магас currently has only a government reference page in this initial batch, not a cited regional normative act. These records are therefore not marked fully verified.
+
+Coordinate verification has not yet been completed: all 89 rows remain `not_checked` in the evidence register; no coordinates have been copied into the canonical register. No record has been promoted to verified/published by this update.
