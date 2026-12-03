@@ -36,7 +36,7 @@ async function getJson(url, options = {}) {
 
 function buildWikidataQuery(properties) {
   const values = properties.map(item => '"' + item.unesco_id + '"').join(" ");
-  const explicitItems = properties.filter(item => /^Q\\d+$/.test(item.wikidata_item || ""));
+  const explicitItems = properties.filter(item => /^Q\d+$/.test(item.wikidata_item || ""));
   const explicitValues = explicitItems.map(item => '("' + item.unesco_id + '" wd:' + item.wikidata_item + ')').join(" ");
   const itemPattern = explicitValues
     ? `{ ?item wdt:P757 ?unescoId. } UNION { VALUES (?unescoId ?item) { ${explicitValues} } }`
