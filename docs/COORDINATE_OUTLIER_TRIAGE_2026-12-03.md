@@ -60,10 +60,10 @@ Mapcarta указывает, что карточки построены на д�
 The reproducible fetcher `scripts/fetch-osm-node-evidence.py` was run in GitHub Actions. It fetched **63 of 63 unique OSM node IDs**, with 0 HTTP/parse failures. The snapshot contains raw XML for each node, SHA-256 hashes, version, timestamp, changeset, editor, coordinates and all OSM tags.
 
 - Artifact: `osm-node-evidence-83-centres`
-- Run: https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47181910950
-- Snapshot time: 2026-12-03T19:09:54Z
+- Run: https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47182785507
+- Snapshot time: 2026-12-03T19:14:37Z
 - OSM feature tags: 61 nodes `place=city`, 2 nodes `place=town`
-- The five missing IDs noted in the source register were reviewed against the supplemental triage list: three were recovered (Magas, Krasnoyarsk, Petropavlovsk-Kamchatsky); two remain without explicit node IDs in the source register (Gorno-Altaisk and Khabarovsk). This is a reference-register completeness issue, not a failed OSM API fetch.
+- The source-register reconciliation leaves two unresolved missing node IDs (Gorno-Altaisk and Khabarovsk); three missing IDs were recovered from the supplemental triage list (Magas, Krasnoyarsk, Petropavlovsk-Kamchatsky). This is a reference-register completeness issue, not a failed OSM API fetch.
 
 Raw OSM metadata confirms that the seven outlier objects are city/town place nodes, but this does **not** prove that their coordinates are official administrative-centre points. No PCGN coordinate was changed.
 
