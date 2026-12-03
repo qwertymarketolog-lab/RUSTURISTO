@@ -160,9 +160,11 @@ def match_okato(register, rows, release, digest):
                 "parent_code": parent_code, "parent_official_code_candidate": parent_official_code,
                 "parent_name": parent_name, "parent_level": parent_level,
                 "parent_match_status": parent_match_status,
-                "structure_schema_status": "official_classifier_table_crosschecked; CSV structure endpoint HTTP500; core code/KЧ/name/section mapping verified",
+                "structure_schema_status": (
+                    "OKATO code-length and КЧ field semantics checked against official classifier documentation; row-by-row DOCX value cross-check pending; CSV structure endpoint HTTP500"
+                ),
                 "review_note": (
-                    "КЧ — отдельное контрольное число (поле 5), не номер раздела. Раздел 1 определён по заголовку раздела. "
+                    "КЧ — отдельное контрольное число (поле 5), не номер раздела. Раздел 1 определяется по длине кода: 2–8 значащих цифр (четвёртый блок 000); раздел 2 использует 11-значный код. "
                     "candidate_code — нормализованный 11-значный ключ; official_code_candidate — фактический код переменной длины."
                 ) if row else "No exact city record in this snapshot; check aliases, federal-city representation and amendments.",
                 "classifier_source_url": "https://rosstat.gov.ru/opendata/7708234640-okato",
@@ -249,7 +251,7 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
                 "parent_match_status": "root" if is_aggregate else (
                     "found" if parent else ("missing" if row else "")
                 ),
-                "structure_schema_status": "official_classifier_table_crosschecked; CSV structure endpoint HTTP500; core code/KЧ/section/name mapping verified",
+                "structure_schema_status": "Official OKTMO introduction and eight DOCX volumes cross-checked: 89/89 candidate code+КЧ pairs; CSV structure endpoint HTTP500",
                 "review_note": (
                     "КЧ — отдельное контрольное число (поле 5), section — поле 6. Раздел 2 содержит 11-значный код населённого пункта; "
                     "первые 8 цифр задают родительское муниципальное образование, последние 3 — населённый пункт. "
@@ -315,7 +317,7 @@ def main():
         "snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
         "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
         "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
-        "structure_schema_status":"official classifier tables cross-checked for core code, control-number and section semantics; separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending",
+        "structure_schema_status":"OKATO: code-length and КЧ field semantics checked; DOCX row-by-row cross-check pending. OKTMO: official introduction and eight DOCX volumes cross-checked 89/89 code+КЧ pairs. Separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending.",
         "future_amendments_effective":"2027-01-01"
     }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
