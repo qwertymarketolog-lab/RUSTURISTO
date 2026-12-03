@@ -137,10 +137,6 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
             aggregate=next((r for r in rows if r[5]=="1" and r[1:4]==["000","000","000"] and r[0] in okato_prefixes and "муниципальные образования" in norm(r[6])),None)
             if aggregate:
                 candidates=[aggregate]
-        if not candidates and status.startswith("not_applicable_"):
-            aggregate=next((r for r in rows if r[5]=="1" and r[1:4]==["000","000","000"] and r[0] in okato_prefixes and "муниципальные образования" in norm(r[6])),None)
-            if aggregate:
-                candidates=[aggregate]
         if not candidates:
             candidates=[None]
         for row in candidates:
@@ -158,7 +154,7 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
                 "parent_level":("federal-city aggregate root" if is_aggregate else ("municipal formation (section=1)" if parent else ("parent row not found in snapshot" if row else ""))),
                 "parent_match_status":("root" if is_aggregate else ("found" if parent else ("missing" if row else ""))),
                 "structure_schema_status":"positional_layout_checked_by_column_count_only",
-                "review_note":"Current-as-of-2026-12-03 candidate only. Code is selected from section 2; parent is matched by first 8 code digits plus 000. Future amendments are scheduled for 2027-01-01. The official structure CSV endpoint returned HTTP 500; verify field labels before adoption." if row else ("No settlement-level code is expected for an external federal-city center in this snapshot." if status=="not_applicable_external_federal_city_center" else ("Federal-city subject is not represented as a settlement-level code in this snapshot." if status=="not_applicable_federal_city_subject" else "No exact settlement-level row in this snapshot; later amendments or an alias may apply.")),
+                "review_note":(("Section 1 aggregate code only; not a settlement-level code for the external federal-city center." if status=="not_applicable_external_federal_city_center" else "Section 1 aggregate code only; not a settlement-level code for the federal-city subject.") if is_aggregate else ("Current-as-of-2026-12-03 settlement-level candidate; section 2 code and section 1 parent found. Verify field labels before adoption." if row else ("No settlement-level code found; federal-city aggregate requires separate review." if status.startswith("not_applicable_") else "No exact settlement-level row in current snapshot; review aliases."))),
                 "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-oktmo",
                 "classifier_sha256":digest
             })
@@ -210,13 +206,13 @@ def main():
             "aggregate_codes_found":sum(r.get("parent_match_status")=="root" for r in rows)
         }
     manifest={
-        "warning":"Historical candidates only. Do not transfer codes into the canonical register or mark records verified.",
-        "snapshot_status":"historical_baseline" if a.historical else "unconfirmed",
+        "warning":"Current-as-of-2026-12-03 candidates only. Do not mark verified until structure schema, administrative role and coordinates are confirmed.",
+        "as_of_date":"2026-12-03",
+        "snapshot_status":"historical_baseline" if a.historical else "current_as_of_2026-12-03",
         "snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
         "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
         "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
         "structure_schema_status":"official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only",
-        "future_amendments_effective":"2027-01-01",
         "future_amendments_effective":"2027-01-01"
     }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
