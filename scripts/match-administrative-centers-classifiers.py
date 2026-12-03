@@ -195,7 +195,9 @@ def main():
             "unique":sum(v.endswith("unique_exact_candidate") for v in by_region.values()),
             "ambiguous":sum(v.endswith("ambiguous_exact_candidates") for v in by_region.values()),
             "not_found":sum(v.endswith("no_exact_candidate") for v in by_region.values()),
-            "not_applicable":sum(v.endswith("not_applicable_external_federal_city_center") or v.endswith("not_applicable_federal_city_subject") for v in by_region.values())
+            "not_applicable":sum(v.endswith("not_applicable_external_federal_city_center") or v.endswith("not_applicable_federal_city_subject") for v in by_region.values()),
+            "parent_rows_found":sum(r.get("parent_match_status")=="found" for r in rows),
+            "parent_rows_missing":sum(r.get("parent_match_status")=="missing" for r in rows)
         }
     manifest={
         "warning":"Historical candidates only. Do not transfer codes into the canonical register or mark records verified.",
