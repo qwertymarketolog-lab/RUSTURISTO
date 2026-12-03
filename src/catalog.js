@@ -24,6 +24,25 @@ function createCatalogRouter(pool) {
     } catch (error) { next(error); }
   });
 
+  router.get("/settlements", async (req, res, next) => {
+    try {
+      const values = [];
+      const conditions = ["s.publication_status = 'published'", "s.verification_status = 'verified'"];
+      if (req.query.region) { values.push(String(req.query.region)); conditions.push("EXISTS (SELECT 1 FROM settlement_regions sr JOIN regions r ON r.id=sr.region_id WHERE sr.settlement_id=s.id AND r.slug=$" + values.length + ")"); }
+      if (req.query.role) { values.push(String(req.query.role)); conditions.push("s.role=$" + values.length); }
+      const result = await pool.query("SELECT s.id,s.slug,s.name,s.settlement_type,s.role,s.latitude,s.longitude,s.territorial_status,COALESCE(json_agg(json_build_object('slug',r.slug,'name',r.name)) FILTER (WHERE r.id IS NOT NULL),'[]'::json) AS regions FROM settlements s LEFT JOIN settlement_regions sr ON sr.settlement_id=s.id LEFT JOIN regions r ON r.id=sr.region_id WHERE " + conditions.join(" AND ") + " GROUP BY s.id ORDER BY s.name", values);
+      res.json({data:result.rows});
+    } catch(error){next(error);}
+  });
+
+  router.get("/settlements/:slug", async (req,res,next)=>{
+    try{
+      const result=await pool.query("SELECT s.id,s.slug,s.name,s.settlement_type,s.role,s.latitude,s.longitude,s.territorial_status,s.data_checked_at,COALESCE((SELECT json_agg(json_build_object('slug',r.slug,'name',r.name)) FROM settlement_regions sr JOIN regions r ON r.id=sr.region_id WHERE sr.settlement_id=s.id),'[]'::json) AS regions,COALESCE((SELECT json_agg(json_build_object('name',ss.source_name,'url',ss.source_url,'checked_at',ss.checked_at,'notes',ss.notes)) FROM settlement_sources ss WHERE ss.settlement_id=s.id),'[]'::json) AS sources FROM settlements s WHERE s.slug=$1 AND s.publication_status='published' AND s.verification_status='verified' LIMIT 1",[req.params.slug]);
+      if(!result.rowCount)return res.status(404).json({error:{code:"SETTLEMENT_NOT_FOUND",message:"Settlement not found"}});
+      res.json({data:result.rows[0]});
+    }catch(error){next(error);}
+  });
+
   router.get("/categories", async (_req, res, next) => {
     try {
       const result = await pool.query("SELECT id, slug, name, description, icon FROM categories WHERE is_active = true ORDER BY sort_order ASC, name ASC");
