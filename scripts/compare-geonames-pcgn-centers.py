@@ -106,22 +106,35 @@ def compare(pcgn,crosswalk,records):
             geonames_admin1_code=code,geonames_admin1_name=cw["geonames_admin1_name"],
             region_admin1_code=cw["region_admin1_code"],region_admin1_name=cw["region_admin1_name"],
             seat_admin1_relationship=cw["seat_admin1_relationship"],pcgn_latitude=p["latitude"],pcgn_longitude=p["longitude"])
-        found=list(candidates.values())
+        found=sorted(candidates.values(), key=lambda item: (
+            distance_m(float(p["latitude"]), float(p["longitude"]), item[1], item[2]),
+            item[0]["geonameid"]))
+        candidate_details={
+            "candidate_geonameids":"|".join(item[0]["geonameid"] for item in found),
+            "candidate_names":"|".join(item[0]["name"].replace("|","/") for item in found),
+            "candidate_coordinates":"|".join(f"{item[1]:.6f},{item[2]:.6f}" for item in found),
+            "candidate_distances_m":"|".join(f"{distance_m(float(p['latitude']), float(p['longitude']), item[1], item[2]):.1f}" for item in found),
+            "candidate_feature_codes":"|".join(item[0]["feature_code"] for item in found),
+            "candidate_admin1_codes":"|".join("RU."+item[0]["admin1_code"] for item in found),
+        }
         if len(found)==1:
             g,lat,lon=found[0]
             row={**base,"geonames_latitude":f"{lat:.6f}","geonames_longitude":f"{lon:.6f}",
                 "distance_m":f"{distance_m(float(p['latitude']),float(p['longitude']),lat,lon):.1f}",
                 "match_status":"unique_name_and_admin1","match_count":1,"geonameid":g["geonameid"],
                 "feature_code":g["feature_code"],"record_modified":g["modification_date"],
+                **candidate_details,
                 "notes":"Unique normalized settlement name/alias within explicit GeoNames ADM1."}
         elif len(found)>1:
             row={**base,"geonames_latitude":"","geonames_longitude":"","distance_m":"","match_status":"ambiguous",
                 "match_count":len(found),"geonameid":"","feature_code":"","record_modified":"",
-                "notes":"Multiple populated-place records match name/alias and ADM1; manual review required."}
+                **candidate_details,
+                "notes":"Candidate details are ordered by distance to PCGN point; nearest is not automatically accepted."}
             ambiguous.append(row)
         else:
             row={**base,"geonames_latitude":"","geonames_longitude":"","distance_m":"","match_status":"not_found",
                 "match_count":0,"geonameid":"","feature_code":"","record_modified":"",
+                **candidate_details,
                 "notes":"No populated-place match in explicit GeoNames ADM1."}
             missing.append(row)
         out.append(row)
