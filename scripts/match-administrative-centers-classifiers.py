@@ -11,7 +11,7 @@ from pathlib import Path
 
 def norm(value):
     value = unicodedata.normalize("NFKC", str(value or "")).casefold().replace("ё", "е")
-    value = re.sub(r"^(?:г|город)\s+", "", value)
+    value = re.sub(r"^(?:г\.?|город)\s+", "", value)
     value = re.sub(r"[^0-9a-zа-я]+", " ", value)
     return " ".join(value.split())
 
