@@ -1,0 +1,12 @@
+name: Validate administrative centers workflow
+on:
+  push:
+    branches: [data/administrative-centers-verification-2026-12-03]
+    paths: [.github/workflows/backend-ci.yml, .github/workflows/validate-admin-centers-workflow.yml]
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate GitHub Actions workflow syntax
+        uses: rhysd/actionlint@v1.7.7
