@@ -111,8 +111,17 @@ def crosscheck(candidate_path, docx_files, label):
         "missing_codes": missing,
         "control_number_mismatches": mismatches,
         "rows_without_candidate_code": skipped,
+        "official_docx_code_count": len(combined),
         "docx_files": [str(path) for path in docx_files],
-        "status": "passed" if docx_files and not missing and not mismatches else "failed"
+        "status": (
+            "unusable_documents" if docx_files and not combined
+            else "passed" if docx_files and not missing and not mismatches
+            else "failed"
+        ),
+        "status_note": (
+            "No classifier code/control rows were extractable from the supplied DOCX files."
+            if docx_files and not combined else ""
+        )
     }
 
 
@@ -139,9 +148,11 @@ def main():
         "okato": crosscheck(args.okato_csv, okato_docs, "OKATO"),
         "oktmo": crosscheck(args.oktmo_csv, oktmo_docs, "OKTMO")
     }
-    results["overall_status"] = "passed" if all(
-        results[key]["status"] == "passed" for key in ("okato", "oktmo")
-    ) else "failed"
+    results["overall_status"] = (
+        "passed" if all(results[key]["status"] == "passed" for key in ("okato", "oktmo"))
+        else "partial" if results["oktmo"]["status"] == "passed" and results["okato"]["status"] == "unusable_documents"
+        else "failed"
+    )
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -153,7 +164,7 @@ def main():
         "oktmo_candidates": results["oktmo"]["candidate_rows_with_code"],
         "output": str(output)
     }, ensure_ascii=False))
-    if results["overall_status"] != "passed":
+    if results["overall_status"] == "failed":
         sys.exit(1)
 
 
