@@ -5,6 +5,7 @@ on:
     paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml","render.yaml",".dockerignore",".env.example",".github/workflows/**"]
   pull_request:
     paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/**"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -138,6 +139,7 @@ jobs:
           openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -subject -issuer -dates
           echo "Official Russian Trusted Root CA fingerprint verified: $actual"
       - name: Probe direct GKGN PDF access for known current regional registers
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           python3 scripts/fetch-gkgn-registers.py \
@@ -148,6 +150,7 @@ jobs:
             --timeout 8 \
             --ca-cert .tmp/certs/russian-trusted-root-ca.pem
       - name: Preserve official GKGN regional registers
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: official-gkgn-regional-registers
@@ -155,10 +158,12 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Attempt national Rosreestr GKGN open-data CSV
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           python3 scripts/fetch-gkgn-open-data.py --out .tmp/gkgn-open-data --ca-cert .tmp/certs/russian-trusted-root-ca.pem
       - name: Preserve national GKGN open-data retrieval evidence
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: national-gkgn-open-data
