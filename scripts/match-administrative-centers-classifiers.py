@@ -1,130 +1,192 @@
 #!/usr/bin/env python3
-"""Create conservative exact-name candidate matches against downloaded Rosstat classifiers.
+"""Create conservative review-only candidates from official Rosstat OKATO/OKTMO CSVs.
 
-This tool never writes codes into the source register and never marks records verified.
-It produces reviewable candidate rows only.
+The Rosstat data exports are headerless; their stable positional record layouts are
+validated by expected field counts. Candidate output is never copied into the source
+register and never marks a settlement verified or published.
 """
-import argparse, csv, hashlib, json, re, sys, unicodedata
+import argparse, csv, hashlib, json, re, unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 def norm(value):
     value = unicodedata.normalize("NFKC", str(value or "")).casefold().replace("ё", "е")
-    value = re.sub(r"[^0-9a-zа-я]+", " ", value)
-    value = " ".join(value.split())
-    # Classifier names may carry the generic settlement prefix (г., город).
     value = re.sub(r"^(?:г|город)\s+", "", value)
-    return value
+    value = re.sub(r"[^0-9a-zа-я]+", " ", value)
+    return " ".join(value.split())
 
-def read_table(path):
+def norm_region(value):
+    value = re.sub(r"\([^)]*\)", "", str(value or ""))
+    return norm(value)
+
+def read_rows(path, expected_columns):
     raw = Path(path).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    text = raw.decode("utf-8-sig", errors="replace")
-    lines = text.splitlines()
-    # Rosstat open-data CSVs may have a metadata preamble. Locate a header containing
-    # recognizable code and name fields rather than assuming a fixed line number.
-    header_idx = None
-    delimiter = None
-    for i, line in enumerate(lines[:40]):
-        try:
-            dialect = csv.Sniffer().sniff(line, delimiters=";,	|")
-            fields = next(csv.reader([line], dialect))
-        except Exception:
-            continue
-        keys = [norm(x) for x in fields]
-        has_code = any(("код" in k) or ("code" in k) for k in keys)
-        has_name = any(("наимен" in k) or ("назван" in k) or ("name" in k) for k in keys)
-        if has_code and has_name:
-            header_idx, delimiter = i, dialect.delimiter
-            break
-    if header_idx is None:
-        raise ValueError(f"Cannot identify header with code/name columns in {path}")
-    reader = csv.DictReader(lines[header_idx:], delimiter=delimiter)
+    text = raw.decode("utf-8-sig")
+    rows = list(csv.reader(text.splitlines(), delimiter=";"))
+    if not rows:
+        raise ValueError(f"Empty classifier export: {path}")
+    bad = [(i+1,len(row)) for i,row in enumerate(rows) if len(row) != expected_columns]
+    if bad:
+        raise ValueError(f"{path}: expected {expected_columns} columns; first malformed rows: {bad[:5]}")
+    return rows, digest
+
+def code_of(row):
+    return "".join(part.strip().strip('"') for part in row[:4])
+
+def find_region_rows(okato_rows, region_name):
+    key = norm_region(region_name)
+    if not key:
+        return []
     rows = []
-    for row in reader:
-        clean = {str(k or "").strip(): str(v or "").strip() for k,v in row.items()}
-        if any(clean.values()):
-            rows.append(clean)
-    return rows, digest, lines[header_idx]
+    for row in okato_rows:
+        if row[4] != "1" or row[1:4] != ["000","000","000"]:
+            continue
+        candidate = norm_region(row[5])
+        if candidate == key or (candidate and key in candidate) or (candidate and candidate in key):
+            rows.append(row)
+    return rows
 
-def find_columns(rows):
-    if not rows: raise ValueError("Classifier table is empty")
-    fields = list(rows[0])
-    code_fields = [f for f in fields if "код" in norm(f) or "code" in norm(f)]
-    name_fields = [f for f in fields if any(x in norm(f) for x in ("наимен","назван","name"))]
-    if not code_fields or not name_fields:
-        raise ValueError(f"Cannot identify code/name fields: {fields}")
-    return code_fields[0], name_fields[0]
-
-def match(register, classifier, kind, release, source_url):
-    rows, digest, header = read_table(classifier)
-    code_col, name_col = find_columns(rows)
-    index = defaultdict(list)
-    for row in rows:
-        n = norm(row.get(name_col))
-        if n:
-            index[n].append(row)
+def match_okato(register, rows, release, digest):
     output = []
     for rec in register:
-        city = rec["settlement_name"]
-        key = norm(city)
-        hits = index.get(key, [])
-        # Candidate output preserves all same-name rows; no arbitrary first-match selection.
-        status = "unique_exact_candidate" if len(hits)==1 else ("ambiguous_exact_candidates" if hits else "no_exact_candidate")
-        if not hits:
+        city_key = norm(rec["settlement_name"])
+        region_rows = find_region_rows(rows, rec["region_name"])
+        region_prefixes = sorted({row[0] for row in region_rows})
+        center_rows = [row for row in region_rows if norm(row[6]) == city_key]
+        external_center = bool(center_rows and all(row[0] not in region_prefixes for row in center_rows))
+        candidates = []
+        for row in rows:
+            if row[4] != "1":
+                continue
+            name_key = norm(row[5])
+            exact = name_key == city_key
+            federal_label = bool(center_rows and city_key in name_key and row[1:4] == ["000","000","000"])
+            if not (exact or federal_label):
+                continue
+            if region_prefixes and row[0] not in region_prefixes and not federal_label:
+                continue
+            candidates.append(row)
+        # If the administrative center is a separate federal city, use the city
+        # entity row identified by the region's official center field.
+        if not candidates and center_rows:
+            for row in rows:
+                if row[4] == "1" and city_key in norm(row[5]) and row[1:4] == ["000","000","000"]:
+                    candidates.append(row)
+        status = "unique_exact_candidate" if len(candidates)==1 else ("ambiguous_exact_candidates" if candidates else "no_exact_candidate")
+        if not candidates:
+            candidates=[None]
+        for row in candidates:
+            code = code_of(row) if row else ""
             output.append({
-                "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":city,
-                "classifier":kind,"release":release,"match_status":status,"candidate_count":0,
-                "candidate_code":"","candidate_name":"","classifier_level":"","review_note":"Exact normalized name not found; manual/alias search required.",
-                "classifier_source_url":source_url,"classifier_sha256":digest
+                "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":rec["settlement_name"],
+                "classifier":"OKATO","release":release,"match_status":status,
+                "candidate_count":len(candidates),"candidate_code":code,"candidate_name":row[5] if row else "",
+                "classifier_level":"administrative-territorial record (row status=1; 11-digit code)" if row else "",
+                "region_prefix":row[0] if row else "",
+                "region_record_match_count":len(region_rows),
+                "region_center_field_match":"yes" if center_rows else "no",
+                "parent_code":row[0] if row else "",
+                "parent_name":next((r[5] for r in region_rows if r[0]==row[0]),"") if row else "",
+                "parent_level":"subject of the Russian Federation" if row else "",
+                "structure_schema_status":"positional_layout_checked_by_column_count_only",
+                "review_note":"Historical snapshot candidate only. The official structure CSV endpoint returned HTTP 500; field positions are inferred from the official 12-column export layout and require schema/parent review before adoption." if row else "No exact city record in this snapshot; check aliases, federal-city representation and source amendments.",
+                "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-okato",
+                "classifier_sha256":digest
             })
-        for hit in hits:
+    return output
+
+def match_oktmo(register, okato_candidates, rows, release, digest):
+    output=[]
+    okato_by_region=defaultdict(list)
+    for row in okato_candidates:
+        if row["candidate_code"]:
+            okato_by_region[row["region_slug"]].append(row)
+    for rec in register:
+        city_key=norm(rec["settlement_name"])
+        okato_prefixes=sorted({r["region_prefix"] for r in okato_by_region[rec["region_slug"]] if r["region_prefix"]})
+        candidates=[]
+        for row in rows:
+            # Column 6 is the section: 1 = municipal formations, 2 = settlements.
+            if row[5] != "2":
+                continue
+            if norm(row[6]) != city_key:
+                continue
+            code=code_of(row)
+            if okato_prefixes and row[0] not in okato_prefixes:
+                # Keep possible cross-subject/federal-city cases for explicit review.
+                if rec["settlement_name"] not in ("Москва","Санкт-Петербург"):
+                    continue
+            candidates.append(row)
+        status="unique_exact_candidate" if len(candidates)==1 else ("ambiguous_exact_candidates" if candidates else "no_exact_candidate")
+        if not candidates:
+            candidates=[None]
+        for row in candidates:
+            code=code_of(row) if row else ""
+            parent_code=code[:8]+"000" if code else ""
+            parent=next((r for r in rows if r[5]=="1" and code_of(r)==parent_code),None) if parent_code else None
             output.append({
-                "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":city,
-                "classifier":kind,"release":release,"match_status":status,"candidate_count":len(hits),
-                "candidate_code":hit.get(code_col,""),"candidate_name":hit.get(name_col,""),
-                "classifier_level":" | ".join(f"{k}={v}" for k,v in hit.items() if k not in (code_col,name_col) and v)[:1000],
-                "review_note":"Candidate only. Confirm territorial parent and code level before adopting.",
-                "classifier_source_url":source_url,"classifier_sha256":digest
+                "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":rec["settlement_name"],
+                "classifier":"OKTMO","release":release,"match_status":status,
+                "candidate_count":len(candidates),"candidate_code":code,"candidate_name":row[6] if row else "",
+                "classifier_level":"settlement record (section=2; 11-digit code)" if row else "",
+                "region_prefix":row[0] if row else "",
+                "parent_code":parent_code if parent else "",
+                "parent_name":parent[6] if parent else "",
+                "parent_level":"municipal formation (section=1)" if parent else ("parent row not found in snapshot" if row else ""),
+                "structure_schema_status":"positional_layout_checked_by_column_count_only",
+                "review_note":"Historical snapshot candidate only. Code is selected from section 2; parent is matched by first 8 code digits plus 000. The official structure CSV endpoint returned HTTP 500; verify field labels and parent level before adoption." if row else "No exact settlement-level row in this snapshot; federal cities or later amendments may require a separate applicability decision.",
+                "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-oktmo",
+                "classifier_sha256":digest
             })
-    return output, {"sha256":digest,"header":header,"rows":len(rows),"code_column":code_col,"name_column":name_col}
+    return output
 
 def write_csv(path, rows):
-    cols=list(rows[0]) if rows else []
+    fields=list(rows[0]) if rows else []
     with open(path,"w",encoding="utf-8-sig",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=cols,delimiter=";",quoting=csv.QUOTE_MINIMAL)
+        w=csv.DictWriter(f,fieldnames=fields,delimiter=";",quoting=csv.QUOTE_MINIMAL)
         w.writeheader(); w.writerows(rows)
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--register",required=True); p.add_argument("--okato",required=True); p.add_argument("--oktmo",required=True)
-    p.add_argument("--out",required=True); p.add_argument("--manifest",required=True); p.add_argument("--okato-release",required=True); p.add_argument("--oktmo-release",required=True); p.add_argument("--historical",action="store_true",help="Label candidates as historical baseline only")
+    p.add_argument("--register",required=True)
+    p.add_argument("--okato",required=True)
+    p.add_argument("--oktmo",required=True)
+    p.add_argument("--out",required=True)
+    p.add_argument("--manifest",required=True)
+    p.add_argument("--okato-release",required=True)
+    p.add_argument("--oktmo-release",required=True)
+    p.add_argument("--historical",action="store_true")
     a=p.parse_args()
     with open(a.register,encoding="utf-8-sig",newline="") as f:
         register=list(csv.DictReader(f,delimiter=";"))
     if len(register)!=89: raise SystemExit(f"Expected 89 register rows, got {len(register)}")
-    okato,meta_a=match(register,a.okato,"OKATO",a.okato_release,"https://rosstat.gov.ru/opendata/7708234640-okato")
-    oktmo,meta_m=match(register,a.oktmo,"OKTMO",a.oktmo_release,"https://rosstat.gov.ru/opendata/7708234640-oktmo")
+    okato_rows,okato_sha=read_rows(a.okato,12)
+    oktmo_rows,oktmo_sha=read_rows(a.oktmo,13)
+    okato=match_okato(register,okato_rows,a.okato_release,okato_sha)
+    oktmo=match_oktmo(register,okato,oktmo_rows,a.oktmo_release,oktmo_sha)
     if a.historical:
-        for row in okato + oktmo:
-            row["match_status"] = "historical_" + row["match_status"]
-            row["review_note"] = "Historical baseline candidate only. Later official amendments exist; do not transfer to canonical register or verify until all amendments are applied and parent/code level is checked."
-    Path(a.out).mkdir(parents=True,exist_ok=True)
-    write_csv(Path(a.out)/"okato-candidates.csv",okato)
-    write_csv(Path(a.out)/"oktmo-candidates.csv",oktmo)
-    summary={}
-    for name,rows in (("OKATO",okato),("OKTMO",oktmo)):
-        by={}
-        for r in rows:
-            k=r["region_slug"]
-            by.setdefault(k,{"status":r["match_status"],"candidates":0})
-            by[k]["candidates"] += 1 if r["candidate_code"] else 0
-        summary[name]={"unique_exact":sum(v["status"]=="unique_exact_candidate" for v in by.values()),
-                       "ambiguous":sum(v["status"]=="ambiguous_exact_candidates" for v in by.values()),
-                       "not_found":sum(v["status"]=="no_exact_candidate" for v in by.values()),
-                       "regions":len(by)}
-    manifest={"warning":"Historical candidate matches only; snapshots predate later official amendments. No codes copied into source register and no records verified.","snapshot_status":"historical_baseline" if a.historical else "unconfirmed","snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
-              "register_rows":len(register),"classifier_files":{"OKATO":meta_a,"OKTMO":meta_m},"summary":summary}
+        for row in okato+oktmo:
+            row["match_status"]="historical_"+row["match_status"]
+            row["review_note"]="HISTORICAL BASELINE ONLY — later amendments are listed in classifier-source-register.json. "+row["review_note"]
+    out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
+    write_csv(out/"okato-candidates.csv",okato)
+    write_csv(out/"oktmo-candidates.csv",oktmo)
+    def summary(rows):
+        return {
+            "regions":len({r["region_slug"] for r in rows}),
+            "unique":sum(r["match_status"].endswith("unique_exact_candidate") for r in rows),
+            "ambiguous":sum(r["match_status"].endswith("ambiguous_exact_candidates") for r in rows),
+            "not_found":sum(r["match_status"].endswith("no_exact_candidate") for r in rows)
+        }
+    manifest={
+        "warning":"Historical candidates only. Do not transfer codes into the canonical register or mark records verified.",
+        "snapshot_status":"historical_baseline" if a.historical else "unconfirmed",
+        "snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
+        "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
+        "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
+        "structure_schema_status":"official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only"
+    }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
