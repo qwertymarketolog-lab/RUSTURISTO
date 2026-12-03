@@ -82,8 +82,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate classifier matcher and NGA-PCGN review process
         run: |
-          python3 -m py_compile scripts/match-administrative-centers-classifiers.py scripts/compare-nga-pcgn-centers.py tests/test_nga_pcgn_comparison.py scripts/compare-geonames-pcgn-centers.py tests/test_geonames_pcgn_comparison.py scripts/fetch-osm-node-evidence.py tests/test_osm_node_evidence.py
+          python3 -m py_compile scripts/match-administrative-centers-classifiers.py scripts/compare-nga-pcgn-centers.py tests/test_nga_pcgn_comparison.py scripts/compare-geonames-pcgn-centers.py tests/test_geonames_pcgn_comparison.py scripts/fetch-osm-node-evidence.py tests/test_osm_node_evidence.py scripts/fetch-gkgn-registers.py tests/test_gkgn_register_fetch.py
           python3 -m unittest discover -s tests -p 'test_osm_node_evidence.py' -v
+          python3 -m unittest discover -s tests -p 'test_gkgn_register_fetch.py' -v
           python3 -m unittest discover -s tests -p 'test_nga_pcgn_comparison.py' -v
           python3 -m unittest discover -s tests -p 'test_geonames_pcgn_comparison.py' -v
           python3 -m py_compile scripts/match-administrative-centers-classifiers.py
@@ -106,6 +107,21 @@ jobs:
         with:
           name: osm-node-evidence-83-centres
           path: .tmp/osm-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Fetch official GKGN populated-place registers for all regions
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch-gkgn-registers.py \
+            --regions data/catalog/regions-russia.json \
+            --out .tmp/gkgn \
+            --delay 0.15 \
+            --timeout 15
+      - name: Preserve official GKGN regional registers
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-gkgn-regional-registers
+          path: .tmp/gkgn/
           if-no-files-found: error
           retention-days: 90
       - name: Diagnose Rosstat TLS certificate chain without bypassing validation
