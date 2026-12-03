@@ -127,7 +127,7 @@ These OSM nodes are reference objects, not official administrative-center coordi
 
 ## GKGN ↔ OSM cross-check
 
-Nine official GKGN settlement-coordinate records were compared with the six matching OSM nodes already present in the 63-node API evidence batch. The detailed table is:
+Ten official GKGN settlement-coordinate records were compared with the seven matching OSM nodes already present in the 63-node API evidence batch. The detailed table is:
 - `data/catalog/review/pcgn-geonames/gkgn-osm-crosscheck-2026-12-04.csv`
 - `docs/GKGN_OSM_CROSSCHECK_2026-12-04.md`
 
