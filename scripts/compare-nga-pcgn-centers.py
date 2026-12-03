@@ -68,7 +68,7 @@ def haversine_m(lat1,lon1,lat2,lon2):
 
 def read_pcgn(path):
     with Path(path).open(encoding="utf-8-sig",newline="") as f:
-        rows=list(csv.DictReader(f))
+        rows=list(csv.DictReader(f,delimiter=";"))
     required={"region_slug","region_name","settlement_name","gns_adm1_code","latitude","longitude"}
     if not rows or not required.issubset(rows[0]):
         raise ValueError("PCGN CSV must contain: "+", ".join(sorted(required)))
