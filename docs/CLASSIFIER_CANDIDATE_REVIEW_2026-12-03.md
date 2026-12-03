@@ -52,3 +52,43 @@
 ## Итог
 
 Машинный exact-name pass выполнен; семантическая и структурная проверка кодов ещё не завершена. Никакие коды не считаются verified на основании этого документа.
+
+
+## 2. Official classifier structure cross-check — 2026-12-04
+
+The official Rosstat classifier documentation clarifies the semantic hierarchy and code lengths. This is stronger than inferring semantics from CSV column counts, but it does **not** yet prove the exact positional mapping of every field in the open-data CSV because the separate CSV structure resource has returned HTTP 500 in the automated download attempt.
+
+### OKATO (ОК 019-95)
+
+The official classifier describes:
+- three hierarchical administrative levels;
+- a first section for administrative-territorial objects other than rural settlements;
+- a second section for rural settlements;
+- first-section object codes of 2–8 significant digits plus a separate control number;
+- second-section rural-settlement codes of 11 digits, formed from the first 8 digits of the parent first-section object plus a 3-digit settlement identifier.
+
+The 89 candidate rows in the current output are all first-section administrative-territorial records and their normalized 11-character join keys end in `000`. They must **not** be described as 11-digit official OKATO codes: the first-section code is 2–8 significant digits, with its control number stored separately in the classifier. The current `candidate_code` field is a padded join key pending a schema-aware output correction.
+
+There are 88 distinct padded keys for 89 rows because code `45000000000` is shared by the Moscow city record and the Moscow record used as the administrative centre of Moscow Oblast. This is a legitimate cross-region centre relationship, not a duplicate to delete.
+
+### OKTMO (ОК 033-2013)
+
+The official classifier specifies:
+- Section 1: municipal formations, with 8-digit codes plus control numbers;
+- Section 2: populated places, with 11-digit codes plus control numbers;
+- for Section 2, digits 1–8 identify the parent municipal formation and digits 9–11 identify the populated place;
+- cities use the 001–049 series; an administrative-centre city receives suffix `001`.
+
+The current candidate CSV has 85 unique Section 2 settlement matches, and **all 85 codes end in `001`**, consistent with the official rule for administrative-centre settlements. Four federal-city cases are Section 1 aggregate records, not settlement-level codes, and remain `not_applicable` for a settlement-level candidate.
+
+### Official references
+
+- Rosstat current classifier page (OKATO archive and OKTMO introduction/eight volumes, page indexed with 02.10.2026 updates): https://rosstat.gov.ru/classification
+- OKATO official classifier document, section structure and code lengths: https://61.rosstat.gov.ru/storage/2018/12-05/0P4Tx0cG/1/Общероссийский%20классификатор%20объектов%20административно-территориального%20деления%20(ОКАТО)1часть.pdf
+- OKTMO official classifier document, sections 1 and 2, 8-/11-digit code rules and centre suffix 001: https://61.rosstat.gov.ru/storage/2018/12-05/0P4Tx0cG/Общероссийский%20%20классификатор%20территорий%20муниципальных%20образований%20(ОКТМО)%20(1).pdf
+
+### Still open
+
+1. The exact CSV field names/positions remain unverified until the Rosstat structure CSV can be retrieved or its equivalent official schema documentation is extracted. The CI workflow now records structure-download HTTP status instead of stopping the whole review.
+2. The official current OKATO archive and all eight OKTMO volumes are being downloaded from the Rosstat classification page by `scripts/fetch-rosstat-classifier-docs.py`; after artifact inspection, use these primary documents to validate every code and control number.
+3. The matcher output must be revised to distinguish official code, control number, and padded join key. No candidate code has been promoted to canonical/verified.
