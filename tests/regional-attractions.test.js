@@ -2,13 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { loadManifest, validateManifest } = require("../src/data/import-regional-attractions");
 
-test("regional attraction batch contains 25 official draft records", () => {
+test("regional attraction batch contains 34 sourced draft records", () => {
   const manifest = validateManifest(loadManifest());
-  assert.equal(manifest.record_count, 25);
-  assert.equal(manifest.objects.length, 25);
+  assert.equal(manifest.record_count, 34);
+  assert.equal(manifest.objects.length, 34);
   assert.equal(new Set(manifest.objects.map(item => item.slug)).size, 25);
   assert.equal(new Set(manifest.objects.map(item => item.external_id)).size, 25);
-  assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorod-oblast", "republic-of-tatarstan", "saint-petersburg"]));
+  assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorod-oblast", "republic-of-tatarstan", "saint-petersburg", "republic-of-karelia", "respublika-bashkortostan"]));
 });
 
 test("ambiguous official coordinate pairs remain candidates, not forced primary coordinates", () => {
@@ -22,9 +22,22 @@ test("ambiguous official coordinate pairs remain candidates, not forced primary 
   }
 });
 
-test("batch does not add media or claim an image license", () => {
+test("media records have explicit Commons source, author and verified CC license", () => {
   const manifest = validateManifest(loadManifest());
-  for (const item of manifest.objects) {
+  const withMedia = manifest.objects.filter(item => (item.media || []).length > 0);
+  assert.equal(withMedia.length, 2);
+  for (const item of withMedia) {
+    assert.equal(item.media_status, "licensed_media_attached");
+    assert.match(item.license_status, /^verified_cc_/);
+    for (const media of item.media) {
+      assert.match(media.source_page_url, /^https:\\/\\/commons\\.wikimedia\\.org\\/wiki\\/File:/);
+      assert.ok(media.author);
+      assert.ok(media.credit_line);
+      assert.ok(media.license_url.startsWith("https://creativecommons.org/licenses/"));
+    }
+  }
+  const withoutMedia = manifest.objects.filter(item => !(item.media || []).length);
+  for (const item of withoutMedia) {
     assert.equal(item.media_status, "not_added");
     assert.equal(item.license_status, "no_media_added");
   }
