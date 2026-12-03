@@ -13,7 +13,7 @@ from urllib.parse import urljoin, urlparse
 
 PAGES = {
     "rosreestr_csv_catalog": "https://rosreestr.gov.ru/opendata/7706560536svedeniyaizgosudarstvennogokatalogageograficheskikhnazvaniy/",
-    "gkgn_pdf_catalog": "https://cgkipd.ru/science/names/reestry-gkgn.php",
+    "gkgn_pdf_catalog": "https://kadastr.ru/services/gosudarstvennyy-katalog-geograficheskikh-nazvaniy/",
 }
 
 
