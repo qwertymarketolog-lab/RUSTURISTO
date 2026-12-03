@@ -54,7 +54,7 @@ def select_resources(links, page_url):
     return data, structure
 
 
-def request_bytes(url, referer, timeout=40, context=None):
+def request_bytes(url, referer, timeout=30, context=None):
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "text/html,text/csv,application/zip,application/octet-stream,*/*;q=0.8",
@@ -80,7 +80,7 @@ def main():
     page_bytes = None
     for page_url in PAGES:
         try:
-            page_bytes, status, content_type, modified = request_bytes(page_url, "https://rosreestr.gov.ru/", context=context)
+            page_bytes, status, content_type, modified = request_bytes(page_url, "https://rosreestr.gov.ru/", timeout=12, context=context)
             selected_page = page_url
             (out / "gkgn-open-data-page.html").write_bytes(page_bytes)
             result["page_attempts"].append({"url": page_url, "status": status, "content_type": content_type, "last_modified": modified})
@@ -96,7 +96,7 @@ def main():
         for key, items in (("data", data_links[:3]), ("structure", structure_links[:3])):
             for index, item in enumerate(items):
                 try:
-                    body, status, content_type, modified = request_bytes(item["url"], selected_page, context=context)
+                    body, status, content_type, modified = request_bytes(item["url"], selected_page, timeout=60, context=context)
                     suffix = Path(urlparse(item["url"]).path).suffix or ".bin"
                     filename = f"{key}-{index+1}{suffix}"
                     target = out / filename
