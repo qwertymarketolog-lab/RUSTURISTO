@@ -232,6 +232,7 @@ jobs:
           cp classifier-review/manifest.json data/catalog/review/administrative-centers-classifier-review-manifest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # This review-only subtree is explicitly unignored in .gitignore.
           git add data/catalog/review/
           if git diff --cached --quiet; then
             echo "Candidate review files are unchanged."
