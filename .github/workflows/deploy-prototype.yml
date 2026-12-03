@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - prototype/mobile-2026-12-03
+      - data/administrative-centers-verification-2026-12-03
     paths:
       - "prototype/**"
       - ".github/workflows/deploy-prototype.yml"
