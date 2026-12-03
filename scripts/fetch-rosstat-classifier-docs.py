@@ -59,8 +59,10 @@ def select_resources(links, page_url):
         url = urljoin(page_url, item["href"])
         ext = Path(urlparse(url).path).suffix.lower()
         resolved.append({**item, "url": url, "ext": ext})
-    okato = [x for x in resolved if x["ext"] in {".zip", ".rar"} and
-             ("окато" in (x["text"] + " " + x["url"]).casefold() or "administrative-territorial" in x["url"].casefold())]
+    okato_candidates = [x for x in resolved if x["ext"] in {".zip", ".rar"} and
+                        ("окато" in (x["text"] + " " + x["url"]).casefold() or "administrative-territorial" in x["url"].casefold())]
+    okato_zip = [x for x in okato_candidates if x["ext"] == ".zip"]
+    okato = okato_zip or okato_candidates
     intro = [x for x in resolved if "введение" in (x["text"] + " " + x["url"]).casefold() and
              "октмо" in (x["text"] + " " + x["url"]).casefold() and x["ext"] == ".docx"]
     volumes = {}
