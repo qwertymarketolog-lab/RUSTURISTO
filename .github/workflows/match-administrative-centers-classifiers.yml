@@ -2,7 +2,7 @@ name: Match administrative centers to Rosstat classifiers
 on:
   push:
     branches: [data/administrative-centers-verification-2026-12-03]
-    paths: [scripts/match-administrative-centers-classifiers.py, .github/workflows/match-administrative-centers-classifiers.yml, data/catalog/administrative-centers-verification.csv]
+    paths: [scripts/match-administrative-centers-classifiers.py, .github/workflows/match-administrative-centers-classifiers.yml, data/catalog/administrative-centers-verification.csv, docs/ADMIN_CENTERS_VERIFICATION.md]
   workflow_dispatch:
 permissions:
   contents: read
