@@ -10,9 +10,10 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
-    "check": "node --check src/config.js && node --check src/catalog.js && node --check src/app.js && node --check src/server.js && node --check src/db/pool.js && node --check src/db/migrate.js && node --check tests/api.test.js && node --check src/data/import-unesco.js && node scripts/check-prototype.js",
+    "check": "node --check src/config.js && node --check src/catalog.js && node --check src/app.js && node --check src/server.js && node --check src/db/pool.js && node --check src/db/migrate.js && node --check tests/api.test.js && node --check src/data/import-unesco.js && node --check src/data/import-regions.js && node --check src/data/import-regions-cli.js && node scripts/check-prototype.js",
     "db:migrate": "node src/db/migrate.js",
-    "data:import": "node src/data/import-unesco.js"
+    "data:import": "node src/data/import-unesco.js",
+    "regions:import": "node src/data/import-regions-cli.js"
   },
   "dependencies": {
     "cors": "2.8.5",
