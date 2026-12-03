@@ -123,3 +123,46 @@ The matcher now identifies subject-level parent rows by zero third and fourth bl
 - OKTMO: 85 unique populated-place candidates, 0 ambiguous, 4 not applicable at settlement level (Moscow Oblast's external Moscow centre relationship, and the three federal-city subjects). All 85 unique candidates have parent rows; the four aggregate rows are explicitly not settlement-level codes.
 
 The earlier log summary of 82/3/1/3 for OKTMO is superseded by the committed candidate CSV and manifest currently on this branch. The latest candidate files show 85 unique and four not-applicable rows; no unresolved ambiguous OKTMO rows remain in those files. All codes remain review-only until the regenerated evidence and remaining source-schema/administrative-role checks are complete.
+
+
+## Official Rosstat DOCX cross-check — 2026-12-03
+
+The current Rosstat classification page was fetched with verified TLS:
+https://rosstat.gov.ru/classification?print=1
+
+The page exposed and the CI workflow downloaded:
+- `OKATO.rar` — 51,962 bytes; SHA-256 `6f27d6dcb78dec57a88f401eb675bbfcff270a8ac44b270148ae5dece63a891b`; Last-Modified 2026-12-03 14:32:35 GMT. The archive listing contains `OKATO razdel 1.docx` and `OKATO razdel 2.docx`.
+- `ОКТМО_Vvedenie.docx` — 23,538 bytes; SHA-256 `b76dbee5dad1dbbfce5ed1e32abadeb6c492eef57d5ab6d687a7dadbe3fb5e16`; Last-Modified 2026-11-30 14:50:23 GMT.
+- Eight official OKTMO volumes, all downloaded; Last-Modified 2026-12-03 between 14:09 and 14:13 GMT.
+
+The official OKTMO introduction explicitly defines:
+- Section 1: 8-digit municipal-formation code plus a separate control number (КЧ).
+- Section 2: 11-digit populated-place code plus a separate КЧ; the first 8 digits identify the parent municipal formation and the last 3 identify the settlement.
+- Administrative-center suffixes: `001` for cities, `051` for urban-type settlements, `101` for rural settlements.
+
+### Result: OKTMO code/control-number validation
+
+The eight DOCX volumes were parsed by table row and compared against the current 89-row candidate CSV. **All 89 candidate code + КЧ pairs matched an official DOCX row: 89/89, zero missing codes, zero КЧ mismatches.**
+
+Breakdown:
+- 85 unique section-2 populated-place candidates; all 11-digit codes end in `001`.
+- 4 section-1 aggregate records retained as explicit non-settlement exceptions: Moscow Oblast's external capital relationship, Moscow, Saint Petersburg and Sevastopol.
+- The four exception records also match their official 8-digit aggregate code and КЧ in the DOCX volumes.
+
+This cross-check validates the actual code and control-number values, not only exact-name matching. It does not make the four section-1 aggregates into settlement-level codes, and it does not authorize public promotion of the draft administrative-center records.
+
+### OKATO current candidate gap
+
+The current generated OKATO CSV contains 86 unique exact matches and 3 no-match rows: Nenets Autonomous Okrug, Khanty-Mansi Autonomous Okrug–Yugra and Yamalo-Nenets Autonomous Okrug. These are not accepted as missing official records: their subject rows use a non-zero second code block (e.g. `11 100`, `71 100`, `71 140`). The matcher has been updated to recognize subject rows where the third and fourth blocks are zero, including autonomous okrugs. The next CI run must regenerate the candidate file and confirm all three centers before the OKATO count is accepted.
+
+### Reproducibility
+
+The official DOCX and raw Rosstat CSV snapshots are preserved in GitHub Actions run 223:
+https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47187360200
+
+Artifact names:
+- `official-rosstat-classifier-documents`
+- `rosstat-classifier-source-snapshots`
+- `administrative-centers-classifier-review`
+
+The separate Rosstat CSV structure endpoints still returned HTTP 500. Core code/КЧ/section semantics are now independently cross-checked against the official classifier tables and OKTMO introduction; non-core metadata column positions remain pending the structure CSV.
