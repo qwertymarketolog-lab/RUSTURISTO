@@ -130,7 +130,7 @@ def main():
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: manifest[k] for k in ["requested_regions", "downloaded_regions", "not_found_regions"]}, ensure_ascii=False))
     if manifest["downloaded_regions"] == 0:
-        raise SystemExit("No official regional GKGN PDFs were downloaded")
+        print("No regional PDFs were downloaded by the guessed public URL pattern; continue with the national GKGN open-data endpoint and preserve this manifest.")
 
 
 if __name__ == "__main__":
