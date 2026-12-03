@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-12-03T17:49:31.214144+00:00",
+  "source": "official GeoNames Russia extract",
+  "ru_zip": {
+    "url": "https://download.geonames.org/export/dump/RU.zip",
+    "last_modified": "Thu, 03 Dec 2026 02:54:09 GMT",
+    "etag": "\"e8eb6a-661b1dfa3c9ce\"",
+    "sha256": "4f3210311386517b308e55fc31834ead9507d056bdea8989a4b5530f5d09571d",
+    "bytes": 15264618
+  },
+  "admin1_reference": {
+    "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+    "last_modified": "Thu, 03 Dec 2026 02:56:04 GMT",
+    "etag": "\"25013-661b1e67c207f\"",
+    "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+    "bytes": 151571
+  },
+  "ru_zip_url": "https://download.geonames.org/export/dump/RU.zip",
+  "admin1_reference_url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+  "ru_zip_member": "RU.txt",
+  "admin1_reference_rows": 3865,
+  "ru_zip_records": 413139,
+  "crosswalk_rows": 83,
+  "crosswalk_region_codes_validated": 83,
+  "crosswalk_seat_codes_validated": 83,
+  "external_seat_relationships": 2,
+  "comparison_rows": 83,
+  "unique_matches": 75,
+  "ambiguous_matches": 8,
+  "missing_matches": 0,
+  "limitations": "GeoNames is not legal evidence. Review-only outputs; PCGN input and canonical register are not modified."
+}
