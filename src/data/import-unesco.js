@@ -4,6 +4,7 @@ const { loadConfig } = require("../config");
 const { createPool } = require("../db/pool");
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/catalog/unesco-russia.json"), "utf8"));
 const { importRegions } = require("./import-regions");
+const { importAdministrativeCenters } = require("./import-administrative-centers");
 
 const WDQS = "https://query.wikidata.org/sparql";
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
@@ -96,6 +97,7 @@ async function importCatalog(pool) {
   let skipped = 0;
 
   const regionImport = await importRegions(pool);
+  const settlementImport = await importAdministrativeCenters(pool);
   for (const [name, id] of regionImport.ids) regionIds.set(name, id);
 
   for (const property of manifest.properties) {
@@ -175,7 +177,7 @@ async function importCatalog(pool) {
       throw error;
     } finally { client.release(); }
   }
-  return { requested: manifest.properties.length, imported, skipped, regions: regionImport.imported };
+  return { requested: manifest.properties.length, imported, skipped, regions: regionImport.imported, administrative_centers: settlementImport.upserted };
 }
 
 if (require.main === module) {
