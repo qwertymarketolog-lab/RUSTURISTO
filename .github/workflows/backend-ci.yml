@@ -44,7 +44,9 @@ jobs:
       - name: Import sourced UNESCO places and licensed photographs
         run: docker compose exec -T api npm run data:import
       - name: Import regional attraction drafts (not publicly published)
-        run: docker compose exec -T api npm run attractions:import
+        run: |
+          docker compose exec -T api npm run attractions:import
+          docker compose exec -T api node src/data/import-regional-attractions.js data/catalog/regional-attractions-batch-2026-12-04-03.json
       - name: Verify imported places and photo attribution
         run: |
           place_count=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE verification_status='verified' AND publication_status='published'")
@@ -53,10 +55,14 @@ jobs:
           center_links=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlement_regions")
           disputed_centers=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlements WHERE territorial_status='disputed'")
           source_links=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlement_sources")
-          regional_drafts=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%' OR external_id LIKE 'kivach:%' OR external_id LIKE 'toratau:%' OR external_id LIKE 'shulgan-tash:%') AND verification_status='pending' AND publication_status='draft'")
+          regional_drafts=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%' OR external_id LIKE 'kivach:%' OR external_id LIKE 'toratau:%' OR external_id LIKE 'shulgan-tash:%' OR external_id LIKE 'korely:%' OR external_id LIKE 'kurshskaya-kosa:%' OR external_id LIKE 'ambermuseum:%' OR external_id LIKE 'museumperm:%') AND verification_status='pending' AND publication_status='draft'")
           regional_public=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%' OR external_id LIKE 'kivach:%' OR external_id LIKE 'toratau:%' OR external_id LIKE 'shulgan-tash:%') AND (verification_status='verified' OR publication_status='published')")
-          test "$regional_drafts" = "34"
+          test "$regional_drafts" = "43"
           test "$regional_public" = "0"
+          new_batch_unlocated=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'korely:%' OR external_id LIKE 'kurshskaya-kosa:%' OR external_id LIKE 'ambermuseum:%' OR external_id LIKE 'museumperm:%') AND verification_status='pending' AND publication_status='draft' AND latitude IS NULL AND longitude IS NULL")
+          test "$new_batch_unlocated" = "9"
+          new_batch_media=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM place_media pm JOIN places p ON p.id=pm.place_id WHERE p.external_id LIKE 'korely:%' OR p.external_id LIKE 'kurshskaya-kosa:%' OR p.external_id LIKE 'ambermuseum:%' OR p.external_id LIKE 'museumperm:%'")
+          test "$new_batch_media" = "0"
           regional_media=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM place_media pm JOIN places p ON p.id=pm.place_id WHERE p.external_id LIKE 'kivach:%' OR p.external_id LIKE 'toratau:%'")
           test "$regional_media" = "2"
           test "$place_count" -gt 0
@@ -69,7 +75,7 @@ jobs:
           test "$center_links" = "89"
           test "$disputed_centers" = "6"
           test "$source_links" -gt 0
-          echo "Published UNESCO places: $place_count; licensed photos: $image_count; regional attraction drafts: $regional_drafts (expected 34; public/verified: $regional_public); new licensed regional photos: $regional_media; classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
+          echo "Published UNESCO places: $place_count; licensed photos: $image_count; regional attraction drafts: $regional_drafts (expected 43; public/verified: $regional_public); new licensed regional photos: $regional_media; classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
       - name: Verify catalog migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
@@ -86,7 +92,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-    if: github.ref == 'refs/heads/data/administrative-centers-verification-2026-12-03'
+    if: github.ref == 'refs/heads/data/administrative-centers-verification-2026-12-03' && contains(github.event.head_commit.message, '[classifier-review]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
