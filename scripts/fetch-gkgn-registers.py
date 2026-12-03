@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -35,7 +36,7 @@ def candidate_names(region_name):
     return list(dict.fromkeys(ALIASES.get(region_name, [region_name])))
 
 
-def fetch_pdf(url, timeout=20):
+def fetch_pdf(url, timeout=20, context=None):
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         "Accept": "application/pdf,application/octet-stream,*/*;q=0.8",
@@ -45,7 +46,7 @@ def fetch_pdf(url, timeout=20):
     last_error = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with urllib.request.urlopen(request, context=context, timeout=timeout) as response:
                 body = response.read()
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}")
@@ -65,6 +66,7 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--delay", type=float, default=0.2)
     parser.add_argument("--timeout", type=int, default=8)
+    parser.add_argument("--ca-cert")
     parser.add_argument("--only", default="", help="Comma-separated exact region names for a bounded probe")
     args = parser.parse_args()
 
@@ -76,6 +78,7 @@ def main():
     out = Path(args.out)
     pdf_dir = out / "pdf"
     pdf_dir.mkdir(parents=True, exist_ok=True)
+    context = ssl.create_default_context(cafile=args.ca_cert) if args.ca_cert else ssl.create_default_context()
     checked_at = datetime.now(timezone.utc).isoformat()
     results = []
 
@@ -99,7 +102,7 @@ def main():
         for alias in candidate_names(name):
             url = BASE + quote(alias + "_202нп.pdf", safe="")
             try:
-                body, last_modified, status = fetch_pdf(url, args.timeout)
+                body, last_modified, status = fetch_pdf(url, args.timeout, context)
                 path = pdf_dir / (safe_slug(name) + ".pdf")
                 path.write_bytes(body)
                 result.update({
