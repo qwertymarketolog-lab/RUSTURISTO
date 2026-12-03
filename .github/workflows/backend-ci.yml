@@ -185,11 +185,11 @@ jobs:
           m=json.load(open('data/catalog/classifier-source-register.json', encoding='utf-8'))
           stale=[]
           for ds in m['datasets']:
-              snapshot=date.fromisoformat(ds['rosstat_snapshot'])
-              for amendment in ds['latest_amendments_observed']:
-                  effective=date.fromisoformat(amendment['effective_date'])
-                  if effective > snapshot:
-                      stale.append(f"{ds['classifier']}: snapshot {snapshot} predates {amendment['number']} effective {effective}")
+              passport_change=int(ds['rosstat_passport_last_change'].split('/')[0])
+              for amendment in ds['changes_after_passport_last_change']:
+                  change_number=int(amendment['number'].split('/')[0])
+                  if change_number > passport_change:
+                      stale.append(f"{ds['classifier']}: passport lists {ds['rosstat_passport_last_change']}; later change {amendment['number']} dated {amendment['date']} remains to be reconciled")
           if stale:
               print('HISTORICAL BASELINE ONLY — do not transfer candidates to the canonical register:')
               print('\\n'.join(stale))
