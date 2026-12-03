@@ -157,7 +157,7 @@ jobs:
               if not match:
                   raise SystemExit(f'Cannot derive snapshot date from {filename}')
               release='-'.join(match.groups())
-              structures=[urljoin(page,href) for href in parser.hrefs if re.search(r'/structure-[^/]+\\.csv
+              structures=[urljoin(page,href) for href in parser.hrefs if re.search(r'/structure-[^/]+\.csv
           Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
           PY
           for key in okato oktmo; do
