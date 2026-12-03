@@ -40,8 +40,10 @@ jobs:
           node <<'NODE'
           const { Client } = require("pg");
           (async () => {
+            const connectionUrl = new URL(process.env.DATABASE_URL);
+            connectionUrl.searchParams.delete("sslmode");
             const client = new Client({
-              connectionString: process.env.DATABASE_URL,
+              connectionString: connectionUrl.toString(),
               ssl: { rejectUnauthorized: true }
             });
             try {
