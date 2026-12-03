@@ -46,16 +46,21 @@ jobs:
           from pathlib import Path
           path = Path(".tmp/gkgn-catalog-discovery/discovery.json")
           if not path.exists():
-              print("No discovery manifest was produced")
+              print("ERROR: discovery manifest is missing")
               raise SystemExit(1)
-          data = json.loads(path.read_text(encoding="utf-8"))
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError) as error:
+              print(f"ERROR: invalid discovery manifest: {type(error).__name__}: {error}")
+              raise SystemExit(1)
           print(json.dumps({
               "pages_requested": data["pages_requested"],
               "pages_captured": data["pages_captured"],
               "link_counts": data["link_counts"],
               "pages": [
                   {"key": p["key"], "status": p["status"], "http_status": p["http_status"],
-                   "bytes": p["bytes"], "sha256": p["sha256"], "snapshot": p["snapshot"]}
+                   "bytes": p["bytes"], "sha256": p["sha256"], "snapshot": p["snapshot"],
+                   "error": p["error"]}
                   for p in data["pages"]
               ],
           }, ensure_ascii=False, indent=2))
