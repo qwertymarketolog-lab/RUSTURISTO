@@ -406,7 +406,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "irkutskaya-oblast",
+      "region_slug": "irkutsk-oblast",
       "region_name": "Иркутская область",
       "name": "Иркутск",
       "settlement_type": "city",
@@ -415,7 +415,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "kaliningradskaya-oblast",
+      "region_slug": "kaliningrad-oblast",
       "region_name": "Калининградская область",
       "name": "Калининград",
       "settlement_type": "city",
@@ -433,7 +433,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "kemerovskaya-oblast",
+      "region_slug": "kemerovskaya-oblast-kuzbass",
       "region_name": "Кемеровская область - Кузбасс",
       "name": "Кемерово",
       "settlement_type": "city",
@@ -505,7 +505,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "moskovskaya-oblast",
+      "region_slug": "moscow-oblast",
       "region_name": "Московская область",
       "name": "Москва",
       "settlement_type": "city",
@@ -532,7 +532,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "novgorodskaya-oblast",
+      "region_slug": "novgorod-oblast",
       "region_name": "Новгородская область",
       "name": "Великий Новгород",
       "settlement_type": "city",
@@ -730,7 +730,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "yaroslavskaya-oblast",
+      "region_slug": "yaroslavl-oblast",
       "region_name": "Ярославская область",
       "name": "Ярославль",
       "settlement_type": "city",
@@ -766,7 +766,7 @@
       "verification_status": "pending_territorial_review"
     },
     {
-      "region_slug": "jewish-autonomous-oblast",
+      "region_slug": "evreyskaya-avtonomnaya-oblast",
       "region_name": "Еврейская автономная область",
       "name": "Биробиджан",
       "settlement_type": "city",
@@ -775,7 +775,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "nenets-autonomous-okrug",
+      "region_slug": "nenetskiy-avtonomnyy-okrug",
       "region_name": "Ненецкий автономный округ",
       "name": "Нарьян-Мар",
       "settlement_type": "city",
@@ -784,7 +784,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "khanty-mansi-autonomous-okrug",
+      "region_slug": "khanty-mansiyskiy-avtonomnyy-okrug-yugra",
       "region_name": "Ханты-Мансийский автономный округ - Югра",
       "name": "Ханты-Мансийск",
       "settlement_type": "city",
@@ -802,7 +802,7 @@
       "verification_status": "pending_source_verification"
     },
     {
-      "region_slug": "yamalo-nenets-autonomous-okrug",
+      "region_slug": "yamalo-nenetskiy-avtonomnyy-okrug",
       "region_name": "Ямало-Ненецкий автономный округ",
       "name": "Салехард",
       "settlement_type": "city",
