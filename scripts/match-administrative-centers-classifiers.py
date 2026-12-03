@@ -73,7 +73,9 @@ def find_region_rows(okato_rows, region_name):
         return []
     found = []
     for row, section in okato_section_rows(okato_rows):
-        if section != 1 or len(row) < 7 or row[1:4] != ["000", "000", "000"]:
+        # Subject-level records have zero third/fourth blocks. Autonomous okrugs
+        # legitimately use a non-zero second block (e.g. 11 100, 71 100, 71 140).
+        if section != 1 or len(row) < 7 or row[2:4] != ["000", "000"]:
             continue
         if norm_region(row[5]) == key:
             found.append(row)
