@@ -88,6 +88,13 @@ jobs:
           assert ns['norm']('Город Йошкар-Ола') == 'йошкар ола'
           print('Classifier matcher syntax and normalization checks passed')
           PY
+      - name: Diagnose Rosstat TLS certificate chain without bypassing validation
+        continue-on-error: true
+        run: |
+          for host in rosstat.gov.ru www.rosstat.gov.ru; do
+            echo "=== TLS chain: $host ==="
+            timeout 20 openssl s_client -connect "$host:443" -servername "$host" -showcerts -verify_return_error -verify 5 </dev/null 2>&1 | sed -n '1,100p' || true
+          done
       - name: Download official Rosstat classifier snapshots
         run: |
           set -euo pipefail
@@ -97,6 +104,24 @@ jobs:
           test -s .tmp/classifiers/okato.csv
           test -s .tmp/classifiers/oktmo.csv
           sha256sum .tmp/classifiers/*.csv
+      - name: Fail closed when source snapshot predates official amendments
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import date
+          m=json.load(open('data/catalog/classifier-source-register.json', encoding='utf-8'))
+          stale=[]
+          for ds in m['datasets']:
+              snapshot=date.fromisoformat(ds['rosstat_snapshot'])
+              for amendment in ds['latest_amendments_observed']:
+                  effective=date.fromisoformat(amendment['effective_date'])
+                  if effective > snapshot:
+                      stale.append(f"{ds['classifier']}: snapshot {snapshot} predates {amendment['number']} effective {effective}")
+          if stale:
+              print('Refusing to match against stale classifier snapshots:')
+              print('\\n'.join(stale))
+              raise SystemExit(2)
+          PY
       - name: Generate review-only candidate matches
         run: |
           python3 scripts/match-administrative-centers-classifiers.py \
