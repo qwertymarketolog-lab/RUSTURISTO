@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Create conservative review-only candidates from official Rosstat OKATO/OKTMO CSVs.
 
-The Rosstat data exports are headerless; their stable positional record layouts are
-validated by expected field counts. Candidate output is never copied into the source
-register and never marks a settlement verified or published.
+The Rosstat data exports are headerless. Core code, control-number, name and section
+semantics are cross-checked against official classifier tables; separate CSV structure
+resources currently return HTTP 500, so non-core metadata positions remain pending.
+Candidate output is never copied into the source register and never marks a settlement
+verified or published.
 """
 import argparse, csv, hashlib, json, re, unicodedata
 from collections import defaultdict
