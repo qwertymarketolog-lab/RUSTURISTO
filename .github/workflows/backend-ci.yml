@@ -148,12 +148,12 @@ jobs:
               page=f'https://rosstat.gov.ru/opendata/7708234640-{key}'
               parser=Links()
               parser.feed(Path(f'.tmp/classifiers/{key}-passport.html').read_text(encoding='utf-8',errors='replace'))
-              candidates=[urljoin(page,href) for href in parser.hrefs if re.search(r'/data-\\d{8}T\\d+-structure-[^/]+\\.csv$',href)]
+              candidates=[urljoin(page,href) for href in parser.hrefs if re.search(r'/data-\d{8}T\d+-structure-[^/]+\.csv$',href)]
               if not candidates:
                   raise SystemExit(f'No current CSV resource link found in {key} passport')
               url=candidates[0]
               filename=url.rsplit('/',1)[-1]
-              match=re.search(r'data-(\\d{4})(\\d{2})(\\d{2})T',filename)
+              match=re.search(r'data-(\d{4})(\d{2})(\d{2})T',filename)
               if not match:
                   raise SystemExit(f'Cannot derive snapshot date from {filename}')
               release='-'.join(match.groups())
