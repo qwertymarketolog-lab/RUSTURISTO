@@ -105,6 +105,9 @@ jobs:
               "checked_at": manifest["checked_at"],
           }, ensure_ascii=False, indent=2))
           print("All retrieved coordinates remain reference-only pending point-concept review.")
+          if manifest["downloaded_regions"] == 0:
+              print("ERROR: zero PDFs downloaded; artifact will be preserved, but this run is not successful.")
+              raise SystemExit(1)
           PY
 
       - name: Preserve official GKGN PDFs and retrieval manifest
