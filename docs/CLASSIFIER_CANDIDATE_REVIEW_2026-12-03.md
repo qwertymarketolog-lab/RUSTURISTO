@@ -109,3 +109,17 @@ Unit tests explicitly check an OKATO city whose КЧ is 5, proving that it is st
 
 
 A subsequent CI run exposed that the two introductory zero-code labels in the CSV are not a row-by-row section delimiter. The matcher now derives the OKATO section from the documented code structure instead: the fourth code block is `000` for section 1 and non-zero for section 2. The two all-zero heading rows are skipped. This correction supersedes the earlier wording above about tracking sections from heading rows. The next candidate artifact is required before any count is accepted.
+
+
+## Autonomous okrug parent-row correction — 2026-12-04
+
+The current candidate manifest (generated before the latest matcher fix) reports 86 unique OKATO candidates and 3 not-found rows. Inspection of the official OKATO snapshot shows that the remaining rows are exactly the Nenets, Khanty-Mansi, and Yamalo-Nenets autonomous okrugs. Their subject-level records use non-zero second code blocks (`11 100`, `71 100`, `71 140`), while the matcher incorrectly required all blocks 2–4 to be zero when identifying a parent subject row. This caused the parent row to be missed and prevented the centre record from being constrained to its correct region.
+
+The matcher now identifies subject-level parent rows by zero third and fourth blocks, allowing the legitimate second-block values used by autonomous okrugs. A regression test covers all three official hierarchy patterns and checks the resulting centre code and parent-row match. This source/test change is committed on the verification branch; the full CI regeneration is still required before the candidate CSV and manifest can be considered updated.
+
+### Current pre-fix snapshot counts (do not treat as final)
+
+- OKATO: 86 unique, 3 not found (all three are the autonomous okrug cases described above), 0 ambiguous.
+- OKTMO: 85 unique populated-place candidates, 0 ambiguous, 4 not applicable at settlement level (Moscow Oblast's external Moscow centre relationship, and the three federal-city subjects). All 85 unique candidates have parent rows; the four aggregate rows are explicitly not settlement-level codes.
+
+The earlier log summary of 82/3/1/3 for OKTMO is superseded by the committed candidate CSV and manifest currently on this branch. The latest candidate files show 85 unique and four not-applicable rows; no unresolved ambiguous OKTMO rows remain in those files. All codes remain review-only until the regenerated evidence and remaining source-schema/administrative-role checks are complete.
