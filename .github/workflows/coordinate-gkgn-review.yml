@@ -27,7 +27,9 @@ jobs:
           python-version: "3.12"
 
       - name: Test catalogue discovery
-        run: python -m unittest discover -s tests -p "test_gkgn_catalog_discovery.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_gkgn_catalog_discovery.py" -v
+          python -m unittest discover -s tests -p "test_gkgn_register_fetch.py" -v
 
       - name: Fetch both official catalogue pages, save HTML and inventory actual links
         run: |
