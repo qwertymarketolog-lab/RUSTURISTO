@@ -1,0 +1,37 @@
+{
+  "warning": "Historical candidates only. Do not transfer codes into the canonical register or mark records verified.",
+  "snapshot_status": "historical_baseline",
+  "snapshot_releases": {
+    "OKATO": "2026-11-01",
+    "OKTMO": "2026-10-01"
+  },
+  "source_files": {
+    "OKATO": {
+      "sha256": "467ec635f1b01e70203a5d551e4b30e6e2446d46edf03b51f40bda1056df8fb0",
+      "rows": 188962,
+      "columns": 12
+    },
+    "OKTMO": {
+      "sha256": "2e3f1d24ebfcbcf050a1a706a77e7e9639a686749194bf5c6a8200ba598cf37a",
+      "rows": 186531,
+      "columns": 13
+    }
+  },
+  "summary": {
+    "OKATO": {
+      "regions": 89,
+      "unique": 89,
+      "ambiguous": 0,
+      "not_found": 0,
+      "not_applicable": 0
+    },
+    "OKTMO": {
+      "regions": 89,
+      "unique": 85,
+      "ambiguous": 0,
+      "not_found": 0,
+      "not_applicable": 4
+    }
+  },
+  "structure_schema_status": "official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only"
+}
