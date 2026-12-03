@@ -142,6 +142,10 @@ def match_okato(register, rows, release, digest):
                 "code_section": section if section is not None else "",
                 "code_representation": "section_1_variable_length_2_to_8_digits" if row else "",
                 "candidate_name": row[5] if row else "",
+                "candidate_admin_center": row[6] if row and len(row) > 6 else "",
+                "candidate_extra": row[7] if row and len(row) > 7 else "",
+                "candidate_effective_from": row[10] if row and len(row) > 10 else "",
+                "candidate_effective_to": row[11] if row and len(row) > 11 else "",
                 "classifier_level": "section_1_administrative_territorial_object" if row else "",
                 "region_prefix": row_prefix, "region_subject_prefix": ";".join(region_prefixes),
                 "region_record_match_count": len(region_rows),
@@ -220,6 +224,10 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
                     else ("section_2_11_digit_populated_place" if row else "")
                 ),
                 "candidate_name": row[6] if row else "",
+                "candidate_admin_center": row[7] if row and len(row) > 7 else "",
+                "candidate_extra": row[8] if row and len(row) > 8 else "",
+                "candidate_effective_from": row[11] if row and len(row) > 11 else "",
+                "candidate_effective_to": row[12] if row and len(row) > 12 else "",
                 "classifier_level": "section_1_municipal_formation_aggregate" if is_aggregate else (
                     "section_2_populated_place" if row else ""
                 ),
