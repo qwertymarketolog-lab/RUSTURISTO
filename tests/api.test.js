@@ -52,5 +52,6 @@ test("canonical region directory contains 89 unique classified records with prov
  assert.equal(dataset.regions.filter(r=>r.region_type==="autonomous_oblast").length,1);
  assert.equal(dataset.regions.filter(r=>r.region_type==="autonomous_okrug").length,4);
  assert.equal(dataset.regions.filter(r=>r.international_status==="disputed").length,6);
- assert.equal(dataset.sources.length,3);
+ assert.equal(dataset.sources.length,5);
+ assert.equal(dataset.sources.filter(s=>s.applies_to==="disputed").length,2);
 });
