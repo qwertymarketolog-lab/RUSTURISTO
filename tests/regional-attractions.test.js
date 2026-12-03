@@ -30,7 +30,7 @@ test("media records have explicit Commons source, author and verified CC license
     assert.equal(item.media_status, "licensed_media_attached");
     assert.match(item.license_status, /^verified_cc_/);
     for (const media of item.media) {
-      assert.match(media.source_page_url, /^https:\\/\\/commons\\.wikimedia\\.org\\/wiki\\/File:/);
+      assert.ok(media.source_page_url.startsWith("https://commons.wikimedia.org/wiki/File:"));
       assert.ok(media.author);
       assert.ok(media.credit_line);
       assert.ok(media.license_url.startsWith("https://creativecommons.org/licenses/"));
