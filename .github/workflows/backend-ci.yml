@@ -1,7 +1,7 @@
-name: Backend foundation CI
+name: Tourism catalog CI
 on:
   push:
-    branches: [product/backend-foundation]
+    branches: [product/backend-foundation, product/tourism-catalog]
     paths: ["src/**","tests/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/backend-ci.yml"]
   pull_request:
     paths: ["src/**","tests/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/backend-ci.yml"]
@@ -40,11 +40,13 @@ jobs:
           docker compose ps
           docker compose logs
           exit 1
-      - name: Verify migration idempotency and schema
+      - name: Verify catalog migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
-          result=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT (to_regclass('public.places') IS NOT NULL)::text || '|' || count(*)::text FROM schema_migrations")
-          test "$result" = "true|1"
+          result=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT (to_regclass('public.places') IS NOT NULL)::text || '|' || (to_regclass('public.regions') IS NOT NULL)::text || '|' || (to_regclass('public.categories') IS NOT NULL)::text || '|' || (to_regclass('public.place_sources') IS NOT NULL)::text || '|' || count(*)::text FROM schema_migrations")
+          test "$result" = "true|true|true|true|2"
+          category_count=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM categories")
+          test "$category_count" = "8"
       - name: Stop Docker Compose stack
         if: always()
         run: docker compose down
