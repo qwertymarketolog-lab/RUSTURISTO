@@ -37,19 +37,19 @@ def code_of(row):
     return "".join(part.strip().strip('"') for part in row[:4])
 
 def okato_section_rows(rows):
-    """Section comes from official zero-code headings; row[4] is КЧ, not section."""
-    section = None
+    """Derive OKATO section from official code length, never from КЧ.
+
+    Section 1 uses 2-8 code digits and is padded in the CSV with a zero fourth
+    block. Section 2 uses an 11-digit code whose final three digits identify
+    the rural settlement. Field row[4] is the separate control number (КЧ).
+    """
     for row in rows:
         if len(row) < 6:
             continue
-        if row[:4] == ["00", "000", "000", "000"]:
-            heading = norm(row[5])
-            if heading.startswith("объекты административно территориального деления"):
-                section = 1
-                continue
-            if heading.startswith("сельские населенные пункты"):
-                section = 2
-                continue
+        parts = [str(value).strip() for value in row[:4]]
+        if parts == ["00", "000", "000", "000"]:
+            continue
+        section = 1 if parts[3] == "000" else 2
         yield row, section
 
 
