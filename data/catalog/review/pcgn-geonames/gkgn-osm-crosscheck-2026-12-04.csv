@@ -5,6 +5,6 @@ region_name;settlement_name;gkgn_record_number;gkgn_latitude;gkgn_longitude;osm_
 Свердловская область;Екатеринбург;0010483;56.84;60.608333;27503892;56.8382071;60.6007886;500;1678.3;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is; no automatic coordinate promotion.
 Пермский край;Пермь;0013219;58.01;56.308333;27504531;58.0108531;56.2318528;4506;3248.4;pcgn_osm_closer_than_gkgn;PCGN is closer to OSM than GKGN is; GKGN point differs by about 4.5 km.
 Иркутская область;Иркутск;0013418;52.283333;104.283333;27505335;52.2891225;104.279829;686;1481.4;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is; no automatic coordinate promotion.
-Тульская область;Тула;0391473;54.183333;37.601667;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
-Самарская область;Самара;0012560;53.228333;50.216667;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
-Краснодарский край;Краснодар;0011922;45.043333;38.978333;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
+Тульская область;Тула;0391473;54.183333;37.601667;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
+Самарская область;Самара;0012560;53.228333;50.216667;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
+Краснодарский край;Краснодар;0011922;45.043333;38.978333;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
