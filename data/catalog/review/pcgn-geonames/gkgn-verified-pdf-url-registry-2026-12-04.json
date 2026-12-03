@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "title": "Verified direct PDF URLs from official GKGN catalogue",
+  "created_at": "2026-12-04",
+  "scope": "Only exact URLs independently observed in the official catalogue index/search result are listed. This is not a complete 83-region register.",
+  "sources": [
+    {
+      "region": "Новгородская область",
+      "register_type": "202нп",
+      "url": "https://kadastr.ru/upload/export_kadastr_files/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C_202%D0%BD%D0%BF.pdf",
+      "official_host": "kadastr.ru",
+      "evidence_url": "https://kadastr.ru/upload/export_kadastr_files/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C_202%D0%BD%D0%BF.pdf",
+      "evidence": "Official Roskadastr PDF opened and parsed; first page identifies the register of settlement names for Novgorod Oblast dated 22.12.2025; Великий Новгород appears in the register.",
+      "evidence_date": "2025-12-22",
+      "verification_status": "official_pdf_content_verified",
+      "coordinates_scope": "Coordinates in the register describe geographic-name records; they are reference candidates, not automatically the administrative-centre point."
+    }
+  ]
+}
