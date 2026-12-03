@@ -73,8 +73,10 @@ class ClassifierCodeStructureTests(unittest.TestCase):
         ]
         result = MODULE.match_okato(register, rows, "2026-11-01", "sha")
         self.assertEqual([item["match_status"] for item in result], ["unique_exact_candidate"] * 3)
+        self.assertEqual([item["candidate_count"] for item in result], [1, 1, 1])
         self.assertEqual([item["official_code_candidate"] for item in result], ["11111", "71131", "71171"])
         self.assertEqual([item["parent_match_status"] for item in result], ["found"] * 3)
+        self.assertEqual([item["parent_official_code_candidate"] for item in result], ["11100", "71100", "71140"])
 
 
 if __name__ == "__main__":
