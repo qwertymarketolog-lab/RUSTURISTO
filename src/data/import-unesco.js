@@ -34,13 +34,13 @@ async function getJson(url, options = {}) {
 
 async function fetchWikidataRows(properties) {
   const values = properties.map(item => '"' + item.unesco_id + '"').join(" ");
-  const query = \`SELECT ?unescoId ?item ?itemLabel ?itemDescription ?coord ?image ?website WHERE {
+  const query = `SELECT ?unescoId ?item ?itemLabel ?itemDescription ?coord ?image ?website WHERE {
     VALUES ?unescoId { \${values} }
     ?item wdt:P757 ?unescoId; wdt:P17 wd:Q159; wdt:P625 ?coord.
     OPTIONAL { ?item wdt:P18 ?image. }
     OPTIONAL { ?item wdt:P856 ?website. }
     SERVICE wikibase:label { bd:serviceParam wikibase:language "ru,en". }
-  }\`;
+  }`;
   const url = WDQS + "?query=" + encodeURIComponent(query);
   const payload = await getJson(url);
   return payload.results.bindings;
@@ -118,7 +118,7 @@ async function importCatalog(pool) {
     try {
       await client.query("BEGIN");
       const place = await client.query(
-        \`INSERT INTO places
+        `INSERT INTO places
           (slug, name, short_description, description, category, region, region_id, latitude, longitude, source_url, external_id, website_url, attributes, cover_image_url, verification_status, publication_status, verified_at, last_checked_at, data_checked_at)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,'verified','published',now(),now(),now())
          ON CONFLICT (slug) DO UPDATE SET
@@ -128,7 +128,7 @@ async function importCatalog(pool) {
           external_id=EXCLUDED.external_id, website_url=EXCLUDED.website_url, attributes=EXCLUDED.attributes, cover_image_url=EXCLUDED.cover_image_url,
           verification_status='verified', publication_status='published', verified_at=now(),
           last_checked_at=now(), data_checked_at=now(), updated_at=now()
-         RETURNING id\`,
+         RETURNING id`,
         [property.slug, name, description, description, property.category, property.region, regionId, point.latitude, point.longitude, officialSite, "unesco:" + property.unesco_id, row.website?.value || null, JSON.stringify({unesco_id: property.unesco_id, wikidata_url: wikidataUrl}), image.thumbnailUrl]
       );
       const placeId = place.rows[0].id;
@@ -145,11 +145,11 @@ async function importCatalog(pool) {
         [placeId, wikidataUrl, "Открытые структурированные сведения об объекте и географических координатах; данные доступны по CC0."]
       );
       await client.query(
-        \`INSERT INTO place_media (place_id, media_url, thumbnail_url, source_page_url, author, credit_line, license_name, license_url, is_cover)
+        `INSERT INTO place_media (place_id, media_url, thumbnail_url, source_page_url, author, credit_line, license_name, license_url, is_cover)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true)
          ON CONFLICT (place_id,source_page_url) DO UPDATE SET media_url=EXCLUDED.media_url,
           thumbnail_url=EXCLUDED.thumbnail_url, author=EXCLUDED.author, credit_line=EXCLUDED.credit_line,
-          license_name=EXCLUDED.license_name, license_url=EXCLUDED.license_url, is_cover=true\`,
+          license_name=EXCLUDED.license_name, license_url=EXCLUDED.license_url, is_cover=true`,
         [placeId, image.mediaUrl, image.thumbnailUrl, image.sourcePageUrl, image.author, image.creditLine, image.licenseName, image.licenseUrl]
       );
       await client.query("UPDATE place_media SET is_cover=false WHERE place_id=$1 AND source_page_url<>$2", [placeId, image.sourcePageUrl]);
