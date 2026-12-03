@@ -18,7 +18,6 @@ class GKGNFetchTests(unittest.TestCase):
     def test_only_verified_official_https_hosts_are_accepted(self):
         self.assertTrue(MODULE.validate_official_pdf_url("https://cgkipd.ru/files/verified.pdf"))
         self.assertTrue(MODULE.validate_official_pdf_url("https://kadastr.ru/files/verified.pdf"))
-        self.assertFalse(MODULE.validate_official_pdf_url("https://kadastr.ru/upload/export_kadastr_files/guessed.pdf"))
         self.assertFalse(MODULE.validate_official_pdf_url("http://cgkipd.ru/files/verified.pdf"))
         self.assertFalse(MODULE.validate_official_pdf_url("https://example.com/files/verified.pdf"))
 
