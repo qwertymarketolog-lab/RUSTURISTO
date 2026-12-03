@@ -137,3 +137,37 @@ At commit 5a6c483 the 83-row register contains:
 - 62 rows still pending a coordinate reference review.
 
 The 62 pending rows comprise the remaining unique GeoNames matches plus the eight ambiguous rows. The register has one row per PCGN input row, including both administrative associations for Saint Petersburg and Moscow where applicable. A source reference being present does not mean the row is verified or that the reference coordinate should replace PCGN.
+
+
+## Additional verified UNGEGN records: five centres
+
+The following UNGEGN detail pages were opened and the displayed city names, coordinates, and provenance fields checked directly.
+
+| Centre | UNGEGN point (lat, lon) | Distance to PCGN | Provenance / assessment |
+|---|---|---:|---|
+| Maykop | 44.607778, 40.105833 | 0.0 m | Page identifies Maykop and NGA GNS; exact coordinate match to PCGN. |
+| Krasnodar | 45.032778, 38.976944 | 1,329.7 m | Page identifies Krasnodar and NGA GNS; same source family, not independent validation. |
+| Saransk | 54.183333, 45.183333 | 545.7 m | Page identifies Saransk and NGA GNS; same source family. |
+| Kazan | 55.750000, 49.133333 | 4,349.2 m | Page identifies Kazan and NGA GNS; same source family; different city reference point remains possible. |
+| Yakutsk | 62.033889, 129.730000 | 159.4 m | Page identifies Yakutsk, but its coordinate-source field says a named UNGEGN expert while its DMS-source field says NGA GNS. Marked mixed provenance; do not count as clean NGA corroboration. |
+
+Direct UNGEGN records:
+- Maykop: https://ungegn.un.org/dashboard/cities/details?id=1616
+- Krasnodar: https://ungegn.un.org/dashboard/cities/details?id=1609
+- Saransk: https://ungegn.un.org/dashboard/cities/details?id=1669
+- Kazan: https://ungegn.un.org/dashboard/cities/details?id=1597
+- Yakutsk: https://ungegn.un.org/dashboard/cities/details?id=1712
+
+### Saratov anomaly rechecked
+
+The UNGEGN detail page `https://ungegn.un.org/dashboard/cities/details?id=1671` was opened directly. It explicitly labels the record Saratov while displaying 53.116667, 54.866667 and naming NGA GNS as coordinate source. This is therefore a source-record anomaly, not a mistaken page lookup. The point is about 626 km from the PCGN Saratov point. It remains quarantined and must not be used as an independent coordinate candidate.
+
+### Corrected review progress
+
+At commit cf51799 the 83-row review register has:
+- 14 rows with first-batch preliminary references;
+- 7 additional rows from the previous UNGEGN batch;
+- 5 additional rows from this batch;
+- 57 rows still pending independent-source review.
+
+The UNGEGN references that identify NGA GNS are traceable reproductions of the same source family. They are useful for source cross-checking and transcription control, but they do not satisfy the requirement for a fully independent coordinate source. No canonical coordinates were changed.
