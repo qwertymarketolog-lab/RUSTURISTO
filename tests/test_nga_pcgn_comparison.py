@@ -44,4 +44,23 @@ class NgaPcgnComparisonTests(unittest.TestCase):
         out,amb,miss=m.compare(pcgn,gns)
         self.assertEqual(len(miss),83); self.assertFalse(amb)
 
+
+    def test_pcgn_input_requires_complete_unique_crosswalk_and_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"pcgn.csv"
+            rows=["region_slug;region_name;settlement_name;gns_adm1_code;latitude;longitude;name_aliases"]
+            for i in range(83):
+                rows.append(f"r{i};Region {i};Alpha {i};RU-{i:02d};55;37;Alpha {i}")
+            source.write_text("\\n".join(rows)+"\\n",encoding="utf-8")
+            self.assertEqual(len(m.read_pcgn(source)),83)
+            rows[2]=rows[2].replace("RU-01","RU-00")
+            source.write_text("\\n".join(rows)+"\\n",encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"Duplicate NGA ADM1"):
+                m.read_pcgn(source)
+            rows[2]=rows[2].replace("RU-00","RU-01")
+            rows[3]=rows[3].rsplit(";",1)[0]+";"
+            source.write_text("\\n".join(rows)+"\\n",encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"name alias"):
+                m.read_pcgn(source)
+
 if __name__=="__main__": unittest.main()
