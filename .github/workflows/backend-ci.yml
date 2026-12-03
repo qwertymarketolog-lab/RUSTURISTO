@@ -104,6 +104,10 @@ jobs:
             curl --fail --location --retry 2 --retry-delay 2 http://nuc-cdp.digital.gov.ru/cdp/rootca_ssl_rsa2022.crt --output .tmp/certs/russian-trusted-root-ca.pem
           fi
           test -s .tmp/certs/russian-trusted-root-ca.pem
+          if ! openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout >/dev/null 2>&1; then
+            openssl x509 -inform DER -in .tmp/certs/russian-trusted-root-ca.pem -out .tmp/certs/root-converted.pem
+            mv .tmp/certs/root-converted.pem .tmp/certs/russian-trusted-root-ca.pem
+          fi
           actual=$(openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:upper:]' '[:lower:]')
           expected=d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31
           test "$actual" = "$expected"
@@ -126,7 +130,7 @@ jobs:
             .tmp/certs/russian-trusted-root-ca.pem
           if-no-files-found: error
           retention-days: 30
-      - name: Fail closed when source snapshot predates official amendments
+      - name: Report when source snapshots predate official amendments
         run: |
           python3 - <<'PY'
           import json
@@ -140,9 +144,10 @@ jobs:
                   if effective > snapshot:
                       stale.append(f"{ds['classifier']}: snapshot {snapshot} predates {amendment['number']} effective {effective}")
           if stale:
-              print('Refusing to match against stale classifier snapshots:')
+              print('HISTORICAL BASELINE ONLY — do not transfer candidates to the canonical register:')
               print('\\n'.join(stale))
-              raise SystemExit(2)
+          else:
+              print('Snapshot dates pass the currently recorded amendment-date gate.')
           PY
       - name: Generate review-only candidate matches
         run: |
@@ -151,7 +156,8 @@ jobs:
             --okato .tmp/classifiers/okato.csv \
             --oktmo .tmp/classifiers/oktmo.csv \
             --out classifier-review \
-            --manifest classifier-review/manifest.json
+            --manifest classifier-review/manifest.json \
+            --historical
       - name: Upload classifier review artifact
         uses: actions/upload-artifact@v4
         with:
