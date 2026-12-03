@@ -74,6 +74,15 @@ The eight ambiguous groups now have a separate manual review document at `docs/G
 4. Verify OKATO/OKTMO candidates separately by official schema, classifier level, region parent and effective date; do not promote candidates solely because the exact-name match is unique.
 5. Keep legal role verification separate from coordinate verification. Four missing original publications (Nalchik, Elista, Perm, Ulan-Ude) remain open and do not block this work. Only after coordinate/classifier evidence is reviewed, prepare a proposed canonical update; no canonical changes are authorized by this review.
 
+
+## Initial outlier triage — 2026-12-03
+
+A first seven-city triage batch is recorded in:
+- `docs/COORDINATE_OUTLIER_TRIAGE_2026-12-03.md`
+- `data/catalog/review/pcgn-geonames/coordinate-outlier-triage-2026-12-03.csv`
+
+The batch prioritizes Ufa, Magas, Saint Petersburg, Krasnoyarsk, Vladivostok, Kemerovo and Petropavlovsk-Kamchatsky. Mapcarta pages expose OSM node IDs for candidate follow-up; raw OSM object metadata (tags, version, timestamp and history) has not yet been independently retrieved. All seven remain triage-only. No coordinate was promoted or copied to the canonical register.
+
 ## Protected inputs
 
 - `data/catalog/review/pcgn-administrative-centers-83.csv` — unchanged.
