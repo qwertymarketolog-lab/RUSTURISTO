@@ -101,6 +101,6 @@ This national CSV is the preferred next source for a systematic 83-centre match.
 
 ### 6.5 Remaining checks
 
-The new fetcher `scripts/fetch-gkgn-registers.py` now attempts the official 2025 regional populated-place registers for all 89 regions and records each URL, status, size and SHA-256. Its CI artifact is being generated in the current run. Next, extract exact city records and coordinates from available PDFs, compare them with PCGN and raw OSM, and mark missing or ambiguous regions explicitly.
+The fetcher `scripts/fetch-gkgn-registers.py` supports all 89 regions, but the current CI pass is deliberately bounded to two known current PDFs (Primorsky Krai and Sverdlovsk Oblast) to diagnose direct-download access without issuing 89 speculative requests. It records URL, status, size and SHA-256. The national Rosreestr CSV is being probed as the preferred systematic source. If direct PDF access works, expand the fetch to the full set; then extract exact city records and compare with PCGN and raw OSM.
 
 OSM data is © OpenStreetMap contributors and is available under ODbL; attribution and applicable database-license obligations must be preserved. Raw XML is retained in the Actions artifact; the script is committed for reproducible re-fetching.
