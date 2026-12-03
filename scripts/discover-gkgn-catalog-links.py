@@ -56,6 +56,10 @@ def fetch_page(url, timeout):
     return body, status, final_url, content_type, headers
 
 
+def write_manifest(path, inventory):
+    path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
@@ -135,7 +139,7 @@ def main():
         "pages": records,
         "links": all_links,
     }
-    (out / "discovery.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_manifest(out / "discovery.json", inventory)
     print(json.dumps({"pages_captured": inventory["pages_captured"], "link_counts": inventory["link_counts"]}, ensure_ascii=False))
     if inventory["pages_captured"] == 0:
         raise SystemExit(2)
