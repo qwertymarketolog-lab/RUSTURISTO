@@ -41,15 +41,19 @@ def read_pcgn(path):
 def read_crosswalk(path):
     with Path(path).open(encoding="utf-8-sig",newline="") as f:
         rows=list(csv.DictReader(f,delimiter=";"))
-    required={"region_slug","geonames_admin1_code","geonames_admin1_name"}
+    required={"region_slug","geonames_admin1_code","geonames_admin1_name","region_admin1_code","region_admin1_name","seat_admin1_relationship"}
     if len(rows)!=EXPECTED or not required.issubset(rows[0] if rows else {}):
         raise ValueError("GeoNames crosswalk must contain exactly 83 rows and required fields")
-    result={}; codes=set()
+    result={}; region_codes=set()
     for r in rows:
         slug=r["region_slug"]; code=r["geonames_admin1_code"].strip()
         if not slug or slug in result: raise ValueError(f"Missing/duplicate crosswalk region: {slug}")
-        if not code.startswith("RU.") or code in codes: raise ValueError(f"Invalid/duplicate GeoNames ADM1 code: {code}")
-        result[slug]=r; codes.add(code)
+        region_code=r["region_admin1_code"].strip()
+        if not code.startswith("RU.") or not region_code.startswith("RU.") or region_code in region_codes:
+            raise ValueError(f"Invalid/duplicate GeoNames region ADM1 code: {region_code}")
+        if r["seat_admin1_relationship"] not in {"same_administrative_division","administrative_seat_in_separate_federal_city"}:
+            raise ValueError(f"Invalid seat relationship for {slug}")
+        result[slug]=r; region_codes.add(region_code)
     return result
 
 def parse_admin1(data):
@@ -100,7 +104,8 @@ def compare(pcgn,crosswalk,records):
             for item in index.get((code.split(".",1)[1],name),[]): candidates[item[0]["geonameid"]]=item
         base=dict(region_slug=p["region_slug"],region_name=p["region_name"],settlement_name=p["settlement_name"],
             geonames_admin1_code=code,geonames_admin1_name=cw["geonames_admin1_name"],
-            pcgn_latitude=p["latitude"],pcgn_longitude=p["longitude"])
+            region_admin1_code=cw["region_admin1_code"],region_admin1_name=cw["region_admin1_name"],
+            seat_admin1_relationship=cw["seat_admin1_relationship"],pcgn_latitude=p["latitude"],pcgn_longitude=p["longitude"])
         found=list(candidates.values())
         if len(found)==1:
             g,lat,lon=found[0]
@@ -143,13 +148,15 @@ def main():
         admin,admin_meta=fetch(ADMIN1_URL); (out/"admin1CodesASCII.txt").write_bytes(admin)
     admin_rows=parse_admin1(admin)
     for slug,r in cw.items():
-        actual=admin_rows.get(r["geonames_admin1_code"])
-        if not actual: raise ValueError(f"Crosswalk code absent from official admin1CodesASCII.txt: {slug}/{r['geonames_admin1_code']}")
-        if norm(actual["name"])!=norm(r["geonames_admin1_name"]):
-            raise ValueError(f"Crosswalk label mismatch for {slug}: source says {actual['name']!r}")
+        for field_code,field_name in (("geonames_admin1_code","geonames_admin1_name"),("region_admin1_code","region_admin1_name")):
+            actual=admin_rows.get(r[field_code])
+            if not actual: raise ValueError(f"Crosswalk code absent from official admin1CodesASCII.txt: {slug}/{r[field_code]}")
+            if norm(actual["name"])!=norm(r[field_name]):
+                raise ValueError(f"Crosswalk label mismatch for {slug}/{field_code}: source says {actual['name']!r}")
     records,member=parse_ru_zip(ru)
     present={"RU."+r["admin1_code"] for r in records if r["country_code"]=="RU" and r["admin1_code"]}
-    absent=sorted({r["geonames_admin1_code"] for r in cw.values()}-present)
+    required_codes={r[field] for r in cw.values() for field in ("geonames_admin1_code","region_admin1_code")}
+    absent=sorted(required_codes-present)
     if absent: raise ValueError("Crosswalk codes absent from RU.zip: "+", ".join(absent))
     results,amb,miss=compare(pcgn,cw,records); fields=list(results[0])
     for name,rows in (("pcgn-geonames-coordinate-comparison.csv",results),("ambiguous-matches.csv",amb),("missing-matches.csv",miss)):
@@ -160,7 +167,7 @@ def main():
         "admin1_reference":{**admin_meta,"sha256":hashlib.sha256(admin).hexdigest(),"bytes":len(admin)},
         "ru_zip_url":RU_URL,"admin1_reference_url":ADMIN1_URL,"ru_zip_member":member,
         "admin1_reference_rows":len(admin_rows),"ru_zip_records":len(records),"crosswalk_rows":len(cw),
-        "crosswalk_codes_validated":len(cw),"comparison_rows":len(results),
+        "crosswalk_region_codes_validated":len(cw),"crosswalk_seat_codes_validated":len(cw),"external_seat_relationships":sum(r["seat_admin1_relationship"]=="administrative_seat_in_separate_federal_city" for r in cw.values()),"comparison_rows":len(results),
         "unique_matches":sum(x["match_status"]=="unique_name_and_admin1" for x in results),
         "ambiguous_matches":len(amb),"missing_matches":len(miss),
         "limitations":"GeoNames is not legal evidence. Review-only outputs; PCGN input and canonical register are not modified."}
