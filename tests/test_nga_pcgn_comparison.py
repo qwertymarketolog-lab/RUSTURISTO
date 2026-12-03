@@ -1,5 +1,8 @@
 import importlib.util
+import tempfile
 import unittest
+import zipfile
+from pathlib import Path
 
 spec=importlib.util.spec_from_file_location("nga_compare","scripts/compare-nga-pcgn-centers.py")
 m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
