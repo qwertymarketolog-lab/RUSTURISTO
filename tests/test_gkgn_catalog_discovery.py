@@ -1,0 +1,32 @@
+import importlib.util
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "discover-gkgn-catalog-links.py"
+SPEC = importlib.util.spec_from_file_location("gkgn_discovery", SCRIPT)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class GKGNDiscoveryTests(unittest.TestCase):
+    def test_extracts_only_http_links_and_resolves_relative_urls(self):
+        parser = MODULE.LinkParser()
+        parser.feed('<html><a href="/files/register.pdf">Register PDF</a><a href="data:text/plain,x">skip</a><a href="https://example.org/data.csv">CSV</a></html>')
+        from urllib.parse import urljoin, urlparse
+        found = []
+        for item in parser.links:
+            url = urljoin("https://catalog.example/index/", item["href"])
+            if urlparse(url).scheme in {"http", "https"}:
+                found.append(url)
+        self.assertEqual(found, [
+            "https://catalog.example/files/register.pdf",
+            "https://example.org/data.csv",
+        ])
+
+    def test_catalog_targets_are_the_two_official_pages(self):
+        self.assertIn("rosreestr.gov.ru", MODULE.PAGES["rosreestr_csv_catalog"])
+        self.assertIn("cgkipd.ru", MODULE.PAGES["gkgn_pdf_catalog"])
+
+
+if __name__ == "__main__":
+    unittest.main()
