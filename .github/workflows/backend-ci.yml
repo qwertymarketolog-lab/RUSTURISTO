@@ -260,7 +260,7 @@ jobs:
             .tmp/classifiers/structure-download-status.csv
             .tmp/certs/russian-trusted-root-ca.pem
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
       - name: Fetch official OKATO archive and OKTMO documentation
         continue-on-error: true
         run: |
