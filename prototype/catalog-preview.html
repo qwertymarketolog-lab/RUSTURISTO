@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12345A">
+<title>Каталог RusTuristo — предварительный просмотр</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#243447;background:#f3f7fb;--blue:#1769aa;--navy:#12345a;--muted:#718096;--line:#e2eaf1}
+*{box-sizing:border-box}body{margin:0}.top{background:#fff;border-bottom:1px solid var(--line);padding:18px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:800;color:var(--navy);text-decoration:none}.brand span{color:var(--blue)}.back{color:var(--blue);font-weight:700;text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 70px}.notice{border:1px solid #ecd9a8;background:#fff8e7;color:#75571c;padding:14px 16px;border-radius:14px;line-height:1.55;font-size:13px}.head{margin:24px 0 18px}.head h1{font-size:clamp(27px,4vw,38px);color:var(--navy);margin:0 0 8px}.head p{color:var(--muted);margin:0;line-height:1.6}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.stat{background:white;border:1px solid var(--line);padding:12px 16px;border-radius:12px;min-width:130px}.stat b{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:20px 0}.filters input,.filters select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font:inherit;color:#243447}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h2{font-size:17px;line-height:1.35;color:var(--navy);margin:0 0 8px}.badge{font-size:10px;font-weight:800;letter-spacing:.3px;padding:6px 8px;border-radius:7px;background:#fff3d6;color:#825e12;white-space:nowrap}.meta{font-size:12px;color:var(--muted);margin:0 0 10px}.desc{font-size:13px;line-height:1.6;margin:0 0 13px}.address{font-size:12px;color:#596b7d;line-height:1.5;margin-bottom:12px}.checks{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 13px}.check{background:#f2f6f9;border-radius:7px;padding:6px 8px;font-size:10px;color:#5c6d7c}.source{border-top:1px solid var(--line);padding-top:12px;font-size:12px;line-height:1.5}.source a{color:var(--blue);font-weight:700;text-decoration:none}.source small{display:block;color:var(--muted);margin-top:4px}.empty{background:#fff;padding:24px;border-radius:12px;color:var(--muted);grid-column:1/-1}.foot{color:#8795a3;font-size:11px;text-align:center;margin-top:28px}@media(max-width:700px){.filters{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{padding:15px 18px}.stat{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html">Rus<span>Turisto</span></a><a class="back" href="./index.html">← На главную</a></header>
+<main class="wrap">
+<div class="notice"><b>Предварительный каталог · режим проверки.</b> Здесь показаны записи, которые мы собираем для RusTuristo. Это не опубликованный справочник: статусы, координаты и фотографии проходят отдельную проверку. Не используйте карточки как подтверждение режима работы или условий посещения.</div>
+<section class="head"><h1>Туристические места России</h1><p>Рабочий просмотр наполнения каталога. Каждая карточка содержит источник, регион и текущий статус проверки.</p></section>
+<div class="stats"><div class="stat"><b id="total">—</b><span>объектов в просмотре</span></div><div class="stat"><b id="regions">—</b><span>регионов</span></div><div class="stat"><b id="located">—</b><span>с координатами в записи</span></div><div class="stat"><b id="photos">—</b><span>с добавленными фото</span></div></div>
+<div class="filters"><input id="q" type="search" placeholder="Поиск по названию, описанию или адресу"><select id="region"><option value="">Все регионы</option></select><select id="category"><option value="">Все категории</option><option value="attractions">Достопримечательности</option><option value="museums">Музеи</option><option value="nature">Природа</option><option value="parks">Парки и заповедники</option></select></div>
+<div class="grid" id="cards"><div class="empty">Загружаем каталог…</div></div>
+<p class="foot">RusTuristo · внутренний публичный preview черновых данных · без автоматической публикации карточек</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let items=[];
+function render(){
+ const q=$("q").value.trim().toLocaleLowerCase("ru"),region=$("region").value,category=$("category").value;
+ const rows=items.filter(x=>(!region||x.region_slug===region)&&(!category||x.category===category)&&(!q||[x.name,x.short_description,x.description,x.address,x.region_name].join(" ").toLocaleLowerCase("ru").includes(q)));
+ $("cards").innerHTML=rows.length?rows.map(x=>{
+ const coords=x.latitude!=null&&x.longitude!=null?"Координаты указаны — требуют проверки":"Координаты не подтверждены";
+ const media=x.media_status==="added"?"Фото добавлены":"Фото не добавлены";
+ const candidate=(x.coordinate_candidates||[]).length?"; есть "+x.coordinate_candidates.length+" кандидат(а/ов) координат": "";
+ return '<article class="card"><div class="card-top"><div><h2>'+esc(x.name)+'</h2><p class="meta">'+esc(x.region_name)+' · '+esc(x.category)+'</p></div><span class="badge">ЧЕРНОВИК</span></div><p class="desc">'+esc(x.short_description||x.description)+'</p><div class="address">'+esc(x.address||"Адрес уточняется")+'</div><div class="checks"><span class="check">'+esc(coords+candidate)+'</span><span class="check">'+esc(media)+'</span><span class="check">Лицензия фото: не применимо</span></div><div class="source"><a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">'+esc(x.source_name||"Официальный источник")+' ↗</a><small>'+esc(x.source_locator||"Источник записи")+'</small></div></article>';
+ }).join(""):'<div class="empty">По выбранным условиям объектов не найдено.</div>';
+}
+async function init(){
+ try{
+ const response=await fetch("./catalog-preview.json",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);
+ const data=await response.json();items=data.items||[];
+ $("total").textContent=items.length;$("regions").textContent=new Set(items.map(x=>x.region_slug)).size;
+ $("located").textContent=items.filter(x=>x.latitude!=null&&x.longitude!=null).length;
+ $("photos").textContent=items.filter(x=>x.media_status==="added").length;
+ [...new Map(items.map(x=>[x.region_slug,x.region_name])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"ru")).forEach(([slug,name])=>{const o=document.createElement("option");o.value=slug;o.textContent=name;$("region").append(o)});
+ ["q","region","category"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",render));render();
+ }catch(error){$("cards").innerHTML='<div class="empty">Не удалось загрузить JSON каталога: '+esc(error.message)+'</div>';}
+}
+init();
+</script>
+</body>
+</html>
