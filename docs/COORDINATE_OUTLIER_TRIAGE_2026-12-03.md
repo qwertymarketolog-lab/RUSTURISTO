@@ -51,3 +51,49 @@ Mapcarta указывает, что карточки построены на д�
 2. Для крупнейших выбросов найти официальный городской/региональный источник координат либо определить точку по официальному административному объекту.
 3. Отдельно проверить, что PCGN, GeoNames и OSM сравнивают одинаковый тип точки (label point, городской центр, административное здание).
 4. После этого расширять проверку на следующие строки по убыванию расхождения.
+
+
+## 6. Raw OSM API verification and first official GKGN reference — 2026-12-03/04
+
+### 6.1 OSM objects: raw API fetch completed
+
+The reproducible fetcher `scripts/fetch-osm-node-evidence.py` was run in GitHub Actions. It fetched **63 of 63 unique OSM node IDs**, with 0 HTTP/parse failures. The snapshot contains raw XML for each node, SHA-256 hashes, version, timestamp, changeset, editor, coordinates and all OSM tags.
+
+- Artifact: `osm-node-evidence-83-centres`
+- Run: https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47181910950
+- Snapshot time: 2026-12-03T19:09:54Z
+- OSM feature tags: 61 nodes `place=city`, 2 nodes `place=town`
+- The five missing IDs noted in the source register were reviewed against the supplemental triage list: three were recovered (Magas, Krasnoyarsk, Petropavlovsk-Kamchatsky); two remain without explicit node IDs in the source register (Gorno-Altaisk and Khabarovsk). This is a reference-register completeness issue, not a failed OSM API fetch.
+
+Raw OSM metadata confirms that the seven outlier objects are city/town place nodes, but this does **not** prove that their coordinates are official administrative-centre points. No PCGN coordinate was changed.
+
+### 6.2 Corrected raw OSM distances for the seven priority cases
+
+The CSV `data/catalog/review/pcgn-geonames/coordinate-outlier-triage-2026-12-03.csv` now uses the exact raw API coordinates rather than rounded Mapcarta page approximations.
+
+| City | OSM node | Raw OSM coordinates | PCGN ↔ raw OSM |
+|---|---:|---:|---:|
+| Уфа | 27504327 | 54.7261409, 55.9474990 | 9,101 м |
+| Магас | 34395341 | 43.1666497, 44.8048191 | 391 м |
+| Санкт-Петербург | 27490597 | 59.9387320, 30.3162290 | 5,716 м |
+| Красноярск | 178951928 | 56.0091173, 92.8725860 | 1,078 м |
+| Владивосток | 27503886 | 43.1150678, 131.8855768 | 3,071 м |
+| Кемерово | 390614421 | 55.3550907, 86.0871213 | 2,431 м |
+| Петропавловск-Камчатский | 191667890 | 53.0199838, 158.6471356 | 2,731 м |
+
+### 6.3 Official GKGN reference found for Vladivostok
+
+The official Roskadastr regional register PDF for Primorsky Krai (register of populated-place geographic names, as of 23.12.2025) lists Vladivostok as a city of regional subordination at **43°07.1' N, 131°54.2' E** (converted: 43.118333, 131.903333).
+
+- Official PDF: https://kadastr.ru/upload/export_kadastr_files/%D0%9F%D1%80%D0%B8%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D1%80%D0%B0%D0%B9_202%D0%BD%D0%BF.pdf
+- Location in PDF: page 1, line 13 of the extracted table.
+- PCGN ↔ GKGN distance: approximately **1,586 м**.
+- PCGN ↔ raw OSM distance: 3,071 м.
+
+This is an official geographic-name register coordinate, not a surveyed location of the regional-government building. It is an independent authoritative reference for the city record; it still needs point-concept review before a canonical coordinate is selected.
+
+### 6.4 Remaining checks
+
+The new fetcher `scripts/fetch-gkgn-registers.py` now attempts the official 2025 regional populated-place registers for all 89 regions and records each URL, status, size and SHA-256. Its CI artifact is being generated in the current run. Next, extract exact city records and coordinates from available PDFs, compare them with PCGN and raw OSM, and mark missing or ambiguous regions explicitly.
+
+OSM data is © OpenStreetMap contributors and is available under ODbL; attribution and applicable database-license obligations must be preserved. Raw XML is retained in the Actions artifact; the script is committed for reproducible re-fetching.
