@@ -109,10 +109,12 @@ def compare(pcgn_rows, gns_rows):
         try: lat,lon=float(lat),float(lon)
         except ValueError: continue
         if not (-90<=lat<=90 and -180<=lon<=180): continue
-        dsg=first(g,"dsg","designation_code").upper()
+        dsg=first(g,"desig_cd","dsg","designation_code").upper()
+        if first(g,"fc","feature_class").upper() not in ("","P"): continue
         if dsg and dsg not in POPULATED_DESIGNATIONS: continue
-        key=(norm(name),adm1.upper())
-        index.setdefault(key,[]).append((g,lat,lon,name,dsg))
+        for adm1_code in (x.strip().upper() for x in adm1.split(",") if x.strip()):
+            key=(norm(name),adm1_code)
+            index.setdefault(key,[]).append((g,lat,lon,name,dsg))
     output=[]; ambiguous=[]; missing=[]
     for p in pcgn_rows:
         names=[p["settlement_name"]]+[x.strip() for x in p.get("name_aliases","").split("|") if x.strip()]
