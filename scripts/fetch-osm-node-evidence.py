@@ -61,6 +61,7 @@ def read_csv(path):
 def collect_candidates(register_path, supplemental_path=None):
     candidates = {}
     missing = []
+    supplemental_names = set()
     for row in read_csv(register_path):
         source = (row.get("reference_provenance", "") + " " + row.get("reference_source", "")).lower()
         if "openstreetmap" not in source and "osm" not in source:
@@ -85,6 +86,7 @@ def collect_candidates(register_path, supplemental_path=None):
             node_id = str(row.get("osm_node_id", "")).strip()
             if not node_id:
                 continue
+            supplemental_names.add(row.get("settlement_name", ""))
             candidates.setdefault(node_id, {
                 "node_id": node_id,
                 "region_name": row.get("region_name", ""),
@@ -96,6 +98,7 @@ def collect_candidates(register_path, supplemental_path=None):
                 "source_url": row.get("osm_reference_url", ""),
                 "source_record": "supplemental outlier triage",
             })
+    missing = [item for item in missing if item['settlement_name'] not in supplemental_names]
     return list(candidates.values()), missing
 
 
