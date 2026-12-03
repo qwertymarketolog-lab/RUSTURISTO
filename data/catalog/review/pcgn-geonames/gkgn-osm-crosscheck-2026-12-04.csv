@@ -1,10 +1,10 @@
 region_name;settlement_name;gkgn_record_number;gkgn_latitude;gkgn_longitude;osm_node_id;osm_latitude;osm_longitude;gkgn_osm_distance_m_approx;pcgn_osm_distance_m;coordinate_review_status;notes
-Новгородская область;Великий Новгород;0013097;58.553333;31.258333;27017589;58.5209862;31.2757862;3737;650.2;reference_points_disagree;OSM node and PCGN are close; GKGN record coordinate is about 3.7 km away.
-Ханты-Мансийский автономный округ — Югра;Ханты-Мансийск;0010474;61.003333;69.031667;191736223;61.0035254;69.0189684;685;920.4;three_source_cluster;GKGN and GeoNames are close; OSM and PCGN are also within about 1 km; point concepts still need review.
-Приморский край;Владивосток;0012787;43.118333;131.903333;27503886;43.1150678;131.8855768;1486;3071.3;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is; no automatic coordinate promotion.
-Свердловская область;Екатеринбург;0010483;56.84;60.608333;27503892;56.8382071;60.6007886;500;1678.3;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is; no automatic coordinate promotion.
-Пермский край;Пермь;0013219;58.01;56.308333;27504531;58.0108531;56.2318528;4506;3248.4;pcgn_osm_closer_than_gkgn;PCGN is closer to OSM than GKGN is; GKGN point differs by about 4.5 km.
-Иркутская область;Иркутск;0013418;52.283333;104.283333;27505335;52.2891225;104.279829;686;1481.4;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is; no automatic coordinate promotion.
+Новгородская область;Великий Новгород;0013097;58.553333;31.258333;27017589;58.5209862;31.2757862;3737;650.2;reference_points_disagree;OSM node and PCGN are close, GKGN record coordinate is about 3.7 km away.
+Ханты-Мансийский автономный округ — Югра;Ханты-Мансийск;0010474;61.003333;69.031667;191736223;61.0035254;69.0189684;685;920.4;three_source_cluster;GKGN and GeoNames are close, OSM and PCGN are also within about 1 km, point concepts still need review.
+Приморский край;Владивосток;0012787;43.118333;131.903333;27503886;43.1150678;131.8855768;1486;3071.3;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is, no automatic coordinate promotion.
+Свердловская область;Екатеринбург;0010483;56.84;60.608333;27503892;56.8382071;60.6007886;500;1678.3;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is, no automatic coordinate promotion.
+Пермский край;Пермь;0013219;58.01;56.308333;27504531;58.0108531;56.2318528;4506;3248.4;pcgn_osm_closer_than_gkgn;PCGN is closer to OSM than GKGN is, GKGN point differs by about 4.5 km.
+Иркутская область;Иркутск;0013418;52.283333;104.283333;27505335;52.2891225;104.279829;686;1481.4;gkgn_osm_closer_than_pcgn;GKGN is closer to OSM than PCGN is, no automatic coordinate promotion.
 Тульская область;Тула;0391473;54.183333;37.601667;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
 Самарская область;Самара;0012560;53.228333;50.216667;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
 Краснодарский край;Краснодар;0011922;45.043333;38.978333;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
