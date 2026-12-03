@@ -49,7 +49,7 @@ def discover_russia_zip(index_html):
     raise ValueError("Could not locate the Russia row in the official NGA GNS download index")
 
 def norm(s):
-    s=html.unescape(str(s or "")).casefold().replace("ё","е")
+    s=html.unescape(str(s or "")).casefold().replace("ё","е").replace("ë","e").replace("’","").replace("'","").replace("”","")
     s=re.sub(r"[^0-9a-zа-я]+"," ",s)
     return " ".join(s.split())
 
