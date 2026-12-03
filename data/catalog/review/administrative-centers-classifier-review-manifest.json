@@ -21,11 +21,11 @@
   "summary": {
     "OKATO": {
       "regions": 89,
-      "unique": 86,
+      "unique": 89,
       "ambiguous": 0,
-      "not_found": 3,
+      "not_found": 0,
       "not_applicable": 0,
-      "parent_rows_found": 86,
+      "parent_rows_found": 89,
       "parent_rows_missing": 0,
       "aggregate_codes_found": 0
     },
