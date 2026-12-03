@@ -58,3 +58,12 @@ python3 scripts/compare-geonames-pcgn-centers.py \
 - Координаты не заменяются автоматически.
 - NGA workflow и его исходники остаются без изменений; NGA-процесс отложен.
 - Результаты остаются review-only до ручной проверки.
+
+## Текущий статус на 2026-12-03
+
+- Созданы отдельный 83-строчный GeoNames ADM1 crosswalk, скрипт, unit-тесты, документация и GitHub Actions workflow.
+- В crosswalk отдельно смоделированы два административных центра за пределами субъекта: Москва для Московской области и Санкт-Петербург для Ленинградской области. Региональные ADM1-коды и ADM1-коды самих городов не смешиваются.
+- Источники, crosswalk и PCGN input готовы к запуску; исходные ZIP, Last-Modified, SHA-256 и сравнительные CSV ещё не получены. Полный прогон нельзя считать выполненным до успешного запуска workflow или локального запуска на машине с доступом к download.geonames.org.
+- Основной реестр и PCGN input не изменялись. NGA-процесс не изменялся.
+- Для проверки локально: `python3 -m unittest discover -s tests -p 'test_geonames_pcgn_comparison.py' -v`.
+- Workflow: `.github/workflows/geonames-pcgn-review.yml`; его можно запустить вручную в GitHub Actions на рабочей ветке.
