@@ -80,10 +80,13 @@ def match_okato(register, rows, release, digest):
                 parent_code = code
                 parent_name = row[5] if row else ""
                 parent_level = "federal city subject"
+                parent_match_status = "found" if row else ""
             else:
-                parent_code = row_prefix
-                parent_name = next((r[5] for r in region_rows if r[0]==row_prefix),"") if row else ""
-                parent_level = "subject of the Russian Federation" if row else ""
+                parent_row = next((r for r in region_rows if r[0]==row_prefix),None) if row else None
+                parent_code = code_of(parent_row) if parent_row else ""
+                parent_name = parent_row[5] if parent_row else ""
+                parent_level = "subject of the Russian Federation" if parent_row else ("parent subject row not found" if row else "")
+                parent_match_status = "found" if parent_row else ("missing" if row else "")
             output.append({
                 "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":rec["settlement_name"],
                 "classifier":"OKATO","release":release,"match_status":status,
@@ -94,7 +97,7 @@ def match_okato(register, rows, release, digest):
                 "region_record_match_count":len(region_rows),
                 "region_center_field_match":"yes" if center_rows else "no",
                 "center_relationship":"external_federal_city" if external_center else ("federal_city_subject" if federal_subject else ("same_subject" if row else "")),
-                "parent_code":parent_code,"parent_name":parent_name,"parent_level":parent_level,
+                "parent_code":parent_code,"parent_name":parent_name,"parent_level":parent_level,"parent_match_status":parent_match_status,
                 "structure_schema_status":"positional_layout_checked_by_column_count_only",
                 "review_note":"Historical snapshot candidate only. The official structure CSV endpoint returned HTTP 500; field positions are inferred from the official 12-column export layout and require schema/parent review before adoption." if row else "No exact city record in this snapshot; check aliases, federal-city representation and source amendments.",
                 "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-okato",
