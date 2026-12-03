@@ -116,7 +116,12 @@ def main():
         except Exception as error:
             record["error"] = f"{type(error).__name__}: {error}"
         records.append(record)
-        print(f"{key}: {record['status']} HTTP={record['http_status']} bytes={record['bytes']} links={len(record['links'])}", flush=True)
+        print(
+            f"{key}: {record['status']} HTTP={record['http_status']} "
+            f"bytes={record['bytes']} links={len(record['links'])} "
+            f"error={record['error']!r}",
+            flush=True,
+        )
 
     inventory = {
         "source": "Official catalogue HTML snapshots; links are inventoried, not downloaded or presumed valid.",
