@@ -6,8 +6,8 @@ test("regional attraction batch contains 34 sourced draft records", () => {
   const manifest = validateManifest(loadManifest());
   assert.equal(manifest.record_count, 34);
   assert.equal(manifest.objects.length, 34);
-  assert.equal(new Set(manifest.objects.map(item => item.slug)).size, 25);
-  assert.equal(new Set(manifest.objects.map(item => item.external_id)).size, 25);
+  assert.equal(new Set(manifest.objects.map(item => item.slug)).size, 34);
+  assert.equal(new Set(manifest.objects.map(item => item.external_id)).size, 34);
   assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorod-oblast", "republic-of-tatarstan", "saint-petersburg", "republic-of-karelia", "respublika-bashkortostan"]));
 });
 
