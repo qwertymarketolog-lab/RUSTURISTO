@@ -8,3 +8,4 @@ COPY migrations ./migrations
 EXPOSE 4000
 USER node
 CMD ["node","src/server.js"]
+COPY data ./data
