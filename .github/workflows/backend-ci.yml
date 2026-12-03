@@ -113,12 +113,26 @@ jobs:
           test "$actual" = "$expected"
           openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -subject -issuer -dates
           echo "Official Russian Trusted Root CA fingerprint verified: $actual"
-      - name: Download official Rosstat classifier snapshots with verified TLS
+      - name: Fetch official Rosstat classifier passports with verified TLS
         run: |
           set -euo pipefail
           UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
           curl --fail --location --retry 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" https://rosstat.gov.ru/opendata/7708234640-okato --output .tmp/classifiers/okato-passport.html
           curl --fail --location --retry 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" https://rosstat.gov.ru/opendata/7708234640-oktmo --output .tmp/classifiers/oktmo-passport.html
+          sha256sum .tmp/classifiers/*-passport.html
+          grep -oiE '.{0,120}data-20260801T1408-structure-20140709T1807.csv.{0,120}' .tmp/classifiers/okato-passport.html | head -5 || true
+          grep -oiE '.{0,120}data-20261001T1110-structure-20260210T1102.csv.{0,120}' .tmp/classifiers/oktmo-passport.html | head -5 || true
+      - name: Preserve Rosstat passport HTML for link resolution
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosstat-classifier-passports
+          path: .tmp/classifiers/*-passport.html
+          if-no-files-found: error
+          retention-days: 30
+      - name: Resolve official resource links and download CSV
+        run: |
+          set -euo pipefail
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
@@ -136,7 +150,7 @@ jobs:
               parser.feed(Path(f'.tmp/classifiers/{key}-passport.html').read_text(encoding='utf-8',errors='replace'))
               candidates=[urljoin(page,href) for href in parser.hrefs if filename in href]
               if not candidates:
-                  raise SystemExit(f'No official resource link for {filename} in {key} passport HTML')
+                  raise SystemExit(f'No HTML anchor found for {filename}; inspect the archived passport HTML and resolve the official resource endpoint.')
               print(f'{key.upper()} resource link: {candidates[0]}')
               Path(f'.tmp/classifiers/{key}-resource-url.txt').write_text(candidates[0]+'\\n')
           PY
