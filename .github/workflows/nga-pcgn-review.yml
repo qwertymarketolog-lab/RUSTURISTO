@@ -1,0 +1,42 @@
+name: NGA-PCGN administrative centres review
+
+on:
+  push:
+    branches:
+      - data/administrative-centers-verification-2026-12-03
+    paths:
+      - "scripts/compare-nga-pcgn-centers.py"
+      - "tests/test_nga_pcgn_comparison.py"
+      - "data/catalog/review/pcgn-administrative-centers-83.csv"
+      - ".github/workflows/nga-pcgn-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out working branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run NGA-PCGN unit tests
+        run: python -m unittest discover -s tests -p "test_nga_pcgn_comparison.py" -v
+      - name: Download official NGA Russia ZIP and compare all PCGN centres
+        run: |
+          python scripts/compare-nga-pcgn-centers.py \
+            --pcgn-csv data/catalog/review/pcgn-administrative-centers-83.csv \
+            --out-dir artifacts/nga-pcgn
+      - name: Preserve NGA ZIP, SHA-256 manifest and comparison outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nga-pcgn-review-${{ github.run_id }}
+          path: artifacts/nga-pcgn/
+          if-no-files-found: warn
+          retention-days: 30
