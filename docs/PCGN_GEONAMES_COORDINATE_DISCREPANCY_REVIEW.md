@@ -127,3 +127,13 @@ UNGEGN record pages:
 - Rostov-on-Don: https://ungegn.un.org/dashboard/cities/details?id=1663
 
 The review register marks these seven rows `reference_only_same_NGA_family`. Saratov is explicitly marked anomalous. No coordinates were changed in PCGN input or the canonical register.
+
+
+## Register status after the next UNGEGN batch
+
+At commit 5a6c483 the 83-row register contains:
+- 14 rows with preliminary reference coordinates from the first review batches;
+- 7 additional rows with UNGEGN coordinates explicitly sourced from NGA GNS (reference-only, same source family);
+- 62 rows still pending a coordinate reference review.
+
+The 62 pending rows comprise the remaining unique GeoNames matches plus the eight ambiguous rows. The register has one row per PCGN input row, including both administrative associations for Saint Petersburg and Moscow where applicable. A source reference being present does not mean the row is verified or that the reference coordinate should replace PCGN.
