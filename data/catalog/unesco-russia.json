@@ -60,7 +60,11 @@
       "unesco_id": "765",
       "slug": "volcanoes-of-kamchatka",
       "region": "Камчатский край",
-      "category": "attractions"
+      "category": "attractions",
+      "commons_category": "Volcanoes in Kamchatka",
+      "commons_file_hints": [
+        "CENTRAL KAMCHATKA VOLCANOES, RUSSIAN FEDERATION.jpg"
+      ]
     },
     {
       "unesco_id": "754",
@@ -81,7 +85,19 @@
       "unesco_id": "900",
       "slug": "western-caucasus",
       "region": "Краснодарский край",
-      "category": "attractions"
+      "category": "attractions",
+      "name": "Западный Кавказ",
+      "description": "Природный объект Всемирного наследия ЮНЕСКО, включающий охраняемые территории Западного Кавказа.",
+      "coordinate_override": {
+        "latitude": 44,
+        "longitude": 40,
+        "source_url": "https://whc.unesco.org/en/list/900/maps/"
+      },
+      "commons_category": "Western Caucasus",
+      "related_regions": [
+        "Республика Адыгея (Адыгея)",
+        "Карачаево-Черкесская Республика"
+      ]
     },
     {
       "unesco_id": "982",
@@ -99,13 +115,22 @@
       "unesco_id": "994",
       "slug": "curonian-spit",
       "region": "Калининградская область",
-      "category": "attractions"
+      "category": "attractions",
+      "commons_category": "Curonian Spit",
+      "commons_file_hints": [
+        "Curonian Spit National Park.jpg"
+      ]
     },
     {
       "unesco_id": "1070",
       "slug": "derbent-citadel",
       "region": "Республика Дагестан",
-      "category": "attractions"
+      "category": "attractions",
+      "commons_category": "Derbent Fortress",
+      "commons_file_hints": [
+        "Derbent Citadel Naryn-Kala Khan's office.jpg",
+        "Dagestan naryn-kala.jpg"
+      ]
     },
     {
       "unesco_id": "1170",
