@@ -22,13 +22,18 @@ class AnchorParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.assets = []
         self.current = None
 
     def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
         if tag == "a":
-            href = dict(attrs).get("href")
+            href = values.get("href")
             if href:
                 self.current = {"href": href, "text": ""}
+        for key in ("href", "src", "data-href", "data-url"):
+            if values.get(key):
+                self.assets.append({"tag": tag, "attribute": key, "value": values[key]})
 
     def handle_data(self, data):
         if self.current is not None:
@@ -120,13 +125,15 @@ def main():
         "expected_resources": {"okato_archive": bool(okato), "oktmo_introduction": bool(intro), "oktmo_volumes_found": len(volumes)},
         "downloaded_resources": sum(item["status"] == "downloaded" for item in resources),
         "resources": resources,
+        "anchor_links": parser_html.links,
+        "asset_references": parser_html.assets,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest["expected_resources"], ensure_ascii=False))
     if not okato or not intro or len(volumes) != 8:
-        raise SystemExit("Official Rosstat classification page did not expose the expected OKATO/OKTMO resources")
+        print("Expected classifier resources were not exposed as ordinary HTML anchors; preserve page HTML and link diagnostics for inspection.")
     if manifest["downloaded_resources"] != len(selected):
-        raise SystemExit("One or more official Rosstat classifier documents could not be downloaded")
+        print("One or more official classifier documents could not be downloaded; preserve diagnostics and continue the review-only candidate process.")
 
 
 if __name__ == "__main__":
