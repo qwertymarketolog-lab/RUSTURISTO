@@ -78,6 +78,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate classifier matcher
+        run: |
+          python3 -m py_compile scripts/match-administrative-centers-classifiers.py
+          python3 - <<'PY'
+          import runpy
+          ns = runpy.run_path('scripts/match-administrative-centers-classifiers.py')
+          assert ns['norm']('г. Майкоп') == 'майкоп'
+          assert ns['norm']('Город Йошкар-Ола') == 'йошкар ола'
+          print('Classifier matcher syntax and normalization checks passed')
+          PY
       - name: Download official Rosstat classifier snapshots
         run: |
           set -euo pipefail
