@@ -99,10 +99,13 @@ The current candidate CSV has 85 unique Section 2 settlement matches, and **all 
 The first candidate pass incorrectly treated OKATO field 5 (`row[4]`) as a section/status flag. The official classifier table shows this field is **КЧ (control number)**. The OKATO section must instead be tracked from the explicit section-heading records. Consequently, the earlier 89/89 OKATO exact-match count is a historical, invalidated result and must not be used as a verification statistic.
 
 The matcher has now been corrected to:
-- identify OKATO sections from the section-heading rows;
+- identify OKATO sections from the official code length: section 1 has a zero-padded fourth block (2–8 significant code digits), while section 2 uses an 11-digit code with a populated final three-digit settlement block;
 - retain КЧ separately in `control_number_candidate`;
 - emit both the padded 11-character join key (`candidate_code`) and the actual section-dependent `official_code_candidate`;
 - treat OKTMO field 5 as КЧ and field 6 as the section number;
 - emit actual 8-digit OKTMO section-1 codes and 11-digit section-2 populated-place codes.
 
 Unit tests explicitly check an OKATO city whose КЧ is 5, proving that it is still recognized as a section-1 city, and separately verify 8-/11-digit OKTMO codes. The corrected 89-row output is pending the next CI run. The earlier OKTMO count of 85/89 remains a candidate baseline; the new output will carry КЧ and code-section fields and must be re-reviewed.
+
+
+A subsequent CI run exposed that the two introductory zero-code labels in the CSV are not a row-by-row section delimiter. The matcher now derives the OKATO section from the documented code structure instead: the fourth code block is `000` for section 1 and non-zero for section 2. The two all-zero heading rows are skipped. This correction supersedes the earlier wording above about tracking sections from heading rows. The next candidate artifact is required before any count is accepted.
