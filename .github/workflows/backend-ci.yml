@@ -157,7 +157,11 @@ jobs:
               if not match:
                   raise SystemExit(f'Cannot derive snapshot date from {filename}')
               release='-'.join(match.groups())
-              structures=[urljoin(page,href) for href in parser.hrefs if re.search(r'/structure-[^/]+\.csv
+              structures=[urljoin(page,href) for href in parser.hrefs if re.search(r'/structure-[^/]+\.csv$',href)]
+              if not structures:
+                  raise SystemExit(f'No structure CSV link found in {key} passport')
+              metadata[key]={'url':url,'filename':filename,'release':release,'structure_url':structures[0]}
+              print(f'{key.upper()} current passport resource: {url} (snapshot {release}); structure: {structures[0]}')
           Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
           PY
           for key in okato oktmo; do
