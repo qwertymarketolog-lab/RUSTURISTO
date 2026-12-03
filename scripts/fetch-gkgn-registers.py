@@ -64,11 +64,15 @@ def main():
     parser.add_argument("--regions", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--delay", type=float, default=0.2)
-    parser.add_argument("--timeout", type=int, default=20)
+    parser.add_argument("--timeout", type=int, default=8)
+    parser.add_argument("--only", default="", help="Comma-separated exact region names for a bounded probe")
     args = parser.parse_args()
 
     source = json.loads(Path(args.regions).read_text(encoding="utf-8"))
     regions = source.get("regions", source if isinstance(source, list) else [])
+    only = {item.strip() for item in args.only.split(",") if item.strip()}
+    if only:
+        regions = [item for item in regions if (item.get("name") or item.get("region_name") or "") in only]
     out = Path(args.out)
     pdf_dir = out / "pdf"
     pdf_dir.mkdir(parents=True, exist_ok=True)
