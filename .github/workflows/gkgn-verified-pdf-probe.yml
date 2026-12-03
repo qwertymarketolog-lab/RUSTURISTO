@@ -1,0 +1,40 @@
+name: Probe verified official GKGN PDF URLs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-verified-gkgn-pdfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out verification branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test GKGN PDF fetcher
+        run: python -m unittest discover -s tests -p "test_gkgn_register_fetch.py" -v
+
+      - name: Download only exact URLs in the verified registry
+        run: |
+          python -u scripts/fetch-gkgn-registers.py \
+            --regions data/catalog/review/pcgn-geonames/gkgn-pdf-probe-regions-2026-12-04.json \
+            --url-map data/catalog/review/pcgn-geonames/gkgn-pdf-probe-url-map-2026-12-04.json \
+            --out .tmp/gkgn-verified-pdf-probe \
+            --timeout 20
+
+      - name: Preserve PDF, checksum and manifest even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-official-gkgn-pdf-probe
+          path: .tmp/gkgn-verified-pdf-probe/
+          if-no-files-found: warn
+          retention-days: 90
