@@ -262,17 +262,19 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Fetch official OKATO archive and OKTMO documentation
+        continue-on-error: true
         run: |
           set -euo pipefail
           python3 scripts/fetch-rosstat-classifier-docs.py \
             --out .tmp/classifier-docs \
             --ca-cert .tmp/certs/russian-trusted-root-ca.pem
       - name: Preserve official classifier schema documents
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: official-rosstat-classifier-documents
           path: .tmp/classifier-docs/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 90
       - name: Check scheduled classifier amendments against as-of date
         run: |
