@@ -6,3 +6,11 @@ coverage/
 *.log
 .DS_Store
 data/
+
+# Keep generated administrative-center review outputs versioned.
+!data/
+data/*
+!data/catalog/
+data/catalog/*
+!data/catalog/review/
+!data/catalog/review/**
