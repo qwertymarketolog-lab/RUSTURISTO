@@ -34,91 +34,147 @@ def read_rows(path, expected_columns):
 def code_of(row):
     return "".join(part.strip().strip('"') for part in row[:4])
 
+def okato_section_rows(rows):
+    """Section comes from official zero-code headings; row[4] is КЧ, not section."""
+    section = None
+    for row in rows:
+        if len(row) < 6:
+            continue
+        if row[:4] == ["00", "000", "000", "000"]:
+            heading = norm(row[5])
+            if heading.startswith("объекты административно территориального деления"):
+                section = 1
+                continue
+            if heading.startswith("сельские населенные пункты"):
+                section = 2
+                continue
+        yield row, section
+
+
+def official_okato_code(row, section):
+    parts = [str(value).strip() for value in row[:4]]
+    if section == 1:
+        if parts[3] != "000":
+            raise ValueError("Unexpected non-zero fourth OKATO block in section 1")
+        last = 2 if parts[2] != "000" else (1 if parts[1] != "000" else 0)
+        return "".join(parts[:last + 1])
+    return "".join(parts) if section == 2 else ""
+
+
+def official_oktmo_code(row, section):
+    parts = [str(value).strip() for value in row[:4]]
+    return "".join(parts[:3]) if section == 1 else ("".join(parts) if section == 2 else "")
+
 def find_region_rows(okato_rows, region_name):
     key = norm_region(region_name)
     if not key:
         return []
-    rows = []
-    for row in okato_rows:
-        if row[4] != "1" or row[2:4] != ["000","000"]:
+    found = []
+    for row, section in okato_section_rows(okato_rows):
+        if section != 1 or len(row) < 7 or row[1:4] != ["000", "000", "000"]:
             continue
-        candidate = norm_region(row[5])
-        if candidate == key:
-            rows.append(row)
-    return rows
+        if norm_region(row[5]) == key:
+            found.append(row)
+    return found
 
 def match_okato(register, rows, release, digest):
+    sectioned = list(okato_section_rows(rows))
     output = []
     for rec in register:
         city_key = norm(rec["settlement_name"])
         region_key = norm_region(rec["region_name"])
         region_rows = find_region_rows(rows, rec["region_name"])
-        if not region_rows and norm_region(rec["region_name"]) == norm_region(rec["settlement_name"]):
-            region_rows = [row for row in rows if row[4]=="1" and row[1:4]==["000","000","000"] and city_key in norm(row[5])]
+        if not region_rows and region_key == norm_region(rec["settlement_name"]):
+            region_rows = [
+                row for row, section in sectioned
+                if section == 1 and row[1:4] == ["000", "000", "000"] and city_key in norm(row[5])
+            ]
         region_prefixes = sorted({row[0] for row in region_rows})
         center_rows = [row for row in region_rows if norm(row[6]) == city_key]
         same_federal_subject = region_key == norm_region(rec["settlement_name"])
         candidates = []
-        for row in rows:
-            if row[4] != "1":
+        for row, section in sectioned:
+            if section != 1:
                 continue
             name_key = norm(row[5])
             exact_city = name_key == city_key and row[0] in region_prefixes
-            external_federal_center = bool(center_rows and row[0] not in region_prefixes and (name_key == city_key or name_key.startswith(city_key + " ")) and row[1:4] == ["000","000","000"])
-            federal_city_subject = bool(same_federal_subject and row[0] in region_prefixes and city_key in name_key and row[1:4] == ["000","000","000"])
+            external_federal_center = bool(
+                center_rows and row[0] not in region_prefixes
+                and (name_key == city_key or name_key.startswith(city_key + " "))
+                and row[1:4] == ["000", "000", "000"]
+            )
+            federal_city_subject = bool(
+                same_federal_subject and row[0] in region_prefixes
+                and city_key in name_key and row[1:4] == ["000", "000", "000"]
+            )
             if exact_city or external_federal_center or federal_city_subject:
-                candidates.append(row)
-        status = "unique_exact_candidate" if len(candidates)==1 else ("ambiguous_exact_candidates" if candidates else "no_exact_candidate")
+                candidates.append((row, section, external_federal_center, federal_city_subject))
+        status = "unique_exact_candidate" if len(candidates) == 1 else (
+            "ambiguous_exact_candidates" if candidates else "no_exact_candidate"
+        )
         if not candidates:
-            candidates=[None]
-        for row in candidates:
+            candidates = [(None, None, False, False)]
+        for row, section, external_center, federal_subject in candidates:
             code = code_of(row) if row else ""
+            official_code = official_okato_code(row, section) if row else ""
             row_prefix = row[0] if row else ""
-            external_center = bool(row and region_prefixes and row_prefix not in region_prefixes)
-            federal_subject = bool(row and same_federal_subject and row[1:4] == ["000","000","000"])
             if external_center or federal_subject:
                 parent_code = code
+                parent_official_code = official_code
                 parent_name = row[5] if row else ""
                 parent_level = "federal city subject"
                 parent_match_status = "found" if row else ""
             else:
-                parent_row = next((r for r in region_rows if r[0]==row_prefix),None) if row else None
+                parent_row = next((item for item in region_rows if item[0] == row_prefix), None) if row else None
                 parent_code = code_of(parent_row) if parent_row else ""
+                parent_official_code = official_okato_code(parent_row, 1) if parent_row else ""
                 parent_name = parent_row[5] if parent_row else ""
-                parent_level = "subject of the Russian Federation" if parent_row else ("parent subject row not found" if row else "")
+                parent_level = "subject of the Russian Federation" if parent_row else (
+                    "parent subject row not found" if row else ""
+                )
                 parent_match_status = "found" if parent_row else ("missing" if row else "")
             output.append({
-                "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":rec["settlement_name"],
-                "classifier":"OKATO","release":release,"match_status":status,
-                "candidate_count":len(candidates),"candidate_code":code,"candidate_name":row[5] if row else "",
-                "classifier_level":"administrative-territorial record (row status=1; 11-digit code)" if row else "",
-                "region_prefix":row_prefix,
-                "region_subject_prefix":";".join(region_prefixes),
-                "region_record_match_count":len(region_rows),
-                "region_center_field_match":"yes" if center_rows else "no",
-                "center_relationship":"external_federal_city" if external_center else ("federal_city_subject" if federal_subject else ("same_subject" if row else "")),
-                "parent_code":parent_code,"parent_name":parent_name,"parent_level":parent_level,"parent_match_status":parent_match_status,
-                "structure_schema_status":"positional_layout_checked_by_column_count_only",
-                "review_note":"Current-as-of-2026-12-03 candidate only. Amendments identified for 2027-01-01 are not yet effective. The official structure CSV endpoint returned HTTP 500; field positions are inferred from the 12-column export layout and require schema confirmation before adoption." if row else "No exact city record in this snapshot; check aliases, federal-city representation and source amendments.",
-                "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-okato",
-                "classifier_sha256":digest
+                "region_slug": rec["region_slug"], "region_name": rec["region_name"],
+                "settlement_name": rec["settlement_name"], "classifier": "OKATO",
+                "release": release, "match_status": status, "candidate_count": len(candidates),
+                "candidate_code": code, "official_code_candidate": official_code,
+                "control_number_candidate": row[4] if row else "",
+                "code_section": section if section is not None else "",
+                "code_representation": "section_1_variable_length_2_to_8_digits" if row else "",
+                "candidate_name": row[5] if row else "",
+                "classifier_level": "section_1_administrative_territorial_object" if row else "",
+                "region_prefix": row_prefix, "region_subject_prefix": ";".join(region_prefixes),
+                "region_record_match_count": len(region_rows),
+                "region_center_field_match": "yes" if center_rows else "no",
+                "center_relationship": "external_federal_city" if external_center else (
+                    "federal_city_subject" if federal_subject else ("same_subject" if row else "")
+                ),
+                "parent_code": parent_code, "parent_official_code_candidate": parent_official_code,
+                "parent_name": parent_name, "parent_level": parent_level,
+                "parent_match_status": parent_match_status,
+                "structure_schema_status": "official_classifier_table_crosschecked; CSV structure endpoint HTTP500; core code/KЧ/name/section mapping verified",
+                "review_note": (
+                    "КЧ — отдельное контрольное число (поле 5), не номер раздела. Раздел 1 определён по заголовку раздела. "
+                    "candidate_code — нормализованный 11-значный ключ; official_code_candidate — фактический код переменной длины."
+                ) if row else "No exact city record in this snapshot; check aliases, federal-city representation and amendments.",
+                "classifier_source_url": "https://rosstat.gov.ru/opendata/7708234640-okato",
+                "classifier_sha256": digest
             })
     return output
 
 def match_oktmo(register, okato_candidates, rows, release, digest):
-    output=[]
-    okato_by_region=defaultdict(list)
-    for row in okato_candidates:
-        if row["candidate_code"]:
-            okato_by_region[row["region_slug"]].append(row)
+    output = []
+    okato_by_region = defaultdict(list)
+    for item in okato_candidates:
+        if item["candidate_code"]:
+            okato_by_region[item["region_slug"]].append(item)
     for rec in register:
-        city_key=norm(rec["settlement_name"])
-        okato_records=okato_by_region[rec["region_slug"]]
-        okato_prefixes=sorted({r["region_prefix"] for r in okato_records if r["region_prefix"]})
-        subject_prefixes=sorted({p for r in okato_records for p in r.get("region_subject_prefix","").split(";") if p})
-        candidates=[]
+        city_key = norm(rec["settlement_name"])
+        okato_records = okato_by_region[rec["region_slug"]]
+        okato_prefixes = sorted({item["region_prefix"] for item in okato_records if item["region_prefix"]})
+        candidates = []
         for row in rows:
-            if row[5] != "2":
+            if len(row) < 7 or row[5] != "2":
                 continue
             if norm(row[6]) != city_key:
                 continue
@@ -126,37 +182,72 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
                 continue
             candidates.append(row)
         if candidates:
-            status="unique_exact_candidate" if len(candidates)==1 else "ambiguous_exact_candidates"
-        elif any(r.get("center_relationship")=="external_federal_city" for r in okato_records):
-            status="not_applicable_external_federal_city_center"
+            status = "unique_exact_candidate" if len(candidates) == 1 else "ambiguous_exact_candidates"
+        elif any(item.get("center_relationship") == "external_federal_city" for item in okato_records):
+            status = "not_applicable_external_federal_city_center"
         elif norm_region(rec["region_name"]) == norm_region(rec["settlement_name"]):
-            status="not_applicable_federal_city_subject"
+            status = "not_applicable_federal_city_subject"
         else:
-            status="no_exact_candidate"
+            status = "no_exact_candidate"
         if not candidates and status.startswith("not_applicable_"):
-            aggregate=next((r for r in rows if r[5]=="1" and r[1:4]==["000","000","000"] and r[0] in okato_prefixes and "муниципальные образования" in norm(r[6])),None)
+            aggregate = next((
+                item for item in rows
+                if item[5] == "1" and item[1:4] == ["000", "000", "000"]
+                and item[0] in okato_prefixes and "муниципальные образования" in norm(item[6])
+            ), None)
             if aggregate:
-                candidates=[aggregate]
+                candidates = [aggregate]
         if not candidates:
-            candidates=[None]
+            candidates = [None]
         for row in candidates:
-            code=code_of(row) if row else ""
-            is_aggregate=bool(row and row[5]=="1" and status.startswith("not_applicable_"))
-            parent_code=(code if is_aggregate else (code[:8]+"000" if code else ""))
-            parent=next((r for r in rows if r[5]=="1" and code_of(r)==parent_code),None) if parent_code and not is_aggregate else None
+            code = code_of(row) if row else ""
+            section = int(row[5]) if row else None
+            is_aggregate = bool(row and section == 1 and status.startswith("not_applicable_"))
+            parent_code = code if is_aggregate else (code[:8] + "000" if code else "")
+            parent = next((
+                item for item in rows if item[5] == "1" and code_of(item) == parent_code
+            ), None) if parent_code and not is_aggregate else None
+            official_code = official_oktmo_code(row, section) if row else ""
             output.append({
-                "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":rec["settlement_name"],
-                "classifier":"OKTMO","release":release,"match_status":status,
-                "candidate_count":len(candidates),"candidate_code":code,"candidate_name":row[6] if row else "",
-                "classifier_level":("federal-city municipal-formation aggregate (section=1; not settlement-level)" if is_aggregate else "settlement record (section=2; 11-digit code)") if row else "",
-                "region_prefix":row[0] if row else "",
-                "parent_code":parent_code,"parent_name":(row[6] if is_aggregate else (parent[6] if parent else "")),
-                "parent_level":("federal-city aggregate root" if is_aggregate else ("municipal formation (section=1)" if parent else ("parent row not found in snapshot" if row else ""))),
-                "parent_match_status":("root" if is_aggregate else ("found" if parent else ("missing" if row else ""))),
-                "structure_schema_status":"positional_layout_checked_by_column_count_only",
-                "review_note":(("Section 1 aggregate code only; not a settlement-level code for the external federal-city center." if status=="not_applicable_external_federal_city_center" else "Section 1 aggregate code only; not a settlement-level code for the federal-city subject.") if is_aggregate else ("Current-as-of-2026-12-03 settlement-level candidate; section 2 code and section 1 parent found. Verify field labels before adoption." if row else ("No settlement-level code found; federal-city aggregate requires separate review." if status.startswith("not_applicable_") else "No exact settlement-level row in current snapshot; review aliases."))),
-                "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-oktmo",
-                "classifier_sha256":digest
+                "region_slug": rec["region_slug"], "region_name": rec["region_name"],
+                "settlement_name": rec["settlement_name"], "classifier": "OKTMO",
+                "release": release, "match_status": status, "candidate_count": len(candidates),
+                "candidate_code": code, "official_code_candidate": official_code,
+                "control_number_candidate": row[4] if row else "",
+                "code_section": section if section is not None else "",
+                "code_representation": (
+                    "section_1_8_digit_municipal_formation" if is_aggregate
+                    else ("section_2_11_digit_populated_place" if row else "")
+                ),
+                "candidate_name": row[6] if row else "",
+                "classifier_level": "section_1_municipal_formation_aggregate" if is_aggregate else (
+                    "section_2_populated_place" if row else ""
+                ),
+                "region_prefix": row[0] if row else "",
+                "parent_code": parent_code,
+                "parent_official_code_candidate": (
+                    official_oktmo_code(row, 1) if is_aggregate else (parent_code[:8] if parent_code else "")
+                ),
+                "parent_name": row[6] if is_aggregate else (parent[6] if parent else ""),
+                "parent_level": "federal-city aggregate root" if is_aggregate else (
+                    "municipal formation (section 1)" if parent else (
+                        "parent row not found in snapshot" if row else ""
+                    )
+                ),
+                "parent_match_status": "root" if is_aggregate else (
+                    "found" if parent else ("missing" if row else "")
+                ),
+                "structure_schema_status": "official_classifier_table_crosschecked; CSV structure endpoint HTTP500; core code/KЧ/section/name mapping verified",
+                "review_note": (
+                    "КЧ — отдельное контрольное число (поле 5), section — поле 6. Раздел 2 содержит 11-значный код населённого пункта; "
+                    "первые 8 цифр задают родительское муниципальное образование, последние 3 — населённый пункт. "
+                    "Административный центр города имеет суффикс 001."
+                ) if row and not is_aggregate else (
+                    "Section 1 aggregate code only; not a settlement-level code for this federal-city relationship."
+                    if is_aggregate else "No exact settlement-level row in the current snapshot; review aliases."
+                ),
+                "classifier_source_url": "https://rosstat.gov.ru/opendata/7708234640-oktmo",
+                "classifier_sha256": digest
             })
     return output
 
@@ -212,7 +303,7 @@ def main():
         "snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
         "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
         "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
-        "structure_schema_status":"official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only",
+        "structure_schema_status":"official classifier tables cross-checked for core code, control-number and section semantics; separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending",
         "future_amendments_effective":"2027-01-01"
     }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
