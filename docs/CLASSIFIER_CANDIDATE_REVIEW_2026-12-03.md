@@ -151,9 +151,11 @@ Breakdown:
 
 This cross-check validates the actual code and control-number values, not only exact-name matching. It does not make the four section-1 aggregates into settlement-level codes, and it does not authorize public promotion of the draft administrative-center records.
 
-### OKATO current candidate gap
+### OKATO current candidate result
 
-The current generated OKATO CSV contains 86 unique exact matches and 3 no-match rows: Nenets Autonomous Okrug, Khanty-Mansi Autonomous Okrug–Yugra and Yamalo-Nenets Autonomous Okrug. These are not accepted as missing official records: their subject rows use a non-zero second code block (e.g. `11 100`, `71 100`, `71 140`). The matcher has been updated to recognize subject rows where the third and fourth blocks are zero, including autonomous okrugs. The next CI run must regenerate the candidate file and confirm all three centers before the OKATO count is accepted.
+The corrected matcher now recognizes autonomous-okруг subject rows whose second code block is non-zero while the third and fourth blocks are zero. The latest candidate output (CI run 225) contains **89 unique exact matches, 0 ambiguous, 0 not found**, with all 89 parent subject rows found. This resolves the previous three-row gap for Nenets, Khanty-Mansi and Yamalo-Nenets autonomous okrugs.
+
+The OKATO section is derived from the official code representation: section 1 has 2–8 significant digits and a zero-padded fourth block; section 2 uses an 11-digit code. Field 5 is the separate control number (КЧ), not a section identifier. The raw OKATO archive has been downloaded and its two section DOCX files are now extracted in CI; row-by-row code/КЧ validation against those DOCX tables is being added to the classifier workflow. Until that check passes, OKATO candidates remain review-only.
 
 ### Reproducibility
 
@@ -166,3 +168,11 @@ Artifact names:
 - `administrative-centers-classifier-review`
 
 The separate Rosstat CSV structure endpoints still returned HTTP 500. Core code/КЧ/section semantics are now independently cross-checked against the official classifier tables and OKTMO introduction; non-core metadata column positions remain pending the structure CSV.
+
+### Latest candidate counts
+
+- OKATO: 89 unique exact candidates; 0 ambiguous; 0 not found; 89 parent rows found.
+- OKTMO: 85 unique settlement-level candidates; 4 explicit federal-city aggregate exceptions; 0 ambiguous; 0 not found; 85 parent rows found and 4 aggregate roots found.
+- OKTMO: all 89 candidate code + КЧ pairs match the official eight DOCX volumes (manual cross-check; the CI validator is being wired in).
+
+These are classifier candidates with traceable source evidence, not yet approval to modify the canonical administrative-center register.
