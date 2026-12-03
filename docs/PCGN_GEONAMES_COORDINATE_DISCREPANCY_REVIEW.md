@@ -78,3 +78,26 @@ Independent/reference coordinates below are compared to the PCGN point and the G
 - GeoNames itself warns that GNS coordinates are approximate and intended for finding places. GeoNames coordinate distance alone must not be treated as a quality verdict.
 
 No canonical coordinates, PCGN input, or main register were changed. The NGA Russia ZIP acquisition workflow remains blocked by the previously documented authoritative DNS issue; UNGEGN references that attribute their points to NGA GNS do not replace a reproducible archived NGA ZIP run.
+
+
+## Consolidated independent-coordinate review register
+
+A separate 83-row register is now maintained at
+`data/catalog/review/pcgn-geonames/independent-coordinate-review-83.csv`.
+
+It preserves the PCGN input coordinates and records, where already reviewed:
+- the GeoNames ID and point from the user's successful comparison output;
+- the independent/reference source and its URL;
+- the reference coordinate and its provenance;
+- the recalculated distance from that reference point to PCGN;
+- a preliminary status and reviewer note.
+
+Snapshot of this register at commit 7f34a06:
+- 83 PCGN centre rows total;
+- 14 rows have preliminary independent-source references recorded (the Saint Petersburg point appears twice because it is associated with two administrative subjects);
+- 69 rows remain pending independent-source review;
+- the eight ambiguous GeoNames matches remain unresolved and are not treated as accepted matches.
+
+The 14 populated rows are a triage record, not a final verification. In particular, UNGEGN records that cite NGA GNS are a traceable corroboration of NGA-derived points, not an independent source family. OSM/Mapcarta and Yandex references are reference points with their own feature semantics, not official administrative coordinates.
+
+No PCGN source coordinate or canonical administrative-centres register has been changed. The independent review CSV is a separate working artifact.
