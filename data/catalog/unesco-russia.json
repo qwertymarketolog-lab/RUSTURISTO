@@ -18,7 +18,10 @@
       "unesco_id": "540",
       "slug": "historic-centre-saint-petersburg",
       "region": "Санкт-Петербург",
-      "category": "attractions"
+      "category": "attractions",
+      "wikidata_item": "Q616578",
+      "name": "Исторический центр Санкт-Петербурга и связанные с ним группы памятников",
+      "description": "Исторический центр Санкт-Петербурга и связанные с ним ансамбли памятников, включённые в Список всемирного наследия ЮНЕСКО."
     },
     {
       "unesco_id": "604",
@@ -130,7 +133,16 @@
       "commons_file_hints": [
         "Derbent Citadel Naryn-Kala Khan's office.jpg",
         "Dagestan naryn-kala.jpg"
-      ]
+      ],
+      "wikidata_item": "Q64763166",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q64763166",
+      "name": "Цитадель, Старый город и крепостные сооружения Дербента",
+      "description": "Комплекс цитадели, исторической застройки и крепостных стен Дербента на западном берегу Каспийского моря.",
+      "coordinate_override": {
+        "latitude": 42.055833,
+        "longitude": 48.282778,
+        "source_url": "https://whc.unesco.org/en/list/1070/maps/"
+      }
     },
     {
       "unesco_id": "1170",
