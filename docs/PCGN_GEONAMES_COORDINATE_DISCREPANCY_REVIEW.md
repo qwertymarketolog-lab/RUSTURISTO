@@ -101,3 +101,29 @@ Snapshot of this register at commit 7f34a06:
 The 14 populated rows are a triage record, not a final verification. In particular, UNGEGN records that cite NGA GNS are a traceable corroboration of NGA-derived points, not an independent source family. OSM/Mapcarta and Yandex references are reference points with their own feature semantics, not official administrative coordinates.
 
 No PCGN source coordinate or canonical administrative-centres register has been changed. The independent review CSV is a separate working artifact.
+
+
+## Next batch: seven UNGEGN reference records (same NGA source family)
+
+The following records were located in the UNGEGN city dashboard. Each page explicitly identifies NGA GEOnet Names Server (GNS) as the coordinate source. They are therefore traceable NGA-derived references, not independent source-family validation. Distances below are recalculated from the PCGN point.
+
+| Centre | UNGEGN coordinate (lat, lon) | Distance to PCGN | Assessment |
+|---|---|---:|---|
+| Tula | 54.20544005, 37.60931935 | 2,294.5 m | The UNGEGN/GNS reference is about 2.3 km from PCGN. Requires checking the underlying GNS feature and intended city reference point. |
+| Saratov | 53.116667, 54.866667 | 626,470.0 m | Severe anomaly: this point is hundreds of kilometres from Saratov. Treat the UNGEGN record as internally suspect; do not use it as a coordinate candidate until corrected against the source record. |
+| Tver | 56.8596764, 35.8770159 | 112.2 m | Close to PCGN; same NGA GNS source family. |
+| Yaroslavl | 57.616667, 39.866667 | 758.5 m | Under 1 km from PCGN; same NGA GNS source family. |
+| Chita | 52.03171211, 113.5008667 | 5.5 m | Near-exact match to PCGN; same NGA GNS source family. |
+| Samara | 53.200065, 50.150002 | 7.2 m | Near-exact match to PCGN; same NGA GNS source family. |
+| Rostov-on-Don | 47.236389, 39.713889 | 904.2 m | Under 1 km from PCGN; same NGA GNS source family. |
+
+UNGEGN record pages:
+- Tula: https://ungegn.un.org/dashboard/cities/details?id=1690
+- Saratov: https://ungegn.un.org/dashboard/cities/details?id=1671
+- Tver: https://ungegn.un.org/dashboard/cities/details?id=1691
+- Yaroslavl: https://ungegn.un.org/dashboard/cities/details?id=1713
+- Chita: https://ungegn.un.org/dashboard/cities/details?id=1580
+- Samara: https://ungegn.un.org/dashboard/cities/details?id=1668
+- Rostov-on-Don: https://ungegn.un.org/dashboard/cities/details?id=1663
+
+The review register marks these seven rows `reference_only_same_NGA_family`. Saratov is explicitly marked anomalous. No coordinates were changed in PCGN input or the canonical register.
