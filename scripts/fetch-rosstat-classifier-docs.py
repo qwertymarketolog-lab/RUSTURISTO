@@ -23,30 +23,49 @@ class AnchorParser(HTMLParser):
         super().__init__()
         self.links = []
         self.assets = []
-        self.current = None
-        self.text_buffer = ""
+        self.current_anchor = None
+        self.div_stack = []
+        self.item_stack = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "div":
+            classes = values.get("class", "").split()
+            is_document_item = any(value.startswith("document-list__item") for value in classes)
+            self.div_stack.append(is_document_item)
+            if is_document_item:
+                self.item_stack.append({"text": "", "links": []})
         if tag == "a":
             href = values.get("href")
             if href:
-                self.current = {"href": href, "text": "", "context_before": self.text_buffer[-500:]}
+                anchor = {"href": href, "text": ""}
+                if self.item_stack:
+                    self.item_stack[-1]["links"].append(anchor)
+                else:
+                    self.links.append(anchor)
+                self.current_anchor = anchor
         for key in ("href", "src", "data-href", "data-url"):
             if values.get(key):
                 self.assets.append({"tag": tag, "attribute": key, "value": values[key]})
 
     def handle_data(self, data):
-        self.text_buffer += data
-        if self.current is not None:
-            self.current["text"] += data
+        if self.item_stack:
+            self.item_stack[-1]["text"] += data
+        if self.current_anchor is not None:
+            self.current_anchor["text"] += data
 
     def handle_endtag(self, tag):
-        if tag == "a" and self.current is not None:
-            self.current["text"] = " ".join(self.current["text"].split())
-            self.current["context_after"] = self.text_buffer[-500:]
-            self.links.append(self.current)
-            self.current = None
+        if tag == "a":
+            self.current_anchor = None
+        elif tag == "div" and self.div_stack:
+            is_document_item = self.div_stack.pop()
+            if is_document_item and self.item_stack:
+                item = self.item_stack.pop()
+                context = " ".join(item["text"].split())
+                for link in item["links"]:
+                    link["context"] = context
+                    link["text"] = " ".join(link["text"].split())
+                    self.links.append(link)
 
 
 def download(url, context, timeout=40):
@@ -68,15 +87,15 @@ def select_resources(links, page_url):
         ext = Path(urlparse(url).path).suffix.lower()
         resolved.append({**item, "url": url, "ext": ext})
     okato_candidates = [x for x in resolved if x["ext"] in {".zip", ".rar"} and
-                        ("окато" in (x["text"] + " " + x["url"] + " " + x.get("context_before", "")).casefold() or
+                        ("окато" in (x["text"] + " " + x["url"] + " " + x.get("context", "")).casefold() or
                          "administrative-territorial" in x["url"].casefold())]
     okato_zip = [x for x in okato_candidates if x["ext"] == ".zip"]
     okato = okato_zip or okato_candidates
-    intro = [x for x in resolved if "введение" in (x["text"] + " " + x["url"] + " " + x.get("context_before", "")).casefold() and
-             "октмо" in (x["text"] + " " + x["url"] + " " + x.get("context_before", "")).casefold() and x["ext"] == ".docx"]
+    intro = [x for x in resolved if "введение" in (x["text"] + " " + x["url"] + " " + x.get("context", "")).casefold() and
+             "октмо" in (x["text"] + " " + x["url"] + " " + x.get("context", "")).casefold() and x["ext"] == ".docx"]
     volumes = {}
     for item in resolved:
-        match = re.search(r"том\s*(?:№\s*)?([1-8])\b", (item["text"] + " " + item["url"] + " " + item.get("context_before", "")).casefold())
+        match = re.search(r"том\s*(?:№\s*)?([1-8])\b", (item["text"] + " " + item["url"] + " " + item.get("context", "")).casefold())
         if match and item["ext"] == ".docx":
             volumes[int(match.group(1))] = item
     return (okato[-1] if okato else None), (intro[-1] if intro else None), volumes
