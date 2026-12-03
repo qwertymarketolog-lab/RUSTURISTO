@@ -1,84 +1,84 @@
-region_slug;geonames_admin1_code;geonames_admin1_name
-republic-of-adygea;RU.01;Adygeya Republic
-altai-republic;RU.03;Altai
-respublika-bashkortostan;RU.08;Bashkortostan Republic
-republic-of-buryatia;RU.11;Buryatiya Republic
-republic-of-dagestan;RU.17;Dagestan
-respublika-ingushetiya;RU.19;Ingushetiya Republic
-kabardino-balkarskaya-respublika;RU.22;Kabardino-Balkariya Republic
-respublika-kalmykiya;RU.24;Kalmykiya Republic
-karachaevo-cherkesskaya-respublika;RU.27;Karachayevo-Cherkesiya Republic
-republic-of-karelia;RU.28;Karelia
-komi-republic;RU.34;Komi
-respublika-mariy-el;RU.45;Mariy-El Republic
-respublika-mordoviya;RU.46;Mordoviya Republic
-sakha-republic;RU.63;Sakha
-respublika-severnaya-osetiya-alaniya;RU.68;North Ossetia–Alania
-republic-of-tatarstan;RU.73;Tatarstan Republic
-republic-of-tuva;RU.79;Republic of Tyva
-udmurtskaya-respublika;RU.80;Udmurtiya Republic
-respublika-khakasiya;RU.31;Khakasiya Republic
-chechenskaya-respublika;RU.12;Chechnya
-chuvashskaya-respublika-chuvashiya;RU.16;Chuvash Republic
-altayskiy-kray;RU.04;Altai Krai
-zabaykalskiy-kray;RU.93;Zabaykalskiy (Transbaikal) Kray
-kamchatka-krai;RU.92;Kamchatka
-krasnodar-krai;RU.38;Krasnodar Krai
-krasnoyarsk-krai;RU.91;Krasnoyarsk Krai
-permskiy-kray;RU.90;Perm Krai
-primorsky-krai;RU.59;Primorye
-stavropolskiy-kray;RU.70;Stavropol Kray
-khabarovskiy-kray;RU.30;Khabarovsk
-amurskaya-oblast;RU.05;Amur Oblast
-arkhangelsk-oblast;RU.06;Arkhangelskaya
-astrakhanskaya-oblast;RU.07;Astrakhan Oblast
-belgorodskaya-oblast;RU.09;Belgorod Oblast
-bryanskaya-oblast;RU.10;Bryansk Oblast
-vladimir-oblast;RU.83;Vladimir Oblast
-volgogradskaya-oblast;RU.84;Volgograd Oblast
-vologda-oblast;RU.85;Vologda Oblast
-voronezhskaya-oblast;RU.86;Voronezh Oblast
-ivanovskaya-oblast;RU.21;Ivanovo Oblast
-irkutsk-oblast;RU.20;Irkutsk Oblast
-kaliningrad-oblast;RU.23;Kaliningrad Oblast
-kaluzhskaya-oblast;RU.25;Kaluga Oblast
-kemerovskaya-oblast-kuzbass;RU.29;Kuzbass
-kirovskaya-oblast;RU.33;Kirov Oblast
-kostromskaya-oblast;RU.37;Kostroma Oblast
-kurganskaya-oblast;RU.40;Kurgan Oblast
-kurskaya-oblast;RU.41;Kursk Oblast
-leningradskaya-oblast;RU.42;Leningradskaya Oblast'
-lipetskaya-oblast;RU.43;Lipetsk Oblast
-magadanskaya-oblast;RU.44;Magadan Oblast
-moscow-oblast;RU.47;Moscow Oblast
-murmanskaya-oblast;RU.49;Murmansk
-nizhegorodskaya-oblast;RU.51;Nizhny Novgorod Oblast
-novgorod-oblast;RU.52;Novgorod Oblast
-novosibirskaya-oblast;RU.53;Novosibirsk Oblast
-omskaya-oblast;RU.54;Omsk Oblast
-orenburgskaya-oblast;RU.55;Orenburg Oblast
-orlovskaya-oblast;RU.56;Oryol oblast
-penzenskaya-oblast;RU.57;Penza Oblast
-pskovskaya-oblast;RU.60;Pskov Oblast
-rostovskaya-oblast;RU.61;Rostov
-ryazanskaya-oblast;RU.62;Ryazan Oblast
-samarskaya-oblast;RU.65;Samara Oblast
-saratovskaya-oblast;RU.67;Saratov Oblast
-sakhalinskaya-oblast;RU.64;Sakhalin Oblast
-sverdlovskaya-oblast;RU.71;Sverdlovsk Oblast
-smolenskaya-oblast;RU.69;Smolensk Oblast
-tambovskaya-oblast;RU.72;Tambov Oblast
-tverskaya-oblast;RU.77;Tver Oblast
-tomskaya-oblast;RU.75;Tomsk Oblast
-tulskaya-oblast;RU.76;Tula Oblast
-tyumenskaya-oblast;RU.78;Tyumen Oblast
-ulyanovskaya-oblast;RU.81;Ulyanovsk
-chelyabinskaya-oblast;RU.13;Chelyabinsk
-yaroslavl-oblast;RU.88;Yaroslavl Oblast
-moscow;RU.48;Moscow
-saint-petersburg;RU.66;St. Petersburg
-evreyskaya-avtonomnaya-oblast;RU.89;Jewish Autonomous Oblast
-nenetskiy-avtonomnyy-okrug;RU.50;Nenets
-khanty-mansiyskiy-avtonomnyy-okrug-yugra;RU.32;Khanty-Mansia
-chukotka-autonomous-okrug;RU.15;Chukotka
-yamalo-nenetskiy-avtonomnyy-okrug;RU.87;Yamalo-Nenets
+region_slug;geonames_admin1_code;geonames_admin1_name;region_admin1_code;region_admin1_name;seat_admin1_relationship
+republic-of-adygea;RU.01;Adygeya Republic;RU.01;Adygeya Republic;same_administrative_division
+altai-republic;RU.03;Altai;RU.03;Altai;same_administrative_division
+respublika-bashkortostan;RU.08;Bashkortostan Republic;RU.08;Bashkortostan Republic;same_administrative_division
+republic-of-buryatia;RU.11;Buryatiya Republic;RU.11;Buryatiya Republic;same_administrative_division
+republic-of-dagestan;RU.17;Dagestan;RU.17;Dagestan;same_administrative_division
+respublika-ingushetiya;RU.19;Ingushetiya Republic;RU.19;Ingushetiya Republic;same_administrative_division
+kabardino-balkarskaya-respublika;RU.22;Kabardino-Balkariya Republic;RU.22;Kabardino-Balkariya Republic;same_administrative_division
+respublika-kalmykiya;RU.24;Kalmykiya Republic;RU.24;Kalmykiya Republic;same_administrative_division
+karachaevo-cherkesskaya-respublika;RU.27;Karachayevo-Cherkesiya Republic;RU.27;Karachayevo-Cherkesiya Republic;same_administrative_division
+republic-of-karelia;RU.28;Karelia;RU.28;Karelia;same_administrative_division
+komi-republic;RU.34;Komi;RU.34;Komi;same_administrative_division
+respublika-mariy-el;RU.45;Mariy-El Republic;RU.45;Mariy-El Republic;same_administrative_division
+respublika-mordoviya;RU.46;Mordoviya Republic;RU.46;Mordoviya Republic;same_administrative_division
+sakha-republic;RU.63;Sakha;RU.63;Sakha;same_administrative_division
+respublika-severnaya-osetiya-alaniya;RU.68;North Ossetia–Alania;RU.68;North Ossetia–Alania;same_administrative_division
+republic-of-tatarstan;RU.73;Tatarstan Republic;RU.73;Tatarstan Republic;same_administrative_division
+republic-of-tuva;RU.79;Republic of Tyva;RU.79;Republic of Tyva;same_administrative_division
+udmurtskaya-respublika;RU.80;Udmurtiya Republic;RU.80;Udmurtiya Republic;same_administrative_division
+respublika-khakasiya;RU.31;Khakasiya Republic;RU.31;Khakasiya Republic;same_administrative_division
+chechenskaya-respublika;RU.12;Chechnya;RU.12;Chechnya;same_administrative_division
+chuvashskaya-respublika-chuvashiya;RU.16;Chuvash Republic;RU.16;Chuvash Republic;same_administrative_division
+altayskiy-kray;RU.04;Altai Krai;RU.04;Altai Krai;same_administrative_division
+zabaykalskiy-kray;RU.93;Zabaykalskiy (Transbaikal) Kray;RU.93;Zabaykalskiy (Transbaikal) Kray;same_administrative_division
+kamchatka-krai;RU.92;Kamchatka;RU.92;Kamchatka;same_administrative_division
+krasnodar-krai;RU.38;Krasnodar Krai;RU.38;Krasnodar Krai;same_administrative_division
+krasnoyarsk-krai;RU.91;Krasnoyarsk Krai;RU.91;Krasnoyarsk Krai;same_administrative_division
+permskiy-kray;RU.90;Perm Krai;RU.90;Perm Krai;same_administrative_division
+primorsky-krai;RU.59;Primorye;RU.59;Primorye;same_administrative_division
+stavropolskiy-kray;RU.70;Stavropol Kray;RU.70;Stavropol Kray;same_administrative_division
+khabarovskiy-kray;RU.30;Khabarovsk;RU.30;Khabarovsk;same_administrative_division
+amurskaya-oblast;RU.05;Amur Oblast;RU.05;Amur Oblast;same_administrative_division
+arkhangelsk-oblast;RU.06;Arkhangelskaya;RU.06;Arkhangelskaya;same_administrative_division
+astrakhanskaya-oblast;RU.07;Astrakhan Oblast;RU.07;Astrakhan Oblast;same_administrative_division
+belgorodskaya-oblast;RU.09;Belgorod Oblast;RU.09;Belgorod Oblast;same_administrative_division
+bryanskaya-oblast;RU.10;Bryansk Oblast;RU.10;Bryansk Oblast;same_administrative_division
+vladimir-oblast;RU.83;Vladimir Oblast;RU.83;Vladimir Oblast;same_administrative_division
+volgogradskaya-oblast;RU.84;Volgograd Oblast;RU.84;Volgograd Oblast;same_administrative_division
+vologda-oblast;RU.85;Vologda Oblast;RU.85;Vologda Oblast;same_administrative_division
+voronezhskaya-oblast;RU.86;Voronezh Oblast;RU.86;Voronezh Oblast;same_administrative_division
+ivanovskaya-oblast;RU.21;Ivanovo Oblast;RU.21;Ivanovo Oblast;same_administrative_division
+irkutsk-oblast;RU.20;Irkutsk Oblast;RU.20;Irkutsk Oblast;same_administrative_division
+kaliningrad-oblast;RU.23;Kaliningrad Oblast;RU.23;Kaliningrad Oblast;same_administrative_division
+kaluzhskaya-oblast;RU.25;Kaluga Oblast;RU.25;Kaluga Oblast;same_administrative_division
+kemerovskaya-oblast-kuzbass;RU.29;Kuzbass;RU.29;Kuzbass;same_administrative_division
+kirovskaya-oblast;RU.33;Kirov Oblast;RU.33;Kirov Oblast;same_administrative_division
+kostromskaya-oblast;RU.37;Kostroma Oblast;RU.37;Kostroma Oblast;same_administrative_division
+kurganskaya-oblast;RU.40;Kurgan Oblast;RU.40;Kurgan Oblast;same_administrative_division
+kurskaya-oblast;RU.41;Kursk Oblast;RU.41;Kursk Oblast;same_administrative_division
+leningradskaya-oblast;RU.42;Leningradskaya Oblast';RU.42;Leningradskaya Oblast';administrative_seat_in_separate_federal_city
+lipetskaya-oblast;RU.43;Lipetsk Oblast;RU.43;Lipetsk Oblast;same_administrative_division
+magadanskaya-oblast;RU.44;Magadan Oblast;RU.44;Magadan Oblast;same_administrative_division
+moscow-oblast;RU.47;Moscow Oblast;RU.47;Moscow Oblast;administrative_seat_in_separate_federal_city
+murmanskaya-oblast;RU.49;Murmansk;RU.49;Murmansk;same_administrative_division
+nizhegorodskaya-oblast;RU.51;Nizhny Novgorod Oblast;RU.51;Nizhny Novgorod Oblast;same_administrative_division
+novgorod-oblast;RU.52;Novgorod Oblast;RU.52;Novgorod Oblast;same_administrative_division
+novosibirskaya-oblast;RU.53;Novosibirsk Oblast;RU.53;Novosibirsk Oblast;same_administrative_division
+omskaya-oblast;RU.54;Omsk Oblast;RU.54;Omsk Oblast;same_administrative_division
+orenburgskaya-oblast;RU.55;Orenburg Oblast;RU.55;Orenburg Oblast;same_administrative_division
+orlovskaya-oblast;RU.56;Oryol oblast;RU.56;Oryol oblast;same_administrative_division
+penzenskaya-oblast;RU.57;Penza Oblast;RU.57;Penza Oblast;same_administrative_division
+pskovskaya-oblast;RU.60;Pskov Oblast;RU.60;Pskov Oblast;same_administrative_division
+rostovskaya-oblast;RU.61;Rostov;RU.61;Rostov;same_administrative_division
+ryazanskaya-oblast;RU.62;Ryazan Oblast;RU.62;Ryazan Oblast;same_administrative_division
+samarskaya-oblast;RU.65;Samara Oblast;RU.65;Samara Oblast;same_administrative_division
+saratovskaya-oblast;RU.67;Saratov Oblast;RU.67;Saratov Oblast;same_administrative_division
+sakhalinskaya-oblast;RU.64;Sakhalin Oblast;RU.64;Sakhalin Oblast;same_administrative_division
+sverdlovskaya-oblast;RU.71;Sverdlovsk Oblast;RU.71;Sverdlovsk Oblast;same_administrative_division
+smolenskaya-oblast;RU.69;Smolensk Oblast;RU.69;Smolensk Oblast;same_administrative_division
+tambovskaya-oblast;RU.72;Tambov Oblast;RU.72;Tambov Oblast;same_administrative_division
+tverskaya-oblast;RU.77;Tver Oblast;RU.77;Tver Oblast;same_administrative_division
+tomskaya-oblast;RU.75;Tomsk Oblast;RU.75;Tomsk Oblast;same_administrative_division
+tulskaya-oblast;RU.76;Tula Oblast;RU.76;Tula Oblast;same_administrative_division
+tyumenskaya-oblast;RU.78;Tyumen Oblast;RU.78;Tyumen Oblast;same_administrative_division
+ulyanovskaya-oblast;RU.81;Ulyanovsk;RU.81;Ulyanovsk;same_administrative_division
+chelyabinskaya-oblast;RU.13;Chelyabinsk;RU.13;Chelyabinsk;same_administrative_division
+yaroslavl-oblast;RU.88;Yaroslavl Oblast;RU.88;Yaroslavl Oblast;same_administrative_division
+moscow;RU.48;Moscow;RU.48;Moscow;same_administrative_division
+saint-petersburg;RU.66;St. Petersburg;RU.66;St. Petersburg;same_administrative_division
+evreyskaya-avtonomnaya-oblast;RU.89;Jewish Autonomous Oblast;RU.89;Jewish Autonomous Oblast;same_administrative_division
+nenetskiy-avtonomnyy-okrug;RU.50;Nenets;RU.50;Nenets;same_administrative_division
+khanty-mansiyskiy-avtonomnyy-okrug-yugra;RU.32;Khanty-Mansia;RU.32;Khanty-Mansia;same_administrative_division
+chukotka-autonomous-okrug;RU.15;Chukotka;RU.15;Chukotka;same_administrative_division
+yamalo-nenetskiy-avtonomnyy-okrug;RU.87;Yamalo-Nenets;RU.87;Yamalo-Nenets;same_administrative_division
