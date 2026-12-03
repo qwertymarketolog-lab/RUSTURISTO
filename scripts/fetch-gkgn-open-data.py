@@ -49,8 +49,8 @@ def select_resources(links, page_url):
         path = urlparse(url).path.lower()
         if any(token in path for token in ("data-", "structure-", "data.csv", "structure.csv")):
             resolved.append({**link, "url": url})
-    data = [x for x in resolved if "data" in urlparse(x["url"]).path.lower() and "structure" not in urlparse(x["url"]).path.lower()]
-    structure = [x for x in resolved if "structure" in urlparse(x["url"]).path.lower()]
+    data = [x for x in resolved if Path(urlparse(x["url"]).path).name.lower().startswith("data-") or Path(urlparse(x["url"]).path).name.lower() == "data.csv"]
+    structure = [x for x in resolved if Path(urlparse(x["url"]).path).name.lower().startswith("structure-") or Path(urlparse(x["url"]).path).name.lower() == "structure.csv"]
     return data, structure
 
 
