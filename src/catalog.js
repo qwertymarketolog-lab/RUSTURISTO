@@ -19,7 +19,7 @@ function createCatalogRouter(pool) {
 
   router.get("/regions", async (_req, res, next) => {
     try {
-      const result = await pool.query("SELECT r.id, r.slug, r.name, r.parent_id, r.description, COALESCE((SELECT json_agg(json_build_object('name', rs.source_name, 'url', rs.source_url, 'checked_at', rs.checked_at) ORDER BY rs.checked_at DESC) FROM region_sources rs WHERE rs.region_id = r.id), '[]'::json) AS sources FROM regions r ORDER BY r.name ASC");
+      const result = await pool.query("SELECT r.id, r.slug, r.name, r.parent_id, r.description, r.region_type, r.administrative_basis, r.international_status, r.status_note, r.data_checked_at, COALESCE((SELECT json_agg(json_build_object('name', rs.source_name, 'url', rs.source_url, 'checked_at', rs.checked_at) ORDER BY rs.checked_at DESC) FROM region_sources rs WHERE rs.region_id = r.id), '[]'::json) AS sources FROM regions r ORDER BY r.name ASC");
       res.json({ data: result.rows });
     } catch (error) { next(error); }
   });
