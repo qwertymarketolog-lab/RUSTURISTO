@@ -11,6 +11,11 @@ class NgaPcgnComparisonTests(unittest.TestCase):
     def test_distance_zero(self):
         self.assertEqual(m.haversine_m(55,37,55,37),0)
 
+    def test_romanization_normalization(self):
+        self.assertEqual(m.norm("Nal’chik"),"nalchik")
+        self.assertEqual(m.norm("Orël"),"orel")
+        self.assertEqual(m.norm("Nar’yan-Mar"),"naryan mar")
+
     def test_discover_russia_zip_and_dataset_date(self):
         page='<table><tr><td>Russia</td><td>RUS</td><td>896041</td><td>2026-09-24</td><td><a href="/files/RUS.zip">RUS</a></td></tr></table>'
         url, changed=m.discover_russia_zip(page)
