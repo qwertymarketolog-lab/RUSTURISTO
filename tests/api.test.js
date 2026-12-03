@@ -64,6 +64,9 @@ test("administrative center reference maps one record to each of 89 regions",()=
  assert.equal(new Set(dataset.records.map(r=>r.region_slug)).size,89);
  assert.equal(dataset.records.filter(r=>r.territorial_status==="disputed").length,6);
  assert.ok(dataset.records.every(r=>r.role==="administrative_center"&&r.name));
+ const regions=loadRegionDataset().regions;
+ const names=new Map(regions.map(r=>[r.slug,r.name]));
+ assert.ok(dataset.records.every(r=>names.get(r.region_slug)===r.region_name));
 });
 test("settlement list exposes only verified published records",async()=>{
  const pool=makePool(async()=>({rows:[],rowCount:0}));
