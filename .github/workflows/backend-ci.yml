@@ -53,10 +53,12 @@ jobs:
           center_links=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlement_regions")
           disputed_centers=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlements WHERE territorial_status='disputed'")
           source_links=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlement_sources")
-          regional_drafts=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%') AND verification_status='pending' AND publication_status='draft'")
-          regional_public=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%') AND (verification_status='verified' OR publication_status='published')")
-          test "$regional_drafts" = "25"
+          regional_drafts=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%' OR external_id LIKE 'kivach:%' OR external_id LIKE 'toratau:%' OR external_id LIKE 'shulgan-tash:%') AND verification_status='pending' AND publication_status='draft'")
+          regional_public=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%' OR external_id LIKE 'kazan-kremlin:%' OR external_id LIKE 'peterhof:%' OR external_id LIKE 'kivach:%' OR external_id LIKE 'toratau:%' OR external_id LIKE 'shulgan-tash:%') AND (verification_status='verified' OR publication_status='published')")
+          test "$regional_drafts" = "34"
           test "$regional_public" = "0"
+          regional_media=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM place_media pm JOIN places p ON p.id=pm.place_id WHERE p.external_id LIKE 'kivach:%' OR p.external_id LIKE 'toratau:%'")
+          test "$regional_media" = "2"
           test "$place_count" -gt 0
           test "$image_count" -gt 0
           test "$region_count" = "89"
@@ -67,7 +69,7 @@ jobs:
           test "$center_links" = "89"
           test "$disputed_centers" = "6"
           test "$source_links" -gt 0
-          echo "Published UNESCO places: $place_count; licensed photos: $image_count; regional attraction drafts: $regional_drafts (expected 25; public/verified: $regional_public); classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
+          echo "Published UNESCO places: $place_count; licensed photos: $image_count; regional attraction drafts: $regional_drafts (expected 34; public/verified: $regional_public); new licensed regional photos: $regional_media; classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
       - name: Verify catalog migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
