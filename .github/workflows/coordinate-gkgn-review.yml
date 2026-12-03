@@ -1,0 +1,117 @@
+name: Independent coordinate review — official GKGN references
+
+on:
+  push:
+    branches:
+      - data/administrative-centers-verification-2026-12-03
+    paths:
+      - ".github/workflows/coordinate-gkgn-review.yml"
+      - "scripts/fetch-gkgn-registers.py"
+      - "tests/test_gkgn_register_fetch.py"
+      - "data/catalog/regions-russia.json"
+      - "data/catalog/review/pcgn-administrative-centers-83.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-official-coordinate-references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out verification branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test GKGN fetcher
+        run: python -m unittest discover -s tests -p "test_gkgn_register_fetch.py" -v
+
+      - name: Build exact 83-centre region request list
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/coordinate-review
+          python - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+
+          with Path("data/catalog/review/pcgn-administrative-centers-83.csv").open(encoding="utf-8-sig", newline="") as handle:
+              centres = list(csv.DictReader(handle, delimiter=";"))
+          source = json.loads(Path("data/catalog/regions-russia.json").read_text(encoding="utf-8"))
+          regions = source["regions"]
+          by_slug = {item["slug"]: item for item in regions}
+          slugs = [row["region_slug"] for row in centres]
+          assert len(centres) == 83, f"Expected 83 centre rows, got {len(centres)}"
+          assert len(set(slugs)) == 83, "Duplicate region slugs in PCGN centre input"
+          missing = sorted(set(slugs) - set(by_slug))
+          assert not missing, f"PCGN regions missing from regional directory: {missing}"
+          selected = [by_slug[slug] for slug in slugs]
+          Path(".tmp/coordinate-review/regions-pcgn-83.json").write_text(
+              json.dumps({"regions": selected}, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Prepared {len(selected)} unique regions for {len(centres)} PCGN centres")
+          PY
+
+      - name: Obtain and pin official Russian Trusted Root CA
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/certs
+          if ! curl --fail --location --retry 2 --retry-delay 2 https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt --output .tmp/certs/russian-trusted-root-ca.pem; then
+            rm -f .tmp/certs/russian-trusted-root-ca.pem
+            curl --fail --location --retry 2 --retry-delay 2 http://nuc-cdp.digital.gov.ru/cdp/rootca_ssl_rsa2022.crt --output .tmp/certs/russian-trusted-root-ca.pem
+          fi
+          test -s .tmp/certs/russian-trusted-root-ca.pem
+          if ! openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout >/dev/null 2>&1; then
+            openssl x509 -inform DER -in .tmp/certs/russian-trusted-root-ca.pem -out .tmp/certs/root-converted.pem
+            mv .tmp/certs/root-converted.pem .tmp/certs/russian-trusted-root-ca.pem
+          fi
+          actual=$(openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          expected=d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31
+          test "$actual" = "$expected"
+          echo "Pinned official Russian Trusted Root CA verified: $actual"
+
+      - name: Fetch official GKGN regional registers for all 83 centres
+        run: |
+          set -euo pipefail
+          python scripts/fetch-gkgn-registers.py \
+            --regions .tmp/coordinate-review/regions-pcgn-83.json \
+            --out .tmp/gkgn-83-centres \
+            --delay 0.2 \
+            --timeout 8 \
+            --ca-cert .tmp/certs/russian-trusted-root-ca.pem
+
+      - name: Summarize coverage without promoting coordinates
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path(".tmp/gkgn-83-centres/manifest.json")
+          if not path.exists():
+              print("GKGN manifest was not produced")
+              raise SystemExit(0)
+          manifest = json.loads(path.read_text(encoding="utf-8"))
+          print(json.dumps({
+              "requested_regions": manifest["requested_regions"],
+              "downloaded_regions": manifest["downloaded_regions"],
+              "not_found_regions": manifest["not_found_regions"],
+              "checked_at": manifest["checked_at"],
+          }, ensure_ascii=False, indent=2))
+          print("All retrieved coordinates remain reference-only pending point-concept review.")
+          PY
+
+      - name: Preserve official GKGN PDFs and retrieval manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-gkgn-coordinate-references-83-centres
+          path: .tmp/gkgn-83-centres/
+          if-no-files-found: warn
+          retention-days: 90
