@@ -26,6 +26,25 @@ class ClassifierCodeStructureTests(unittest.TestCase):
         self.assertEqual(ufa[0][4], "5")  # КЧ is separate from section.
         self.assertEqual(MODULE.official_okato_code(rural[0], rural[1]), "80230884001")
 
+    def test_match_okato_uses_section_heading_and_keeps_control_number_separate(self):
+        rows = [
+            ["00", "000", "000", "000", "1", "Объекты административно-территориального деления,^ кроме сельских населенных пунктов", "", "", "000", "0", "31.12.1996", "31.12.1996"],
+            ["80", "000", "000", "000", "3", "Республика Башкортостан", "г Уфа", "", "000", "0", "31.12.1996", "31.12.1996"],
+            ["80", "401", "000", "000", "5", "Уфа", "", "", "000", "0", "31.12.1996", "31.12.1996"],
+            ["00", "000", "000", "000", "2", "Сельские населенные пункты", "", "", "000", "0", "31.12.1996", "31.12.1996"],
+        ]
+        register = [{
+            "region_slug": "bashkortostan",
+            "region_name": "Республика Башкортостан",
+            "settlement_name": "Уфа"
+        }]
+        result = MODULE.match_okato(register, rows, "2026-11-01", "sha")[0]
+        self.assertEqual(result["match_status"], "unique_exact_candidate")
+        self.assertEqual(result["candidate_code"], "80401000000")
+        self.assertEqual(result["official_code_candidate"], "80401")
+        self.assertEqual(result["control_number_candidate"], "5")
+        self.assertEqual(result["code_section"], 1)
+
     def test_oktmo_section_one_and_two_have_different_official_code_lengths(self):
         municipality = ["80", "701", "000", "000", "1", "1", "город Уфа", "г Уфа", "", "000", "0", "14.06.2013", "01.01.2014"]
         settlement = ["80", "701", "000", "001", "2", "2", "г Уфа", "", "", "000", "0", "14.06.2013", "01.01.2014"]
