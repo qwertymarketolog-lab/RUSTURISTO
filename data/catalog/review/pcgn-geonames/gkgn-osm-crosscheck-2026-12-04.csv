@@ -8,3 +8,4 @@ region_name;settlement_name;gkgn_record_number;gkgn_latitude;gkgn_longitude;osm_
 Тульская область;Тула;0391473;54.183333;37.601667;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
 Самарская область;Самара;0012560;53.228333;50.216667;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
 Краснодарский край;Краснодар;0011922;45.043333;38.978333;;;;;;no_osm_node_id_in_current_register;No explicit OSM node ID in the 63-node evidence batch.
+Курская область;Курск;0010271;51.725;36.188333;27090043;51.7309249;36.1923123;714;783.0;three_source_cluster;GKGN and OSM are within about 714 m; PCGN and OSM are within about 783 m; GeoNames is about 334 m from GKGN.
