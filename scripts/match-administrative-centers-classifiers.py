@@ -98,13 +98,13 @@ def write_csv(path, rows):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--register",required=True); p.add_argument("--okato",required=True); p.add_argument("--oktmo",required=True)
-    p.add_argument("--out",required=True); p.add_argument("--manifest",required=True); p.add_argument("--historical",action="store_true",help="Label candidates as historical baseline only")
+    p.add_argument("--out",required=True); p.add_argument("--manifest",required=True); p.add_argument("--okato-release",required=True); p.add_argument("--oktmo-release",required=True); p.add_argument("--historical",action="store_true",help="Label candidates as historical baseline only")
     a=p.parse_args()
     with open(a.register,encoding="utf-8-sig",newline="") as f:
         register=list(csv.DictReader(f,delimiter=";"))
     if len(register)!=89: raise SystemExit(f"Expected 89 register rows, got {len(register)}")
-    okato,meta_a=match(register,a.okato,"OKATO","2026-08-01","https://rosstat.gov.ru/opendata/7708234640-okato")
-    oktmo,meta_m=match(register,a.oktmo,"OKTMO","2026-10-01","https://rosstat.gov.ru/opendata/7708234640-oktmo")
+    okato,meta_a=match(register,a.okato,"OKATO",a.okato_release,"https://rosstat.gov.ru/opendata/7708234640-okato")
+    oktmo,meta_m=match(register,a.oktmo,"OKTMO",a.oktmo_release,"https://rosstat.gov.ru/opendata/7708234640-oktmo")
     if a.historical:
         for row in okato + oktmo:
             row["match_status"] = "historical_" + row["match_status"]
@@ -123,7 +123,7 @@ def main():
                        "ambiguous":sum(v["status"]=="ambiguous_exact_candidates" for v in by.values()),
                        "not_found":sum(v["status"]=="no_exact_candidate" for v in by.values()),
                        "regions":len(by)}
-    manifest={"warning":"Historical candidate matches only; snapshots predate later official amendments. No codes copied into source register and no records verified.","snapshot_status":"historical_baseline" if a.historical else "unconfirmed",
+    manifest={"warning":"Historical candidate matches only; snapshots predate later official amendments. No codes copied into source register and no records verified.","snapshot_status":"historical_baseline" if a.historical else "unconfirmed","snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
               "register_rows":len(register),"classifier_files":{"OKATO":meta_a,"OKTMO":meta_m},"summary":summary}
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
