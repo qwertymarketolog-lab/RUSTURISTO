@@ -23,7 +23,7 @@
   ],
   "regions": [
     {
-      "slug": "respublika-adygeya-adygeya",
+      "slug": "republic-of-adygea",
       "name": "Республика Адыгея (Адыгея)",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -31,7 +31,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-altay",
+      "slug": "altai-republic",
       "name": "Республика Алтай",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -47,7 +47,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-buryatiya",
+      "slug": "republic-of-buryatia",
       "name": "Республика Бурятия",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -55,7 +55,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-dagestan",
+      "slug": "republic-of-dagestan",
       "name": "Республика Дагестан",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -103,7 +103,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-kareliya",
+      "slug": "republic-of-karelia",
       "name": "Республика Карелия",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -111,7 +111,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-komi",
+      "slug": "komi-republic",
       "name": "Республика Коми",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -151,7 +151,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-sakha-yakutiya",
+      "slug": "sakha-republic",
       "name": "Республика Саха (Якутия)",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -167,7 +167,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-tatarstan-tatarstan",
+      "slug": "republic-of-tatarstan",
       "name": "Республика Татарстан (Татарстан)",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -175,7 +175,7 @@
       "status_note": null
     },
     {
-      "slug": "respublika-tyva",
+      "slug": "republic-of-tuva",
       "name": "Республика Тыва",
       "region_type": "republic",
       "administrative_basis": "constitution_rf_article_65",
@@ -231,7 +231,7 @@
       "status_note": null
     },
     {
-      "slug": "kamchatskiy-kray",
+      "slug": "kamchatka-krai",
       "name": "Камчатский край",
       "region_type": "krai",
       "administrative_basis": "constitution_rf_article_65",
@@ -239,7 +239,7 @@
       "status_note": null
     },
     {
-      "slug": "krasnodarskiy-kray",
+      "slug": "krasnodar-krai",
       "name": "Краснодарский край",
       "region_type": "krai",
       "administrative_basis": "constitution_rf_article_65",
@@ -247,7 +247,7 @@
       "status_note": null
     },
     {
-      "slug": "krasnoyarskiy-kray",
+      "slug": "krasnoyarsk-krai",
       "name": "Красноярский край",
       "region_type": "krai",
       "administrative_basis": "constitution_rf_article_65",
@@ -263,7 +263,7 @@
       "status_note": null
     },
     {
-      "slug": "primorskiy-kray",
+      "slug": "primorsky-krai",
       "name": "Приморский край",
       "region_type": "krai",
       "administrative_basis": "constitution_rf_article_65",
@@ -295,7 +295,7 @@
       "status_note": null
     },
     {
-      "slug": "arkhangelskaya-oblast",
+      "slug": "arkhangelsk-oblast",
       "name": "Архангельская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -327,7 +327,7 @@
       "status_note": null
     },
     {
-      "slug": "vladimirskaya-oblast",
+      "slug": "vladimir-oblast",
       "name": "Владимирская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -343,7 +343,7 @@
       "status_note": null
     },
     {
-      "slug": "vologodskaya-oblast",
+      "slug": "vologda-oblast",
       "name": "Вологодская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -375,7 +375,7 @@
       "status_note": null
     },
     {
-      "slug": "irkutskaya-oblast",
+      "slug": "irkutsk-oblast",
       "name": "Иркутская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -383,7 +383,7 @@
       "status_note": null
     },
     {
-      "slug": "kaliningradskaya-oblast",
+      "slug": "kaliningrad-oblast",
       "name": "Калининградская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -463,7 +463,7 @@
       "status_note": null
     },
     {
-      "slug": "moskovskaya-oblast",
+      "slug": "moscow-oblast",
       "name": "Московская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -487,7 +487,7 @@
       "status_note": null
     },
     {
-      "slug": "novgorodskaya-oblast",
+      "slug": "novgorod-oblast",
       "name": "Новгородская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -663,7 +663,7 @@
       "status_note": null
     },
     {
-      "slug": "yaroslavskaya-oblast",
+      "slug": "yaroslavl-oblast",
       "name": "Ярославская область",
       "region_type": "oblast",
       "administrative_basis": "constitution_rf_article_65",
@@ -671,7 +671,7 @@
       "status_note": null
     },
     {
-      "slug": "moskva",
+      "slug": "moscow",
       "name": "Москва",
       "region_type": "federal_city",
       "administrative_basis": "constitution_rf_article_65",
@@ -679,7 +679,7 @@
       "status_note": null
     },
     {
-      "slug": "sankt-peterburg",
+      "slug": "saint-petersburg",
       "name": "Санкт-Петербург",
       "region_type": "federal_city",
       "administrative_basis": "constitution_rf_article_65",
@@ -719,7 +719,7 @@
       "status_note": null
     },
     {
-      "slug": "chukotskiy-avtonomnyy-okrug",
+      "slug": "chukotka-autonomous-okrug",
       "name": "Чукотский автономный округ",
       "region_type": "autonomous_okrug",
       "administrative_basis": "constitution_rf_article_65",
