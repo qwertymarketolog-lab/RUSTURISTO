@@ -161,7 +161,7 @@ def match_okato(register, rows, release, digest):
                 "parent_name": parent_name, "parent_level": parent_level,
                 "parent_match_status": parent_match_status,
                 "structure_schema_status": (
-                    "OKATO code-length and КЧ field semantics checked against official classifier documentation; row-by-row DOCX value cross-check pending; CSV structure endpoint HTTP500"
+                    "OKATO code-length and КЧ field semantics checked against official classifier documentation; official RAR extracted but both DOCX files contain no extractable code/control rows, so row-by-row value cross-check is unavailable; CSV structure endpoint HTTP500"
                 ),
                 "review_note": (
                     "КЧ — отдельное контрольное число (поле 5), не номер раздела. Раздел 1 определяется по длине кода: 2–8 значащих цифр (четвёртый блок 000); раздел 2 использует 11-значный код. "
@@ -317,7 +317,7 @@ def main():
         "snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
         "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
         "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
-        "structure_schema_status":"OKATO: code-length and КЧ field semantics checked; DOCX row-by-row cross-check pending. OKTMO: official introduction and eight DOCX volumes cross-checked 89/89 code+КЧ pairs. Separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending.",
+        "structure_schema_status":"OKATO: code-length and КЧ field semantics checked; official DOCX archive has no extractable code/control rows, so row-by-row cross-check is unavailable. OKTMO: official introduction and eight DOCX volumes cross-checked 89/89 code+КЧ pairs. Separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending.",
         "future_amendments_effective":"2027-01-01"
     }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
