@@ -111,14 +111,15 @@ jobs:
           path: .tmp/osm-evidence/
           if-no-files-found: error
           retention-days: 90
-      - name: Fetch official GKGN populated-place registers for all regions
+      - name: Probe direct GKGN PDF access for known current regional registers
         run: |
           set -euo pipefail
           python3 scripts/fetch-gkgn-registers.py \
             --regions data/catalog/regions-russia.json \
             --out .tmp/gkgn \
-            --delay 0.15 \
-            --timeout 15
+            --only "Приморский край,Свердловская область" \
+            --delay 0.1 \
+            --timeout 8
       - name: Preserve official GKGN regional registers
         uses: actions/upload-artifact@v4
         with:
