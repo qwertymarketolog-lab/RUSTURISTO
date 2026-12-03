@@ -99,7 +99,7 @@ def match_okato(register, rows, release, digest):
                 "center_relationship":"external_federal_city" if external_center else ("federal_city_subject" if federal_subject else ("same_subject" if row else "")),
                 "parent_code":parent_code,"parent_name":parent_name,"parent_level":parent_level,"parent_match_status":parent_match_status,
                 "structure_schema_status":"positional_layout_checked_by_column_count_only",
-                "review_note":"Historical snapshot candidate only. The official structure CSV endpoint returned HTTP 500; field positions are inferred from the official 12-column export layout and require schema/parent review before adoption." if row else "No exact city record in this snapshot; check aliases, federal-city representation and source amendments.",
+                "review_note":"Current-as-of-2026-12-03 candidate only. Amendments identified for 2027-01-01 are not yet effective. The official structure CSV endpoint returned HTTP 500; field positions are inferred from the 12-column export layout and require schema confirmation before adoption." if row else "No exact city record in this snapshot; check aliases, federal-city representation and source amendments.",
                 "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-okato",
                 "classifier_sha256":digest
             })
@@ -133,23 +133,28 @@ def match_oktmo(register, okato_candidates, rows, release, digest):
             status="not_applicable_federal_city_subject"
         else:
             status="no_exact_candidate"
+        if not candidates and status.startswith("not_applicable_"):
+            aggregate=next((r for r in rows if r[5]=="1" and r[1:4]==["000","000","000"] and r[0] in okato_prefixes and "муниципальные образования" in norm(r[6])),None)
+            if aggregate:
+                candidates=[aggregate]
         if not candidates:
             candidates=[None]
         for row in candidates:
             code=code_of(row) if row else ""
-            parent_code=code[:8]+"000" if code else ""
-            parent=next((r for r in rows if r[5]=="1" and code_of(r)==parent_code),None) if parent_code else None
+            is_aggregate=bool(row and row[5]=="1" and status.startswith("not_applicable_"))
+            parent_code=(code if is_aggregate else (code[:8]+"000" if code else ""))
+            parent=next((r for r in rows if r[5]=="1" and code_of(r)==parent_code),None) if parent_code and not is_aggregate else None
             output.append({
                 "region_slug":rec["region_slug"],"region_name":rec["region_name"],"settlement_name":rec["settlement_name"],
                 "classifier":"OKTMO","release":release,"match_status":status,
                 "candidate_count":len(candidates),"candidate_code":code,"candidate_name":row[6] if row else "",
-                "classifier_level":"settlement record (section=2; 11-digit code)" if row else "",
+                "classifier_level":("federal-city municipal-formation aggregate (section=1; not settlement-level)" if is_aggregate else "settlement record (section=2; 11-digit code)") if row else "",
                 "region_prefix":row[0] if row else "",
-                "parent_code":parent_code,"parent_name":parent[6] if parent else "",
-                "parent_level":"municipal formation (section=1)" if parent else ("parent row not found in snapshot" if row else ""),
-                "parent_match_status":"found" if parent else ("missing" if row else ""),
+                "parent_code":parent_code,"parent_name":(row[6] if is_aggregate else (parent[6] if parent else "")),
+                "parent_level":("federal-city aggregate root" if is_aggregate else ("municipal formation (section=1)" if parent else ("parent row not found in snapshot" if row else ""))),
+                "parent_match_status":("root" if is_aggregate else ("found" if parent else ("missing" if row else ""))),
                 "structure_schema_status":"positional_layout_checked_by_column_count_only",
-                "review_note":"Historical snapshot candidate only. Code is selected from section 2; parent is matched by first 8 code digits plus 000. The official structure CSV endpoint returned HTTP 500; verify field labels and parent level before adoption." if row else ("No settlement-level code is expected for an external federal-city center in this snapshot." if status=="not_applicable_external_federal_city_center" else ("Federal-city subject is not represented as a settlement-level code in this snapshot." if status=="not_applicable_federal_city_subject" else "No exact settlement-level row in this snapshot; later amendments or an alias may apply.")),
+                "review_note":"Current-as-of-2026-12-03 candidate only. Code is selected from section 2; parent is matched by first 8 code digits plus 000. Future amendments are scheduled for 2027-01-01. The official structure CSV endpoint returned HTTP 500; verify field labels before adoption." if row else ("No settlement-level code is expected for an external federal-city center in this snapshot." if status=="not_applicable_external_federal_city_center" else ("Federal-city subject is not represented as a settlement-level code in this snapshot." if status=="not_applicable_federal_city_subject" else "No exact settlement-level row in this snapshot; later amendments or an alias may apply.")),
                 "classifier_source_url":"https://rosstat.gov.ru/opendata/7708234640-oktmo",
                 "classifier_sha256":digest
             })
@@ -205,7 +210,8 @@ def main():
         "snapshot_releases":{"OKATO":a.okato_release,"OKTMO":a.oktmo_release},
         "source_files":{"OKATO":{"sha256":okato_sha,"rows":len(okato_rows),"columns":12},"OKTMO":{"sha256":oktmo_sha,"rows":len(oktmo_rows),"columns":13}},
         "summary":{"OKATO":summary(okato),"OKTMO":summary(oktmo)},
-        "structure_schema_status":"official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only"
+        "structure_schema_status":"official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only",
+        "future_amendments_effective":"2027-01-01"
     }
     Path(a.manifest).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
