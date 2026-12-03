@@ -37,16 +37,26 @@ def candidate_names(region_name):
 
 def fetch_pdf(url, timeout=20):
     request = urllib.request.Request(url, headers={
-        "User-Agent": USER_AGENT,
-        "Accept": "application/pdf,*/*;q=0.8",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+        "Accept": "application/pdf,application/octet-stream,*/*;q=0.8",
+        "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.5",
+        "Referer": "https://kadastr.ru/",
     })
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        body = response.read()
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status}")
-        if not body.startswith(b"%PDF-"):
-            raise ValueError("response is not a PDF document")
-        return body, response.headers.get("Last-Modified"), response.status
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                body = response.read()
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status}")
+                if not body.startswith(b"%PDF-"):
+                    raise ValueError("response is not a PDF document")
+                return body, response.headers.get("Last-Modified"), response.status
+        except (urllib.error.URLError, TimeoutError, RuntimeError, ValueError) as error:
+            last_error = error
+            if attempt < 2:
+                time.sleep(attempt + 1)
+    raise RuntimeError(str(last_error))
 
 
 def main():
@@ -103,7 +113,7 @@ def main():
         if result["status"] != "downloaded":
             result["error"] = " | ".join(errors)
         results.append(result)
-        print(f"{result['status'].upper()} {name}" + (f" — {result['url']}" if result["url"] else ""))
+        print(f"{result['status'].upper()} {name}" + (f" — {result['url']}" if result["url"] else f" — {result['error']}"))
         if index + 1 < len(regions):
             time.sleep(max(0, args.delay))
 
