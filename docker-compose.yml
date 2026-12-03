@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: rusturisto
+      POSTGRES_USER: rusturisto
+      POSTGRES_PASSWORD: rusturisto
+    ports: ["5432:5432"]
+    volumes: [rusturisto_pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U rusturisto -d rusturisto"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_URL: postgresql://rusturisto:rusturisto@db:5432/rusturisto
+      DATABASE_SSL: "false"
+      CORS_ORIGIN: http://localhost:5173
+    ports: ["4000:4000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npm run db:migrate && npm start"
+volumes:
+  rusturisto_pgdata:
