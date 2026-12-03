@@ -8,7 +8,7 @@ test("regional attraction batch contains 25 official draft records", () => {
   assert.equal(manifest.objects.length, 25);
   assert.equal(new Set(manifest.objects.map(item => item.slug)).size, 25);
   assert.equal(new Set(manifest.objects.map(item => item.external_id)).size, 25);
-  assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorodskaya-oblast", "tatarstan", "saint-petersburg"]));
+  assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorodskaya-oblast", "republic-of-tatarstan", "saint-petersburg"]));
 });
 
 test("ambiguous official coordinate pairs remain candidates, not forced primary coordinates", () => {
