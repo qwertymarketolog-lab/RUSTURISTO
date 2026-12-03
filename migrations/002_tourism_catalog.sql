@@ -28,7 +28,7 @@ ALTER TABLE places
   ADD COLUMN IF NOT EXISTS email text,
   ADD COLUMN IF NOT EXISTS attributes jsonb NOT NULL DEFAULT '{}'::jsonb,
   ADD COLUMN IF NOT EXISTS cover_image_url text,
-  ADD COLUMN IF NOT EXISTS publication_status text NOT NULL DEFAULT 'published'
+  ADD COLUMN IF NOT EXISTS publication_status text NOT NULL DEFAULT 'draft'
     CHECK (publication_status IN ('draft', 'published', 'archived')),
   ADD COLUMN IF NOT EXISTS verified_at timestamptz,
   ADD COLUMN IF NOT EXISTS last_checked_at timestamptz;
