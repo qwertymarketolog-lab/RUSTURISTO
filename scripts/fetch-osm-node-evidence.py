@@ -34,12 +34,10 @@ def extract_node_id(value):
     return match.group(1) if match else ""
 
 
-def parse_node_xml(xml_bytes):
-    root = ET.fromstring(xml_bytes)
-    node = root.find("node")
-    if node is None:
-        raise ValueError("OSM response contains no node element")
-    result = {
+def parse_node_element(node):
+    if node is None or node.attrib.get("visible") == "false" or "lat" not in node.attrib or "lon" not in node.attrib:
+        raise ValueError("OSM node is deleted or has no coordinates")
+    return {
         "id": node.attrib.get("id", ""),
         "lat": float(node.attrib["lat"]),
         "lon": float(node.attrib["lon"]),
@@ -50,7 +48,37 @@ def parse_node_xml(xml_bytes):
         "user": node.attrib.get("user"),
         "tags": {tag.attrib["k"]: tag.attrib["v"] for tag in node.findall("tag")},
     }
-    return result
+
+
+def parse_node_xml(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    node = root.find("node")
+    if node is None:
+        raise ValueError("OSM response contains no node element")
+    return parse_node_element(node)
+
+
+def parse_nodes_xml(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    return {node.attrib.get("id"): parse_node_element(node) for node in root.findall("node")}
+
+
+def fetch_nodes_batch(node_ids, retries=3):
+    url = "https://api.openstreetmap.org/api/0.6/nodes?nodes=" + ",".join(node_ids)
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/xml"})
+    last_error = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"OSM multi-fetch returned HTTP {response.status}")
+                body = response.read()
+                return body, parse_nodes_xml(body), url
+        except (urllib.error.URLError, TimeoutError, RuntimeError, ValueError) as error:
+            last_error = error
+            if attempt + 1 < retries:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"Unable to batch-fetch OSM nodes: {last_error}")
 
 
 def read_csv(path):
@@ -149,41 +177,69 @@ def main():
     checked_at = datetime.now(timezone.utc).isoformat()
     evidence = []
     raw_hashes = {}
-    for index, candidate in enumerate(candidates):
-        record = dict(candidate)
-        record.update({"fetch_status": "pending", "error": ""})
+    raw_batch_hashes = {}
+    batch_size = 20
+    for batch_index, offset in enumerate(range(0, len(candidates), batch_size), start=1):
+        batch = candidates[offset:offset + batch_size]
+        node_map = {}
+        batch_url = ""
         try:
-            body, node, api_url = fetch_node(candidate["node_id"])
-            (raw_dir / f"node-{candidate['node_id']}.osm").write_bytes(body)
-            raw_hashes[candidate["node_id"]] = hashlib.sha256(body).hexdigest()
-            record.update({
-                "fetch_status": "fetched",
-                "api_url": api_url,
-                "osm_latitude": node["lat"],
-                "osm_longitude": node["lon"],
-                "version": node["version"],
-                "timestamp": node["timestamp"],
-                "changeset": node["changeset"],
-                "user": node["user"],
-                "place": node["tags"].get("place", ""),
-                "name": node["tags"].get("name", ""),
-                "name_ru": node["tags"].get("name:ru", ""),
-                "capital": node["tags"].get("capital", ""),
-                "admin_level": node["tags"].get("admin_level", ""),
-                "population": node["tags"].get("population", ""),
-                "tags": node["tags"],
-            })
+            body, node_map, batch_url = fetch_nodes_batch([item["node_id"] for item in batch])
+            (raw_dir / f"batch-{batch_index}.osm").write_bytes(body)
+            raw_batch_hashes[str(batch_index)] = hashlib.sha256(body).hexdigest()
+        except Exception as batch_error:
+            print(f"OSM multi-fetch batch {batch_index} failed; falling back to per-node requests: {batch_error}")
+
+        for candidate in batch:
+            record = dict(candidate)
+            record.update({"fetch_status": "pending", "error": ""})
             try:
-                record["pcgn_distance_m"] = round(haversine_m(
-                    float(candidate["pcgn_latitude"]), float(candidate["pcgn_longitude"]),
-                    node["lat"], node["lon"]), 1)
-            except (TypeError, ValueError):
-                record["pcgn_distance_m"] = None
-        except Exception as error:
-            record["fetch_status"] = "error"
-            record["error"] = str(error)
-        evidence.append(record)
-        if index + 1 < len(candidates):
+                node = node_map.get(candidate["node_id"])
+                api_url = batch_url
+                if node is None:
+                    body, node, api_url = fetch_node(candidate["node_id"])
+                node_xml = ET.Element("osm", {"version": "0.6", "generator": "OpenStreetMap API 0.6"})
+                raw_node = ET.SubElement(node_xml, "node", {
+                    "id": str(node["id"]), "lat": str(node["lat"]), "lon": str(node["lon"]),
+                    "version": str(node["version"] or ""),
+                    "timestamp": str(node["timestamp"] or ""),
+                    "changeset": str(node["changeset"] or ""),
+                    "uid": str(node["uid"] or ""),
+                    "user": str(node["user"] or ""),
+                })
+                for key, value in node["tags"].items():
+                    ET.SubElement(raw_node, "tag", {"k": key, "v": value})
+                raw_bytes = ET.tostring(node_xml, encoding="utf-8", xml_declaration=True)
+                (raw_dir / f"node-{candidate['node_id']}.osm").write_bytes(raw_bytes)
+                raw_hashes[candidate["node_id"]] = hashlib.sha256(raw_bytes).hexdigest()
+                record.update({
+                    "fetch_status": "fetched",
+                    "api_url": api_url,
+                    "osm_latitude": node["lat"],
+                    "osm_longitude": node["lon"],
+                    "version": node["version"],
+                    "timestamp": node["timestamp"],
+                    "changeset": node["changeset"],
+                    "user": node["user"],
+                    "place": node["tags"].get("place", ""),
+                    "name": node["tags"].get("name", ""),
+                    "name_ru": node["tags"].get("name:ru", ""),
+                    "capital": node["tags"].get("capital", ""),
+                    "admin_level": node["tags"].get("admin_level", ""),
+                    "population": node["tags"].get("population", ""),
+                    "tags": node["tags"],
+                })
+                try:
+                    record["pcgn_distance_m"] = round(haversine_m(
+                        float(candidate["pcgn_latitude"]), float(candidate["pcgn_longitude"]),
+                        node["lat"], node["lon"]), 1)
+                except (TypeError, ValueError):
+                    record["pcgn_distance_m"] = None
+            except Exception as error:
+                record["fetch_status"] = "error"
+                record["error"] = str(error)
+            evidence.append(record)
+        if offset + batch_size < len(candidates):
             time.sleep(max(0, args.delay))
 
     write_csv(out / "osm-node-evidence.csv", evidence)
@@ -197,6 +253,7 @@ def main():
         "failed_nodes": sum(item["fetch_status"] == "error" for item in evidence),
         "missing_node_ids": missing,
         "raw_xml_sha256": raw_hashes,
+        "raw_batch_sha256": raw_batch_hashes,
         "warning": "OSM node tags and coordinates are reference evidence only; they do not establish that a node is the official administrative-centre coordinate."
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
