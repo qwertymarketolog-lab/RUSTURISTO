@@ -92,7 +92,14 @@ The official Roskadastr regional register PDF for Primorsky Krai (register of po
 
 This is an official geographic-name register coordinate, not a surveyed location of the regional-government building. It is an independent authoritative reference for the city record; it still needs point-concept review before a canonical coordinate is selected.
 
-### 6.4 Remaining checks
+### 6.4 National GKGN open-data source
+
+The official Russian Federation report to UNGEGN documents a separate Rosreestr open-data dataset, **«Сведения из Государственного каталога географических названий»**, in CSV format. It includes geographic coordinates and administrative-territorial attribution and is listed at:
+https://rosreestr.gov.ru/opendata/7706560536svedeniyaizgosudarstvennogokatalogageograficheskikhnazvaniy/
+
+This national CSV is the preferred next source for a systematic 83-centre match. The page/resource has not yet been downloaded or parsed in this pass; do not treat it as an acquired dataset.
+
+### 6.5 Remaining checks
 
 The new fetcher `scripts/fetch-gkgn-registers.py` now attempts the official 2025 regional populated-place registers for all 89 regions and records each URL, status, size and SHA-256. Its CI artifact is being generated in the current run. Next, extract exact city records and coordinates from available PDFs, compare them with PCGN and raw OSM, and mark missing or ambiguous regions explicitly.
 
