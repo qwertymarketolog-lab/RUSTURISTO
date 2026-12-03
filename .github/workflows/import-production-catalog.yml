@@ -1,0 +1,64 @@
+name: Import production tourism catalog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rusturisto-production-catalog-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+      DATABASE_SSL: "true"
+      CORS_ORIGIN: https://qwertymarketolog-lab.github.io
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: product/public-deployment
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Require production database secret
+        run: test -n "$DATABASE_URL"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Apply database migrations
+        run: npm run db:migrate
+      - name: Import verified UNESCO catalog and licensed media
+        run: npm run data:import
+      - name: Verify persistent catalog contents
+        run: |
+          node <<'NODE'
+          const { Client } = require("pg");
+          (async () => {
+            const client = new Client({
+              connectionString: process.env.DATABASE_URL,
+              ssl: { rejectUnauthorized: true }
+            });
+            try {
+              await client.connect();
+              const result = await client.query(`
+                SELECT
+                  (SELECT count(*)::int FROM places WHERE verification_status='verified' AND publication_status='published') AS places,
+                  (SELECT count(*)::int FROM place_media WHERE license_name <> '' AND source_page_url <> '') AS licensed_media,
+                  (SELECT count(*)::int FROM regions) AS regions
+              `);
+              const counts = result.rows[0];
+              console.log(JSON.stringify(counts));
+              if (counts.places < 1 || counts.licensed_media < 1 || counts.regions !== 24) {
+                throw new Error("Production catalog verification failed");
+              }
+            } finally {
+              await client.end();
+            }
+          })().catch(error => { console.error(error.message); process.exit(1); });
+          NODE
