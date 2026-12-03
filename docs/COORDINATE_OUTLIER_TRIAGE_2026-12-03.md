@@ -104,3 +104,14 @@ This national CSV is the preferred next source for a systematic 83-centre match.
 The fetcher `scripts/fetch-gkgn-registers.py` supports all 89 regions, but the current CI pass is deliberately bounded to two known current PDFs (Primorsky Krai and Sverdlovsk Oblast) to diagnose direct-download access without issuing 89 speculative requests. It records URL, status, size and SHA-256. The national Rosreestr CSV is being probed as the preferred systematic source. If direct PDF access works, expand the fetch to the full set; then extract exact city records and compare with PCGN and raw OSM.
 
 OSM data is © OpenStreetMap contributors and is available under ODbL; attribution and applicable database-license obligations must be preserved. Raw XML is retained in the Actions artifact; the script is committed for reproducible re-fetching.
+
+
+## Official GKGN regional PDF references — 2026-12-04
+
+Five official regional GKGN PDFs have been found and their settlement-coordinate records transcribed into:
+`data/catalog/review/pcgn-geonames/official-gkgn-coordinate-references-2026-12-04.csv`.
+
+The centers are Tula, Veliky Novgorod, Khanty-Mansiysk, Vladivostok and Yekaterinburg. Their GKGN-to-PCGN differences are approximately 3,472 m, 4,328 m, 1,605 m, 1,586 m and 1,349 m respectively. These are settlement-name coordinates, not necessarily administrative-building or city-centroid points. All remain `reference_candidate_only`; no source coordinate was promoted to the canonical register.
+
+Details, original DMS values, GKGN record numbers, source dates and official PDF links:
+`docs/OFFICIAL_GKGN_COORDINATE_REFERENCES_2026-12-04.md`.
