@@ -1,0 +1,178 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { loadConfig } = require("../config");
+const { createPool } = require("../db/pool");
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/catalog/unesco-russia.json"), "utf8"));
+
+const WDQS = "https://query.wikidata.org/sparql";
+const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
+const USER_AGENT = "RusTuristoCatalogImporter/1.0 (https://github.com/qwertymarketolog-lab/RUSTURISTO)";
+const ALLOWED_LICENSE = /^(CC0|CC BY(?:-SA)?(?: |$)|Public domain|PD\b)/i;
+
+function stripHtml(value) {
+  return String(value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+}
+
+function parsePoint(value) {
+  const match = /^Point\((-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)\)$/.exec(value || "");
+  if (!match) return null;
+  const longitude = Number(match[1]);
+  const latitude = Number(match[2]);
+  if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
+  return { latitude, longitude };
+}
+
+async function getJson(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: { "user-agent": USER_AGENT, accept: "application/sparql-results+json, application/json", ...(options.headers || {}) },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) throw new Error("Upstream request failed (" + response.status + "): " + url);
+  return response.json();
+}
+
+async function fetchWikidataRows(properties) {
+  const values = properties.map(item => '"' + item.unesco_id + '"').join(" ");
+  const query = \`SELECT ?unescoId ?item ?itemLabel ?itemDescription ?coord ?image ?website WHERE {
+    VALUES ?unescoId { \${values} }
+    ?item wdt:P757 ?unescoId; wdt:P17 wd:Q159; wdt:P625 ?coord.
+    OPTIONAL { ?item wdt:P18 ?image. }
+    OPTIONAL { ?item wdt:P856 ?website. }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "ru,en". }
+  }\`;
+  const url = WDQS + "?query=" + encodeURIComponent(query);
+  const payload = await getJson(url);
+  return payload.results.bindings;
+}
+
+async function fetchCommonsImage(filename) {
+  const params = new URLSearchParams({
+    action: "query",
+    titles: "File:" + filename,
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "1280",
+    format: "json",
+    formatversion: "2"
+  });
+  const payload = await getJson(COMMONS_API + "?" + params.toString(), { headers: { accept: "application/json" } });
+  const page = payload.query?.pages?.[0];
+  const info = page?.imageinfo?.[0];
+  if (!info) return null;
+  const metadata = info.extmetadata || {};
+  const license = stripHtml(metadata.LicenseShortName?.value);
+  if (!license || !ALLOWED_LICENSE.test(license)) return null;
+  const title = page.title || "File:" + filename;
+  return {
+    mediaUrl: info.url,
+    thumbnailUrl: info.thumburl || info.url,
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/" + encodeURIComponent(title.replace(/ /g, "_")),
+    author: stripHtml(metadata.Artist?.value),
+    creditLine: stripHtml(metadata.Credit?.value) || stripHtml(metadata.Artist?.value),
+    licenseName: license,
+    licenseUrl: metadata.LicenseUrl?.value || null
+  };
+}
+
+async function importCatalog(pool) {
+  const rows = await fetchWikidataRows(manifest.properties);
+  const byId = new Map(rows.map(row => [row.unescoId.value, row]));
+  const regionIds = new Map();
+  let imported = 0;
+  let skipped = 0;
+
+  for (const region of manifest.regions) {
+    const result = await pool.query(
+      "INSERT INTO regions (slug, name) VALUES ($1, $2) ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, updated_at = now() RETURNING id",
+      [region.slug, region.name]
+    );
+    regionIds.set(region.name, result.rows[0].id);
+    await pool.query(
+      "INSERT INTO region_sources (region_id, source_name, source_url, checked_at, notes) VALUES ($1, $2, $3, now(), $4) ON CONFLICT (region_id, source_url) DO UPDATE SET checked_at = now(), notes = EXCLUDED.notes",
+      [result.rows[0].id, "Росстат — список субъектов Российской Федерации", manifest.regions_source, "Источник административного наименования региона; состав и границы следует сверять с актуальными официальными реестрами."]
+    );
+  }
+
+  for (const property of manifest.properties) {
+    const row = byId.get(property.unesco_id);
+    if (!row) { console.warn("SKIP UNESCO " + property.unesco_id + ": no matching Russian Wikidata entity with coordinates"); skipped++; continue; }
+    const point = parsePoint(row.coord?.value);
+    const imageFilename = row.image?.value?.split("/").pop();
+    if (!point || !imageFilename) { console.warn("SKIP " + property.slug + ": missing coordinates or image"); skipped++; continue; }
+    let image;
+    try { image = await fetchCommonsImage(decodeURIComponent(imageFilename)); }
+    catch (error) { console.warn("SKIP " + property.slug + ": Commons metadata unavailable: " + error.message); skipped++; continue; }
+    if (!image) { console.warn("SKIP " + property.slug + ": no reusable image license metadata"); skipped++; continue; }
+
+    const regionId = regionIds.get(property.region);
+    if (!regionId) { console.warn("SKIP " + property.slug + ": region not mapped"); skipped++; continue; }
+    const name = row.itemLabel?.value || row.itemDescription?.value || property.slug;
+    const description = row.itemDescription?.value || ("Объект Всемирного наследия ЮНЕСКО № " + property.unesco_id + ".");
+    const officialSite = "https://whc.unesco.org/en/list/" + property.unesco_id + "/";
+    const wikidataUrl = row.item.value;
+    const category = await pool.query("SELECT id FROM categories WHERE slug = $1 AND is_active = true", [property.category]);
+    if (!category.rowCount) throw new Error("Missing category seed: " + property.category);
+
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const place = await client.query(
+        \`INSERT INTO places
+          (slug, name, short_description, description, category, region, region_id, latitude, longitude, source_url, external_id, cover_image_url, verification_status, publication_status, verified_at, last_checked_at, data_checked_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'verified','published',now(),now(),now())
+         ON CONFLICT (slug) DO UPDATE SET
+          name=EXCLUDED.name, short_description=EXCLUDED.short_description, description=EXCLUDED.description,
+          category=EXCLUDED.category, region=EXCLUDED.region, region_id=EXCLUDED.region_id,
+          latitude=EXCLUDED.latitude, longitude=EXCLUDED.longitude, source_url=EXCLUDED.source_url,
+          external_id=EXCLUDED.external_id, cover_image_url=EXCLUDED.cover_image_url,
+          verification_status='verified', publication_status='published', verified_at=now(),
+          last_checked_at=now(), data_checked_at=now(), updated_at=now()
+         RETURNING id\`,
+        [property.slug, name, description, description, property.category, property.region, regionId, point.latitude, point.longitude, officialSite, "wikidata:" + property.unesco_id, image.thumbnailUrl]
+      );
+      const placeId = place.rows[0].id;
+      await client.query(
+        "INSERT INTO place_categories (place_id, category_id, is_primary) VALUES ($1,$2,true) ON CONFLICT (place_id,category_id) DO UPDATE SET is_primary=true",
+        [placeId, category.rows[0].id]
+      );
+      await client.query(
+        "INSERT INTO place_sources (place_id, source_name, source_url, source_type, checked_at, notes) VALUES ($1,'UNESCO World Heritage Centre',$2,'official',now(),$3) ON CONFLICT (place_id,source_url) DO UPDATE SET checked_at=now(),notes=EXCLUDED.notes",
+        [placeId, officialSite, "Подтверждает включение объекта в Список всемирного наследия; координаты сверены с сущностью Wikidata."]
+      );
+      await client.query(
+        "INSERT INTO place_sources (place_id, source_name, source_url, source_type, checked_at, notes) VALUES ($1,'Wikidata',$2,'other',now(),$3) ON CONFLICT (place_id,source_url) DO UPDATE SET checked_at=now(),notes=EXCLUDED.notes",
+        [placeId, wikidataUrl, "Открытые структурированные сведения об объекте и географических координатах; данные доступны по CC0."]
+      );
+      await client.query(
+        \`INSERT INTO place_media (place_id, media_url, thumbnail_url, source_page_url, author, credit_line, license_name, license_url, is_cover)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true)
+         ON CONFLICT (place_id,source_page_url) DO UPDATE SET media_url=EXCLUDED.media_url,
+          thumbnail_url=EXCLUDED.thumbnail_url, author=EXCLUDED.author, credit_line=EXCLUDED.credit_line,
+          license_name=EXCLUDED.license_name, license_url=EXCLUDED.license_url, is_cover=true\`,
+        [placeId, image.mediaUrl, image.thumbnailUrl, image.sourcePageUrl, image.author, image.creditLine, image.licenseName, image.licenseUrl]
+      );
+      await client.query("UPDATE place_media SET is_cover=false WHERE place_id=$1 AND source_page_url<>$2", [placeId, image.sourcePageUrl]);
+      await client.query("COMMIT");
+      imported++;
+      console.log("IMPORTED " + name + " [" + property.unesco_id + "] — " + image.licenseName);
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally { client.release(); }
+  }
+  return { requested: manifest.properties.length, imported, skipped, regions: manifest.regions.length };
+}
+
+if (require.main === module) {
+  let pool;
+  (async () => {
+    pool = createPool(loadConfig());
+    const summary = await importCatalog(pool);
+    console.log(JSON.stringify(summary, null, 2));
+    if (summary.imported === 0) throw new Error("No catalog places were imported");
+  })().catch(error => { console.error("Catalog import failed:", error); process.exitCode = 1; })
+    .finally(async () => { if (pool) await pool.end(); });
+}
+
+module.exports = { importCatalog, parsePoint, stripHtml };
