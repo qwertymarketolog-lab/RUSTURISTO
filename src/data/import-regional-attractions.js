@@ -5,7 +5,7 @@ const { createPool } = require("../db/pool");
 const { importRegions } = require("./import-regions");
 
 const DEFAULT_MANIFEST = path.join(__dirname, "../../data/catalog/regional-attractions-batch-2026-12-04.json");
-const ALLOWED_SOURCE_HOSTS = new Set(["en.kulpole.ru", "www.valdaypark.ru", "www.kazan-kremlin.ru", "kazan-kremlin.ru", "www.peterhofmuseum.com", "peterhofmuseum.com", "peterhofmuseum.ru", "www.peterhofmuseum.ru"]);
+const ALLOWED_SOURCE_HOSTS = new Set(["en.kulpole.ru", "www.valdaypark.ru", "www.kazan-kremlin.ru", "kazan-kremlin.ru", "www.peterhofmuseum.com", "peterhofmuseum.com", "peterhofmuseum.ru", "www.peterhofmuseum.ru", "www.zapkivach.ru", "zapkivach.ru", "geopark-toratau.ru", "www.geopark-toratau.ru", "whc.unesco.org", "www.shulgan-tash.ru", "shulgan-tash.ru"]);
 const ALLOWED_CATEGORIES = new Set(["attractions", "museums"]);
 
 function loadManifest(file = DEFAULT_MANIFEST) {
@@ -60,8 +60,28 @@ function validateManifest(manifest) {
         throw new Error("Invalid coordinate candidate: " + item.slug);
       }
     }
-    if (item.media_status !== "not_added" || item.license_status !== "no_media_added") {
-      throw new Error("This batch must not add media without a license review: " + item.slug);
+    
+    const media = item.media || [];
+    if (!Array.isArray(media)) throw new Error("media must be an array when present: " + item.slug);
+    if (media.length === 0) {
+      if (item.media_status !== "not_added" || item.license_status !== "no_media_added") {
+        throw new Error("Media status claims an image without a media record: " + item.slug);
+      }
+    } else {
+      if (item.media_status !== "licensed_media_attached" || !item.license_status.startsWith("verified_cc_")) {
+        throw new Error("Media records require an explicitly verified Creative Commons status: " + item.slug);
+      }
+      for (const image of media) {
+        const mediaUrl = new URL(image.media_url);
+        const pageUrl = new URL(image.source_page_url);
+        const licenseUrl = new URL(image.license_url);
+        if (mediaUrl.protocol !== "https:" || mediaUrl.hostname !== "upload.wikimedia.org" ||
+            pageUrl.protocol !== "https:" || pageUrl.hostname !== "commons.wikimedia.org" ||
+            licenseUrl.protocol !== "https:" || licenseUrl.hostname !== "creativecommons.org" ||
+            !image.author || !image.credit_line || !["CC BY 3.0", "CC BY-SA 4.0"].includes(image.license_name)) {
+          throw new Error("Unverified media provenance or unsupported license: " + item.slug);
+        }
+      }
     }
   }
   return manifest;
@@ -166,6 +186,19 @@ async function importRegionalAttractions(pool, manifest = validateManifest(loadM
            checked_at=EXCLUDED.checked_at, notes=EXCLUDED.notes`,
         [placeId, source.name, item.source_url, checkedAt, notes]
       );
+      for (const image of (item.media || [])) {
+        await client.query(
+          `INSERT INTO place_media
+             (place_id, media_url, thumbnail_url, source_page_url, author, credit_line, license_name, license_url, is_cover)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true)
+           ON CONFLICT (place_id,source_page_url) DO UPDATE SET
+             media_url=EXCLUDED.media_url, thumbnail_url=EXCLUDED.thumbnail_url,
+             author=EXCLUDED.author, credit_line=EXCLUDED.credit_line,
+             license_name=EXCLUDED.license_name, license_url=EXCLUDED.license_url`,
+          [placeId, image.media_url, image.thumbnail_url || null, image.source_page_url,
+            image.author, image.credit_line, image.license_name, image.license_url]
+        );
+      }
       await client.query("COMMIT");
     } catch (error) {
       await client.query("ROLLBACK");
