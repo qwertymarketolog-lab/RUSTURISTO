@@ -59,13 +59,13 @@ def select_resources(links, page_url):
         url = urljoin(page_url, item["href"])
         ext = Path(urlparse(url).path).suffix.lower()
         resolved.append({**item, "url": url, "ext": ext})
-    okato = [x for x in resolved if "окато" in x["text"].casefold() and
-             "административно-территориального деления" in x["text"].casefold() and
-             x["ext"] in {".zip", ".rar"}]
-    intro = [x for x in resolved if "введение к октмо" in x["text"].casefold() and x["ext"] == ".docx"]
+    okato = [x for x in resolved if x["ext"] in {".zip", ".rar"} and
+             ("окато" in (x["text"] + " " + x["url"]).casefold() or "administrative-territorial" in x["url"].casefold())]
+    intro = [x for x in resolved if "введение" in (x["text"] + " " + x["url"]).casefold() and
+             "октмо" in (x["text"] + " " + x["url"]).casefold() and x["ext"] == ".docx"]
     volumes = {}
     for item in resolved:
-        match = re.search(r"том\s*([1-8])\b", item["text"].casefold())
+        match = re.search(r"том\s*(?:№\s*)?([1-8])\b", (item["text"] + " " + item["url"]).casefold())
         if match and item["ext"] == ".docx":
             volumes[int(match.group(1))] = item
     return (okato[-1] if okato else None), (intro[-1] if intro else None), volumes
