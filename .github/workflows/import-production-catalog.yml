@@ -52,11 +52,13 @@ jobs:
                 SELECT
                   (SELECT count(*)::int FROM places WHERE verification_status='verified' AND publication_status='published') AS places,
                   (SELECT count(*)::int FROM place_media WHERE license_name <> '' AND source_page_url <> '') AS licensed_media,
-                  (SELECT count(*)::int FROM regions) AS regions
+                  (SELECT count(*)::int FROM regions) AS regions,
+                  (SELECT count(*)::int FROM regions WHERE region_type IS NOT NULL) AS classified_regions,
+                  (SELECT count(*)::int FROM regions WHERE international_status='disputed' AND status_note IS NOT NULL) AS disputed_status_notes
               `);
               const counts = result.rows[0];
               console.log(JSON.stringify(counts));
-              if (counts.places < 1 || counts.licensed_media < 1 || counts.regions !== 24) {
+              if (counts.places < 1 || counts.licensed_media < 1 || counts.regions !== 89 || counts.classified_regions !== 89 || counts.disputed_status_notes !== 6) {
                 throw new Error("Production catalog verification failed");
               }
             } finally {
