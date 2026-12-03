@@ -1,4 +1,5 @@
 name: GeoNames-PCGN administrative centres review
+# Review-only workflow; source files and results are retained as a 30-day artifact.
 
 on:
   push:
