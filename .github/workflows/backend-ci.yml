@@ -325,10 +325,24 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin "$BRANCH_NAME"
-          if [ "$(git rev-parse "origin/$BRANCH_NAME")" != "$GITHUB_SHA" ]; then
-            echo "Branch moved after this analysis; refusing to publish stale review output."
-            exit 1
-          fi
+          REMOTE_SHA="$(git rev-parse "origin/$BRANCH_NAME")"
+          # Allow unrelated commits to land while this long-running source audit runs,
+          # but never publish outputs if any calculation input or review output changed.
+          for path in \
+            scripts/match-administrative-centers-classifiers.py \
+            data/catalog/administrative-centers-verification.csv \
+            data/catalog/classifier-source-register.json \
+            data/catalog/review/administrative-centers-okato-candidates.csv \
+            data/catalog/review/administrative-centers-oktmo-candidates.csv \
+            data/catalog/review/administrative-centers-classifier-review-manifest.json; do
+            if ! git diff --quiet "$GITHUB_SHA" "$REMOTE_SHA" -- "$path"; then
+              echo "Classifier inputs or review outputs changed during this run; refusing to publish stale results: $path"
+              exit 1
+            fi
+          done
+          # Rebase the generated review-only outputs on the latest branch tip so
+          # unrelated documentation or coordinate-review commits are preserved.
+          git reset --hard "$REMOTE_SHA"
           mkdir -p data/catalog/review
           cp classifier-review/okato-candidates.csv data/catalog/review/administrative-centers-okato-candidates.csv
           cp classifier-review/oktmo-candidates.csv data/catalog/review/administrative-centers-oktmo-candidates.csv
