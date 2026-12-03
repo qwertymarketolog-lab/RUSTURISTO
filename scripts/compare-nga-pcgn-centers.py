@@ -74,13 +74,19 @@ def read_pcgn(path):
         raise ValueError("PCGN CSV must contain: "+", ".join(sorted(required)))
     if len(rows)!=EXPECTED_PCgn_ROWS:
         raise ValueError(f"Expected exactly {EXPECTED_PCgn_ROWS} PCGN rows; found {len(rows)}")
-    seen=set()
+    seen=set(); adm1_codes=set()
     for r in rows:
         key=r["region_slug"]
         if not key or key in seen: raise ValueError(f"Missing or duplicate region_slug: {key}")
         seen.add(key)
-        if not r["gns_adm1_code"].strip():
+        adm1=r["gns_adm1_code"].strip().upper()
+        if not adm1:
             raise ValueError(f"Missing explicit NGA ADM1 crosswalk for {key}")
+        if adm1 in adm1_codes:
+            raise ValueError(f"Duplicate NGA ADM1 crosswalk code {adm1}; each PCGN ADM1 must be distinct")
+        adm1_codes.add(adm1)
+        if not r.get("name_aliases","").strip():
+            raise ValueError(f"Missing GNS romanized name alias for {key}")
         try: lat,lon=float(r["latitude"]),float(r["longitude"])
         except ValueError: raise ValueError(f"Missing/non-numeric PCGN coordinates for {key}")
         if not (-90<=lat<=90 and -180<=lon<=180): raise ValueError(f"Invalid PCGN coordinates for {key}")
@@ -167,6 +173,12 @@ def main():
         zip_path=out/"nga-russia.zip"; zip_path.write_bytes(zip_bytes)
     digest=hashlib.sha256(zip_bytes).hexdigest()
     gns,member,columns=load_gns_rows(zip_path)
+    available_adm1={code.strip().upper() for row in gns
+                    for code in first(row,"adm1","adm1_code").split(",") if code.strip()}
+    required_adm1={row["gns_adm1_code"].strip().upper() for row in pcgn}
+    absent_adm1=sorted(required_adm1-available_adm1)
+    if absent_adm1:
+        raise ValueError("PCGN ADM1 crosswalk codes absent from the downloaded Russia dataset: "+", ".join(absent_adm1))
     results,ambiguous,missing=compare(pcgn,gns)
     fields=list(results[0].keys())
     for filename,rows in (("pcgn-nga-coordinate-comparison.csv",results),("ambiguous-matches.csv",ambiguous),("missing-matches.csv",missing)):
@@ -175,7 +187,8 @@ def main():
     manifest={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"nga_index_url":INDEX_URL,
       "nga_zip_url":source_url,"nga_dataset_change_date":source_date,"nga_zip_sha256":digest,
       "nga_zip_bytes":len(zip_bytes),"gns_member":member,"gns_columns":columns,
-      "gns_rows_read":len(gns),"pcgn_source_file":str(args.pcgn_csv),"pcgn_rows":len(pcgn),
+      "gns_rows_read":len(gns),"gns_adm1_codes_validated":sorted(required_adm1),
+      "pcgn_source_file":str(args.pcgn_csv),"pcgn_rows":len(pcgn),
       "comparison_rows":len(results),"unique_matches":sum(r["match_quality"]=="unique_name_and_adm1_match" for r in results),
       "ambiguous_matches":len(ambiguous),"missing_matches":len(missing),
       "safety":"Review-only output. Canonical administrative-centers-verification.csv is never read or modified."}
