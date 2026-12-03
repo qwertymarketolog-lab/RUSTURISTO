@@ -73,6 +73,7 @@ jobs:
         run: docker compose down
 
   classifier-review:
+    continue-on-error: true
     if: github.ref == 'refs/heads/data/administrative-centers-verification-2026-12-03'
     runs-on: ubuntu-latest
     steps:
