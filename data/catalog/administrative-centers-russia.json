@@ -1,0 +1,814 @@
+{
+  "dataset": "Administrative centers of Russian federal subjects",
+  "version": "1.0.0",
+  "generated_at": "2026-12-03",
+  "record_count": 89,
+  "source": {
+    "name": "Росстат — Регионы России. Основные характеристики субъектов Российской Федерации, 2025; таблица «Столицы, центры и наиболее крупные города субъектов Российской Федерации»",
+    "url": "https://rosstat.gov.ru/storage/mediabank/Region_Subekt_2025.pdf",
+    "method": "Росстат публикация используется для сверки списка столиц/центров и городов. Для координат импортёр отдельно проверяет сущность города в Wikidata; записи со спорным международным статусом не публикуются автоматически."
+  },
+  "records": [
+    {
+      "region_slug": "republic-of-adygea",
+      "region_name": "Республика Адыгея (Адыгея)",
+      "name": "Майкоп",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "altai-republic",
+      "region_name": "Республика Алтай",
+      "name": "Горно-Алтайск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "respublika-bashkortostan",
+      "region_name": "Республика Башкортостан",
+      "name": "Уфа",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "republic-of-buryatia",
+      "region_name": "Республика Бурятия",
+      "name": "Улан-Удэ",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "republic-of-dagestan",
+      "region_name": "Республика Дагестан",
+      "name": "Махачкала",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "donetskaya-narodnaya-respublika",
+      "region_name": "Донецкая Народная Республика",
+      "name": "Донецк",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "disputed",
+      "verification_status": "pending_territorial_review"
+    },
+    {
+      "region_slug": "respublika-ingushetiya",
+      "region_name": "Республика Ингушетия",
+      "name": "Магас",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kabardino-balkarskaya-respublika",
+      "region_name": "Кабардино-Балкарская Республика",
+      "name": "Нальчик",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "respublika-kalmykiya",
+      "region_name": "Республика Калмыкия",
+      "name": "Элиста",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "karachaevo-cherkesskaya-respublika",
+      "region_name": "Карачаево-Черкесская Республика",
+      "name": "Черкесск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "republic-of-karelia",
+      "region_name": "Республика Карелия",
+      "name": "Петрозаводск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "komi-republic",
+      "region_name": "Республика Коми",
+      "name": "Сыктывкар",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "respublika-krym",
+      "region_name": "Республика Крым",
+      "name": "Симферополь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "disputed",
+      "verification_status": "pending_territorial_review"
+    },
+    {
+      "region_slug": "luganskaya-narodnaya-respublika",
+      "region_name": "Луганская Народная Республика",
+      "name": "Луганск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "disputed",
+      "verification_status": "pending_territorial_review"
+    },
+    {
+      "region_slug": "respublika-mariy-el",
+      "region_name": "Республика Марий Эл",
+      "name": "Йошкар-Ола",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "respublika-mordoviya",
+      "region_name": "Республика Мордовия",
+      "name": "Саранск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "sakha-republic",
+      "region_name": "Республика Саха (Якутия)",
+      "name": "Якутск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "respublika-severnaya-osetiya-alaniya",
+      "region_name": "Республика Северная Осетия - Алания",
+      "name": "Владикавказ",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "republic-of-tatarstan",
+      "region_name": "Республика Татарстан (Татарстан)",
+      "name": "Казань",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "republic-of-tuva",
+      "region_name": "Республика Тыва",
+      "name": "Кызыл",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "udmurtskaya-respublika",
+      "region_name": "Удмуртская Республика",
+      "name": "Ижевск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "respublika-khakasiya",
+      "region_name": "Республика Хакасия",
+      "name": "Абакан",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "chechenskaya-respublika",
+      "region_name": "Чеченская Республика",
+      "name": "Грозный",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "chuvashskaya-respublika-chuvashiya",
+      "region_name": "Чувашская Республика - Чувашия",
+      "name": "Чебоксары",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "altayskiy-kray",
+      "region_name": "Алтайский край",
+      "name": "Барнаул",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "zabaykalskiy-kray",
+      "region_name": "Забайкальский край",
+      "name": "Чита",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kamchatka-krai",
+      "region_name": "Камчатский край",
+      "name": "Петропавловск-Камчатский",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "krasnodar-krai",
+      "region_name": "Краснодарский край",
+      "name": "Краснодар",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "krasnoyarsk-krai",
+      "region_name": "Красноярский край",
+      "name": "Красноярск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "permskiy-kray",
+      "region_name": "Пермский край",
+      "name": "Пермь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "primorsky-krai",
+      "region_name": "Приморский край",
+      "name": "Владивосток",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "stavropolskiy-kray",
+      "region_name": "Ставропольский край",
+      "name": "Ставрополь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "khabarovskiy-kray",
+      "region_name": "Хабаровский край",
+      "name": "Хабаровск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "amurskaya-oblast",
+      "region_name": "Амурская область",
+      "name": "Благовещенск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "arkhangelsk-oblast",
+      "region_name": "Архангельская область",
+      "name": "Архангельск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "astrakhanskaya-oblast",
+      "region_name": "Астраханская область",
+      "name": "Астрахань",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "belgorodskaya-oblast",
+      "region_name": "Белгородская область",
+      "name": "Белгород",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "bryanskaya-oblast",
+      "region_name": "Брянская область",
+      "name": "Брянск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "vladimir-oblast",
+      "region_name": "Владимирская область",
+      "name": "Владимир",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "volgogradskaya-oblast",
+      "region_name": "Волгоградская область",
+      "name": "Волгоград",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "vologda-oblast",
+      "region_name": "Вологодская область",
+      "name": "Вологда",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "voronezhskaya-oblast",
+      "region_name": "Воронежская область",
+      "name": "Воронеж",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "zaporozhskaya-oblast",
+      "region_name": "Запорожская область",
+      "name": "Мелитополь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "disputed",
+      "verification_status": "pending_territorial_review"
+    },
+    {
+      "region_slug": "ivanovskaya-oblast",
+      "region_name": "Ивановская область",
+      "name": "Иваново",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "irkutskaya-oblast",
+      "region_name": "Иркутская область",
+      "name": "Иркутск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kaliningradskaya-oblast",
+      "region_name": "Калининградская область",
+      "name": "Калининград",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kaluzhskaya-oblast",
+      "region_name": "Калужская область",
+      "name": "Калуга",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kemerovskaya-oblast",
+      "region_name": "Кемеровская область - Кузбасс",
+      "name": "Кемерово",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kirovskaya-oblast",
+      "region_name": "Кировская область",
+      "name": "Киров",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kostromskaya-oblast",
+      "region_name": "Костромская область",
+      "name": "Кострома",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kurganskaya-oblast",
+      "region_name": "Курганская область",
+      "name": "Курган",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "kurskaya-oblast",
+      "region_name": "Курская область",
+      "name": "Курск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "leningradskaya-oblast",
+      "region_name": "Ленинградская область",
+      "name": "Гатчина",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "lipetskaya-oblast",
+      "region_name": "Липецкая область",
+      "name": "Липецк",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "magadanskaya-oblast",
+      "region_name": "Магаданская область",
+      "name": "Магадан",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "moskovskaya-oblast",
+      "region_name": "Московская область",
+      "name": "Москва",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "murmanskaya-oblast",
+      "region_name": "Мурманская область",
+      "name": "Мурманск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "nizhegorodskaya-oblast",
+      "region_name": "Нижегородская область",
+      "name": "Нижний Новгород",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "novgorodskaya-oblast",
+      "region_name": "Новгородская область",
+      "name": "Великий Новгород",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "novosibirskaya-oblast",
+      "region_name": "Новосибирская область",
+      "name": "Новосибирск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "omskaya-oblast",
+      "region_name": "Омская область",
+      "name": "Омск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "orenburgskaya-oblast",
+      "region_name": "Оренбургская область",
+      "name": "Оренбург",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "orlovskaya-oblast",
+      "region_name": "Орловская область",
+      "name": "Орёл",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "penzenskaya-oblast",
+      "region_name": "Пензенская область",
+      "name": "Пенза",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "pskovskaya-oblast",
+      "region_name": "Псковская область",
+      "name": "Псков",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "rostovskaya-oblast",
+      "region_name": "Ростовская область",
+      "name": "Ростов-на-Дону",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "ryazanskaya-oblast",
+      "region_name": "Рязанская область",
+      "name": "Рязань",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "samarskaya-oblast",
+      "region_name": "Самарская область",
+      "name": "Самара",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "saratovskaya-oblast",
+      "region_name": "Саратовская область",
+      "name": "Саратов",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "sakhalinskaya-oblast",
+      "region_name": "Сахалинская область",
+      "name": "Южно-Сахалинск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "sverdlovskaya-oblast",
+      "region_name": "Свердловская область",
+      "name": "Екатеринбург",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "smolenskaya-oblast",
+      "region_name": "Смоленская область",
+      "name": "Смоленск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "tambovskaya-oblast",
+      "region_name": "Тамбовская область",
+      "name": "Тамбов",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "tverskaya-oblast",
+      "region_name": "Тверская область",
+      "name": "Тверь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "tomskaya-oblast",
+      "region_name": "Томская область",
+      "name": "Томск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "tulskaya-oblast",
+      "region_name": "Тульская область",
+      "name": "Тула",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "tyumenskaya-oblast",
+      "region_name": "Тюменская область",
+      "name": "Тюмень",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "ulyanovskaya-oblast",
+      "region_name": "Ульяновская область",
+      "name": "Ульяновск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "khersonskaya-oblast",
+      "region_name": "Херсонская область",
+      "name": "Геническ",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "disputed",
+      "verification_status": "pending_territorial_review"
+    },
+    {
+      "region_slug": "chelyabinskaya-oblast",
+      "region_name": "Челябинская область",
+      "name": "Челябинск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "yaroslavskaya-oblast",
+      "region_name": "Ярославская область",
+      "name": "Ярославль",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "moscow",
+      "region_name": "Москва",
+      "name": "Москва",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "saint-petersburg",
+      "region_name": "Санкт-Петербург",
+      "name": "Санкт-Петербург",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "sevastopol",
+      "region_name": "Севастополь",
+      "name": "Севастополь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "disputed",
+      "verification_status": "pending_territorial_review"
+    },
+    {
+      "region_slug": "jewish-autonomous-oblast",
+      "region_name": "Еврейская автономная область",
+      "name": "Биробиджан",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "nenets-autonomous-okrug",
+      "region_name": "Ненецкий автономный округ",
+      "name": "Нарьян-Мар",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "khanty-mansi-autonomous-okrug",
+      "region_name": "Ханты-Мансийский автономный округ - Югра",
+      "name": "Ханты-Мансийск",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "chukotka-autonomous-okrug",
+      "region_name": "Чукотский автономный округ",
+      "name": "Анадырь",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    },
+    {
+      "region_slug": "yamalo-nenets-autonomous-okrug",
+      "region_name": "Ямало-Ненецкий автономный округ",
+      "name": "Салехард",
+      "settlement_type": "city",
+      "role": "administrative_center",
+      "territorial_status": "not_disputed",
+      "verification_status": "pending_source_verification"
+    }
+  ]
+}
