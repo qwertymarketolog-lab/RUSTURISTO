@@ -51,3 +51,30 @@ Also retain all other rows from the generated comparison CSV for the final revie
 - NGA ZIP retrieval from `geonames.nga.mil` is still blocked by the authoritative DNS failure recorded in the NGA review. The UNGEGN records above expose NGA GNS as their coordinate source, but are not a substitute for the requested archived NGA Russia ZIP comparison.
 - The four independent cases above do not settle the remaining 10+ km/2+ km cohort or establish a universal preferred coordinate source.
 - The eight GeoNames ambiguous matches remain excluded from unique-match distance analysis until manually resolved.
+
+
+## Second review pass: nine centres with differences above 2 km
+
+Independent/reference coordinates below are compared to the PCGN point and the GeoNames point. Distances in the final column are recalculated with the same spherical great-circle method (rounded to 0.1 m); they are not new source coordinates.
+
+| Centre | PCGN | GeoNames | Independent/reference coordinate | Distance to PCGN | Source and interpretation |
+|---|---|---|---|---:|---|
+| Krasnoyarsk | 56.018333, 92.867222 | 56.037420, 92.931360 | 56.0008, 92.8860 | 2,272.3 m | Mapcarta page identifies an OSM city node (place=city): https://mapcarta.com/Krasnoyarsk . It is closer to PCGN than GeoNames, but remains an OSM reference point, not an official administrative point. |
+| Kemerovo | 55.333333, 86.083333 | 55.354170, 86.104350 | 55.333333, 86.083333 | 0.0 m | UNGEGN City Details (ID 1598) explicitly gives NGA GNS as coordinate source: https://ungegn.un.org/dashboard/cities/details?id=1598 . This independently accessible reference reproduces PCGN exactly; it is not independent of NGA provenance. |
+| Petropavlovsk-Kamchatsky | 53.044444, 158.650833 | 53.063930, 158.627510 | 53.0569, 158.6220 | 2,373.3 m | Mapcarta identifies an OSM place=city node: https://mapcarta.com/Petropavlovsk-Kamchatsky . This point is marginally closer to PCGN than GeoNames (2,669.2 m), but does not settle which city reference point is intended. |
+| Gorno-Altaysk | 51.956111, 85.955000 | 51.960560, 85.918920 | 51.9578, 85.9637 | 625.0 m | Mapcarta identifies an OSM place=city node: https://mapcarta.com/Gorno-Altaisk . It is substantially closer to PCGN than GeoNames. |
+| Khabarovsk | 48.482778, 135.083889 | 48.462040, 135.097100 | 48.4813, 135.0763 | 583.0 m | Mapcarta identifies an OSM place=city node: https://mapcarta.com/Khabarovsk . It is substantially closer to PCGN than GeoNames. OSM Wiki separately gives rounded 48.47, 135.09: https://wiki.openstreetmap.org/wiki/Khabarovsk . |
+| Barnaul | 53.360556, 83.763611 | 53.361990, 83.727860 | 53.360556, 83.763611 | 0.0 m | UNGEGN City Details (ID 1569) explicitly gives NGA GNS as coordinate source: https://ungegn.un.org/dashboard/cities/details?id=1569 . Exact reproduction of PCGN; same NGA provenance, not a wholly independent geodetic survey. |
+| Omsk | 55.000000, 73.400000 | 54.992440, 73.368590 | 55.000000, 73.400000 | 0.0 m | UNGEGN City Details (ID 1649) explicitly gives NGA GNS as coordinate source: https://ungegn.un.org/dashboard/cities/details?id=1649 . Exact reproduction of PCGN; same NGA provenance. |
+| Lipetsk | 52.603056, 39.570833 | 52.587600, 39.551510 | 52.618611, 39.568889 | 1,734.6 m | UNGEGN City Details (ID 1614) gives NGA GNS as coordinate source: https://ungegn.un.org/dashboard/cities/details?id=1614 . This reference is closer to PCGN than GeoNames, but differs from PCGN by about 1.7 km. |
+| Novosibirsk | 55.041389, 82.934722 | 55.022590, 82.931750 | 55.041111, 82.934444 | 35.6 m | UNGEGN City Details (ID 1644) gives NGA GNS as coordinate source: https://ungegn.un.org/dashboard/cities/details?id=1644 . Very close to PCGN (35.6 m), versus 2,098.9 m for GeoNames; same NGA provenance. |
+
+### Provisional findings
+
+- For Krasnoyarsk, Gorno-Altaysk, Khabarovsk, and Novosibirsk, the retrieved OSM/UNGEGN reference point is materially closer to PCGN than to the GeoNames point.
+- For Kemerovo, Barnaul, and Omsk, UNGEGN reproduces PCGN exactly and explicitly attributes its coordinates to NGA GNS. This is corroboration of the PCGN transcription, but not an independent source family.
+- For Petropavlovsk-Kamchatsky, the OSM city node is only slightly closer to PCGN than the GeoNames point; retain as unresolved.
+- For Lipetsk, the UNGEGN/NGA point is closer to PCGN, but both sources differ by more than 1 km; retain as unresolved.
+- GeoNames itself warns that GNS coordinates are approximate and intended for finding places. GeoNames coordinate distance alone must not be treated as a quality verdict.
+
+No canonical coordinates, PCGN input, or main register were changed. The NGA Russia ZIP acquisition workflow remains blocked by the previously documented authoritative DNS issue; UNGEGN references that attribute their points to NGA GNS do not replace a reproducible archived NGA ZIP run.
