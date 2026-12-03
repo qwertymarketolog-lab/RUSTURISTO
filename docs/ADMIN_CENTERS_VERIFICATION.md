@@ -87,3 +87,19 @@ Created `data/catalog/review/administrative-centers-evidence-register.csv` for a
 Initial source discovery found legal-text or government reference material for 11 centers: Махачкала, Улан-Удэ, Уфа, Магас, Нальчик, Черкесск, Петрозаводск, Йошкар-Ола, Саранск, Казань, Кызыл. Source quality is differentiated: some URLs are regional-government or ministry publications, while several legal texts are currently available through legal-reference reproductions and still require confirmation against the original regional official publication. Магас currently has only a government reference page in this initial batch, not a cited regional normative act. These records are therefore not marked fully verified.
 
 Coordinate verification has not yet been completed: all 89 rows remain `not_checked` in the evidence register; no coordinates have been copied into the canonical register. No record has been promoted to verified/published by this update.
+
+## Координатная сверка — первая партия (03.12.2026)
+
+Найден независимый опубликованный географический справочник Permanent Committee on Geographical Names (PCGN), *Russia Toponymic Factfile 2022*, таблица административных центров (стр. 5–8). В таблице явно приведены русское название субъекта, административный центр и координата точки центра. Источник содержит координаты в градусах/минутах/секундах с точностью записи до 1 секунды дуги. Это справочная координата центра населённого пункта, а не доказанный геометрический центроид муниципальной границы и не первичный российский государственный геодезический источник.
+
+В evidence register добавлены первые 12 координатных кандидатов: Барнаул, Уфа, Улан-Удэ, Махачкала, Магас, Нальчик, Черкесск, Петрозаводск, Йошкар-Ола, Саранск, Казань и Кызыл. Координаты преобразованы из DMS в WGS84 decimal degrees; исходный источник и оговорка о точности записаны. Статус — `single_reference_candidate`, второй независимый геопространственный источник ещё не добавлен. Поэтому эти координаты не переносятся в основной реестр и не считаются верифицированными.
+
+Источник: https://www.ecoi.net/en/file/local/2093266/Russia_Toponymic_Factfile_2022.pdf (PCGN, Crown Copyright 2022; таблица centre location).
+
+Дополнительно найден текст Закона Алтайского края от 08.10.2001 № 69-ЗС, статья 1, прямо устанавливающий Барнаул административным центром. Пока доступна правовая репродукция ГАРАНТ; первичная официальная публикация закона ещё должна быть подтверждена. Запись не повышена до fully verified.
+
+Текущий статус после партии:
+- 89 записей остаются в evidence register;
+- 12 координатных кандидатов с одним опубликованным источником; 77 координат ещё не внесены;
+- правовые материалы найдены для 12 центров, но не все подтверждены первичным региональным источником;
+- ни одна запись не переведена в `verified/published`, основной реестр не изменялся.
