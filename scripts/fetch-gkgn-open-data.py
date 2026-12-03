@@ -54,31 +54,33 @@ def select_resources(links, page_url):
     return data, structure
 
 
-def request_bytes(url, referer, timeout=40):
+def request_bytes(url, referer, timeout=40, context=None):
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "text/html,text/csv,application/zip,application/octet-stream,*/*;q=0.8",
         "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.5",
         "Referer": referer,
     })
-    with urllib.request.urlopen(request, context=ssl.create_default_context(), timeout=timeout) as response:
+    with urllib.request.urlopen(request, context=context or ssl.create_default_context(), timeout=timeout) as response:
         body = response.read()
         return body, response.status, response.headers.get("Content-Type", ""), response.headers.get("Last-Modified")
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", required=True)
+    parser.add_argument('--out', required=True)
+    parser.add_argument('--ca-cert')
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    context = ssl.create_default_context(cafile=args.ca_cert) if args.ca_cert else ssl.create_default_context()
     checked_at = datetime.now(timezone.utc).isoformat()
     result = {"source": "Rosreestr national GKGN open data", "checked_at": checked_at, "page_attempts": [], "resources": []}
     selected_page = None
     page_bytes = None
     for page_url in PAGES:
         try:
-            page_bytes, status, content_type, modified = request_bytes(page_url, "https://rosreestr.gov.ru/")
+            page_bytes, status, content_type, modified = request_bytes(page_url, "https://rosreestr.gov.ru/", context=context)
             selected_page = page_url
             (out / "gkgn-open-data-page.html").write_bytes(page_bytes)
             result["page_attempts"].append({"url": page_url, "status": status, "content_type": content_type, "last_modified": modified})
@@ -94,7 +96,7 @@ def main():
         for key, items in (("data", data_links[:3]), ("structure", structure_links[:3])):
             for index, item in enumerate(items):
                 try:
-                    body, status, content_type, modified = request_bytes(item["url"], selected_page)
+                    body, status, content_type, modified = request_bytes(item["url"], selected_page, context=context)
                     suffix = Path(urlparse(item["url"]).path).suffix or ".bin"
                     filename = f"{key}-{index+1}{suffix}"
                     target = out / filename
