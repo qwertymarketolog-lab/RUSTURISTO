@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -22,6 +24,15 @@ class GKGNDiscoveryTests(unittest.TestCase):
             "https://catalog.example/files/register.pdf",
             "https://example.org/data.csv",
         ])
+
+    def test_manifest_writer_produces_valid_json_with_trailing_newline(self):
+        inventory = {"pages_captured": 0, "pages": []}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "discovery.json"
+            MODULE.write_manifest(path, inventory)
+            raw = path.read_text(encoding="utf-8")
+            self.assertTrue(raw.endswith("\n"))
+            self.assertEqual(json.loads(raw), inventory)
 
     def test_catalog_targets_are_the_two_official_pages(self):
         self.assertIn("rosreestr.gov.ru", MODULE.PAGES["rosreestr_csv_catalog"])
