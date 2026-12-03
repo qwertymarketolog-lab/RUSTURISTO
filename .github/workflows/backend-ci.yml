@@ -43,7 +43,8 @@ jobs:
       - name: Verify migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
-          docker compose exec -T db psql -U rusturisto -d rusturisto -c "SELECT to_regclass('public.places'), count(*) FROM schema_migrations HAVING to_regclass('public.places') IS NOT NULL AND count(*) = 1"
+          result=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT (to_regclass('public.places') IS NOT NULL)::text || '|' || count(*)::text FROM schema_migrations")
+          test "$result" = "true|1"
       - name: Stop Docker Compose stack
         if: always()
         run: docker compose down
