@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 
 PAGE = "https://rosstat.gov.ru/classification?print=1"
@@ -69,7 +69,8 @@ class AnchorParser(HTMLParser):
 
 
 def download(url, context, timeout=40):
-    request = urllib.request.Request(url, headers={
+    request_url = quote(url, safe=":/?&=%#")
+    request = urllib.request.Request(request_url, headers={
         "User-Agent": USER_AGENT,
         "Accept": "*/*",
     })
