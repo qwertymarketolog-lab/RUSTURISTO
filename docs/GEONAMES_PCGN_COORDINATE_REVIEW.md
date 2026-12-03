@@ -1,0 +1,60 @@
+# GeoNames ↔ PCGN: сверка координат 83 административных центров
+
+## Назначение
+
+Процесс загружает официальные файлы GeoNames Russia (RU.zip) и admin1CodesASCII.txt, фиксирует URL, HTTP Last-Modified (если сервер его передал), время получения, размер и SHA-256. Сопоставление выполняется по нормализованным вариантам названия населённого пункта внутри явно заданного GeoNames ADM1 региона.
+
+GeoNames ADM1-коды отличаются от GENC ADM1 кодов NGA. Поэтому используется отдельный файл data/catalog/review/geonames-admin1-crosswalk-83.csv. Каждый код и английское имя сверяются с официальным admin1CodesASCII.txt; присутствие кода дополнительно проверяется в RU.zip.
+
+## Официальные источники
+
+- GeoNames Data & Web Services: https://www.geonames.org/export/
+- Каталог выгрузок: https://download.geonames.org/export/dump/
+- Russia extract: https://download.geonames.org/export/dump/RU.zip
+- ADM1 reference: https://download.geonames.org/export/dump/admin1CodesASCII.txt
+- Формат данных: https://download.geonames.org/export/dump/readme.txt
+
+GeoNames публикует ежедневные выгрузки и отдельные архивы стран. Russia extract содержит geonameid, name, asciiname, alternatenames, координаты, feature class/code и административные коды. Учитываются только населённые пункты класса P и коды PPL/PPLC/PPLA*.
+
+## Входы
+
+- pcgn-administrative-centers-83.csv: существующие координаты PCGN и алиасы; файл не изменяется.
+- geonames-admin1-crosswalk-83.csv: отдельное соответствие 83 region_slug → GeoNames ADM1 code/name.
+
+Crosswalk содержит коды RU.xx из справочника GeoNames. Они не являются кодами NGA GENC RU-xx. При каждом запуске значения проверяются по скачанному справочнику и архиву страны. Соответствие административных моделей не является юридическим доказательством статуса центра.
+
+## Запуск
+
+```bash
+python3 scripts/compare-geonames-pcgn-centers.py \
+  --pcgn-csv data/catalog/review/pcgn-administrative-centers-83.csv \
+  --crosswalk-csv data/catalog/review/geonames-admin1-crosswalk-83.csv \
+  --out-dir data/catalog/review/geonames-pcgn
+```
+
+Для ручного переноса официальных файлов:
+
+```bash
+python3 scripts/compare-geonames-pcgn-centers.py \
+  --pcgn-csv data/catalog/review/pcgn-administrative-centers-83.csv \
+  --crosswalk-csv data/catalog/review/geonames-admin1-crosswalk-83.csv \
+  --ru-zip /path/to/RU.zip --admin1-file /path/to/admin1CodesASCII.txt
+```
+
+## Результаты
+
+- RU.zip и admin1CodesASCII.txt — оригинальные файлы, если их загружал скрипт;
+- manifest.json — URL, Last-Modified, время получения, SHA-256 и статистика;
+- pcgn-geonames-coordinate-comparison.csv — 83 строки сравнения, расстояние, GeoNames ID, ADM1 и feature code;
+- ambiguous-matches.csv — несколько совпадений в одном ADM1;
+- missing-matches.csv — совпадений нет.
+
+Уникальное совпадение по имени и ADM1 не означает юридическую верификацию. Расстояние — разница между опубликованными точками, а не оценка геодезической точности.
+
+## Инварианты
+
+- Ровно 83 уникальных region_slug и 83 уникальных GeoNames ADM1 code.
+- PCGN-файл и канонический administrative-centers-verification.csv не изменяются.
+- Координаты не заменяются автоматически.
+- NGA workflow и его исходники остаются без изменений; NGA-процесс отложен.
+- Результаты остаются review-only до ручной проверки.
