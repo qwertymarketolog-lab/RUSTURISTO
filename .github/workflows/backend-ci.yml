@@ -2,7 +2,7 @@ name: Tourism catalog CI
 on:
   push:
     branches: [product/backend-foundation, product/tourism-catalog, product/catalog-data-mobile]
-    paths: ["src/**","tests/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/backend-ci.yml"]
+    paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/**"]
   pull_request:
     paths: ["src/**","tests/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/backend-ci.yml"]
 permissions:
