@@ -64,7 +64,7 @@ def match_okato(register, rows, release, digest):
                 continue
             name_key = norm(row[5])
             exact_city = name_key == city_key and row[0] in region_prefixes
-            external_federal_center = bool(center_rows and row[0] not in region_prefixes and city_key in name_key and row[1:4] == ["000","000","000"])
+            external_federal_center = bool(center_rows and row[0] not in region_prefixes and name_key.startswith("город " + city_key) and row[1:4] == ["000","000","000"])
             federal_city_subject = bool(same_federal_subject and row[0] in region_prefixes and city_key in name_key and row[1:4] == ["000","000","000"])
             if exact_city or external_federal_center or federal_city_subject:
                 candidates.append(row)
