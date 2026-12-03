@@ -30,7 +30,7 @@ async function importRegions(pool, dataset = loadRegionDataset()) {
       [region.slug,region.name,region.region_type,region.administrative_basis,region.international_status,region.status_note]
     );
     ids.set(region.name,result.rows[0].id);
-    for (const source of dataset.sources) {
+    for (const source of dataset.sources.filter(item => !item.applies_to || item.applies_to === "all" || (item.applies_to === "disputed" && region.international_status === "disputed"))) {
       await pool.query(
         `INSERT INTO region_sources (region_id,source_name,source_url,checked_at,notes)
          VALUES ($1,$2,$3,now(),$4)
