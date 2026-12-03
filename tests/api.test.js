@@ -3,6 +3,7 @@ const assert=require("node:assert/strict");
 const request=require("supertest");
 const {createApp}=require("../src/app");
 const {loadConfig}=require("../src/config");
+const {parsePoint,stripHtml}=require("../src/data/import-unesco");
 const config={corsOrigin:"http://localhost:5173"};
 function makePool(handler=async()=>({rows:[],rowCount:0})){
  const pool={calls:[],query:async(sql,values=[])=>{pool.calls.push({sql,values});return handler(sql,values);}};
@@ -18,3 +19,19 @@ test("regions and categories are read from PostgreSQL",async()=>{const pool=make
 test("places listing supports search and all catalog filters",async()=>{const pool=makePool(async(sql)=>sql.startsWith("SELECT count")?{rows:[{total:1}],rowCount:1}:{rows:[{slug:"lake-house",name:"Дом у озера"}],rowCount:1});const app=createApp({config,pool});const r=await request(app).get("/api/v1/places?q=озеро&region=volga&category=hotels&attributes=%7B%22pool%22%3Atrue%7D&verified=true&min_lat=50&max_lat=60&min_lon=30&max_lon=40");assert.equal(r.status,200);assert.equal(r.body.data[0].slug,"lake-house");assert.deepEqual(r.body.pagination,{page:1,limit:20,total:1,pages:1});assert.equal(pool.calls.length,2);assert.deepEqual(pool.calls[0].values,["%озеро%","%озеро%","%озеро%","%озеро%","volga","volga","hotels",JSON.stringify({pool:true}),50,60,30,40]);assert.match(pool.calls[0].sql,/attributes @>/);});
 test("places listing rejects invalid pagination, sort, attributes and bounds",async()=>{const app=createApp({config,pool:makePool()});assert.equal((await request(app).get("/api/v1/places?page=0")).status,400);assert.equal((await request(app).get("/api/v1/places?sort=arbitrary")).status,400);assert.equal((await request(app).get("/api/v1/places?attributes=bad")).body.error.code,"INVALID_ATTRIBUTES");assert.equal((await request(app).get("/api/v1/places?min_lat=0")).body.error.code,"INVALID_BOUNDS");});
 test("place detail returns source provenance and 404 for missing place",async()=>{const pool=makePool(async()=>({rows:[{slug:"museum",sources:[{name:"Official site"}]}],rowCount:1}));const app=createApp({config,pool});const found=await request(app).get("/api/v1/places/museum");assert.equal(found.body.data.sources[0].name,"Official site");const missing=await request(createApp({config,pool:makePool(async()=>({rows:[],rowCount:0}))})).get("/api/v1/places/nope");assert.equal(missing.status,404);});
+
+test("catalog importer validates coordinates and sanitizes attribution metadata",()=>{
+ assert.deepEqual(parsePoint("Point(37.6173 55.7558)"),{latitude:55.7558,longitude:37.6173});
+ assert.equal(parsePoint("Point(190 95)"),null);
+ assert.equal(parsePoint("not-a-point"),null);
+ assert.equal(stripHtml("<a href='#'>Автор</a>&nbsp;&amp; фото"),"Автор & фото");
+});
+test("place detail SQL exposes image license and source attribution",async()=>{
+ const pool=makePool(async()=>({rows:[{slug:"kizhi",media:[{license:"CC BY-SA 4.0",author:"Photographer"}],sources:[{name:"UNESCO"}]}],rowCount:1}));
+ const app=createApp({config,pool});
+ const r=await request(app).get("/api/v1/places/kizhi");
+ assert.equal(r.status,200);
+ assert.equal(r.body.data.media[0].license,"CC BY-SA 4.0");
+ assert.equal(r.body.data.sources[0].name,"UNESCO");
+ assert.match(pool.calls[0].sql,/place_media/);
+});
