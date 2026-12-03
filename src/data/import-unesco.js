@@ -46,6 +46,13 @@ async function fetchWikidataRows(properties) {
   return payload.results.bindings;
 }
 
+async function checkOfficialUnescoPage(url) {
+  const response = await fetch(url, {headers: {"user-agent": USER_AGENT}, signal: AbortSignal.timeout(30000)});
+  if (!response.ok) return false;
+  const page = await response.text();
+  return /UNESCO|World Heritage/i.test(page);
+}
+
 async function fetchCommonsImage(filename) {
   const params = new URLSearchParams({
     action: "query",
@@ -64,14 +71,18 @@ async function fetchCommonsImage(filename) {
   const license = stripHtml(metadata.LicenseShortName?.value);
   if (!license || !ALLOWED_LICENSE.test(license)) return null;
   const title = page.title || "File:" + filename;
+  const author = stripHtml(metadata.Artist?.value);
+  const creditLine = stripHtml(metadata.Credit?.value) || author;
+  const licenseUrl = metadata.LicenseUrl?.value || null;
+  if (/^CC BY/i.test(license) && (!creditLine || !licenseUrl)) return null;
   return {
     mediaUrl: info.url,
     thumbnailUrl: info.thumburl || info.url,
     sourcePageUrl: "https://commons.wikimedia.org/wiki/" + encodeURIComponent(title.replace(/ /g, "_")).replace(/%3A/g, ":"),
-    author: stripHtml(metadata.Artist?.value),
-    creditLine: stripHtml(metadata.Credit?.value) || stripHtml(metadata.Artist?.value),
+    author,
+    creditLine,
     licenseName: license,
-    licenseUrl: metadata.LicenseUrl?.value || null
+    licenseUrl
   };
 }
 
@@ -110,6 +121,7 @@ async function importCatalog(pool) {
     const name = row.itemLabel?.value || row.itemDescription?.value || property.slug;
     const description = row.itemDescription?.value || ("Объект Всемирного наследия ЮНЕСКО № " + property.unesco_id + ".");
     const officialSite = "https://whc.unesco.org/en/list/" + property.unesco_id + "/";
+    if (!await checkOfficialUnescoPage(officialSite)) { console.warn("SKIP " + property.slug + ": UNESCO source page could not be verified"); skipped++; continue; }
     const wikidataUrl = row.item.value;
     const category = await pool.query("SELECT id FROM categories WHERE slug = $1 AND is_active = true", [property.category]);
     if (!category.rowCount) throw new Error("Missing category seed: " + property.category);
