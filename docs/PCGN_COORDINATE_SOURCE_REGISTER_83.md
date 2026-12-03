@@ -98,3 +98,14 @@ https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47182785507
 The OSM nodes are useful independent reference evidence but are not official administrative-centre coordinates. Five register rows lacked explicit node IDs; three were recovered from the supplemental triage file, leaving Gorno-Altaisk and Khabarovsk unresolved in the source register. See `docs/COORDINATE_OUTLIER_TRIAGE_2026-12-03.md` for the seven priority outliers and the first official GKGN coordinate found for Vladivostok.
 
 The official Roskadastr GKGN regional PDF fetcher is `scripts/fetch-gkgn-registers.py`; it supports all 89 regions. The current CI run probes two known current PDFs first; both returned HTTP 403 even with verified TLS and browser headers, so no regional PDF was downloaded. The national GKGN CSV endpoint was attempted on both rosreestr.gov.ru host variants; both requests timed out from the GitHub runner, so no national dataset bytes were acquired.
+
+
+## Official GKGN regional PDF references — 2026-12-04
+
+Five official regional GKGN PDFs have been found and their settlement-coordinate records transcribed into:
+`data/catalog/review/pcgn-geonames/official-gkgn-coordinate-references-2026-12-04.csv`.
+
+The centers are Tula, Veliky Novgorod, Khanty-Mansiysk, Vladivostok and Yekaterinburg. Their GKGN-to-PCGN differences are approximately 3,472 m, 4,328 m, 1,605 m, 1,586 m and 1,349 m respectively. These are settlement-name coordinates, not necessarily administrative-building or city-centroid points. All remain `reference_candidate_only`; no source coordinate was promoted to the canonical register.
+
+Details, original DMS values, GKGN record numbers, source dates and official PDF links:
+`docs/OFFICIAL_GKGN_COORDINATE_REFERENCES_2026-12-04.md`.
