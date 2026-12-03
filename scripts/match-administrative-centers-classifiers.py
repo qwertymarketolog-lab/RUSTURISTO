@@ -40,7 +40,7 @@ def find_region_rows(okato_rows, region_name):
         return []
     rows = []
     for row in okato_rows:
-        if row[4] != "1" or row[1:4] != ["000","000","000"]:
+        if row[4] != "1" or row[2:4] != ["000","000"]:
             continue
         candidate = norm_region(row[5])
         if candidate == key or (candidate and key in candidate) or (candidate and candidate in key):
