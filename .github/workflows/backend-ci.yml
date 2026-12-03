@@ -74,6 +74,7 @@ jobs:
 
   classifier-review:
     continue-on-error: true
+    timeout-minutes: 15
     permissions:
       contents: write
     if: github.ref == 'refs/heads/data/administrative-centers-verification-2026-12-03'
@@ -171,8 +172,8 @@ jobs:
           curl --fail --location --retry 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" https://rosstat.gov.ru/opendata/7708234640-okato --output .tmp/classifiers/okato-passport.html
           curl --fail --location --retry 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" https://rosstat.gov.ru/opendata/7708234640-oktmo --output .tmp/classifiers/oktmo-passport.html
           sha256sum .tmp/classifiers/*-passport.html
-          grep -oiE '.{0,120}data-20260801T1408-structure-20140709T1807.csv.{0,120}' .tmp/classifiers/okato-passport.html | head -5 || true
-          grep -oiE '.{0,120}data-20261001T1110-structure-20260210T1102.csv.{0,120}' .tmp/classifiers/oktmo-passport.html | head -5 || true
+          grep -oiE '.{0,120}data-20261101T1011-structure-20140709T1807.csv.{0,120}' .tmp/classifiers/okato-passport.html | head -5 || true
+          grep -oiE '.{0,120}data-20261001T1010-structure-20260210T1102.csv.{0,120}' .tmp/classifiers/oktmo-passport.html | head -5 || true
       - name: Preserve Rosstat passport HTML for link resolution
         uses: actions/upload-artifact@v4
         with:
