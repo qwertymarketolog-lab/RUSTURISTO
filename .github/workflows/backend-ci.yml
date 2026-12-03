@@ -111,33 +111,6 @@ jobs:
           path: .tmp/osm-evidence/
           if-no-files-found: error
           retention-days: 90
-      - name: Probe direct GKGN PDF access for known current regional registers
-        run: |
-          set -euo pipefail
-          python3 scripts/fetch-gkgn-registers.py \
-            --regions data/catalog/regions-russia.json \
-            --out .tmp/gkgn \
-            --only "Приморский край,Свердловская область" \
-            --delay 0.1 \
-            --timeout 8
-      - name: Preserve official GKGN regional registers
-        uses: actions/upload-artifact@v4
-        with:
-          name: official-gkgn-regional-registers
-          path: .tmp/gkgn/
-          if-no-files-found: error
-          retention-days: 90
-      - name: Attempt national Rosreestr GKGN open-data CSV
-        run: |
-          set -euo pipefail
-          python3 scripts/fetch-gkgn-open-data.py --out .tmp/gkgn-open-data
-      - name: Preserve national GKGN open-data retrieval evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: national-gkgn-open-data
-          path: .tmp/gkgn-open-data/
-          if-no-files-found: error
-          retention-days: 90
       - name: Diagnose Rosstat TLS certificate chain without bypassing validation
         continue-on-error: true
         run: |
@@ -163,6 +136,34 @@ jobs:
           test "$actual" = "$expected"
           openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -subject -issuer -dates
           echo "Official Russian Trusted Root CA fingerprint verified: $actual"
+      - name: Probe direct GKGN PDF access for known current regional registers
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch-gkgn-registers.py \
+            --regions data/catalog/regions-russia.json \
+            --out .tmp/gkgn \
+            --only "Приморский край,Свердловская область" \
+            --delay 0.1 \
+            --timeout 8 \
+            --ca-cert .tmp/certs/russian-trusted-root-ca.pem
+      - name: Preserve official GKGN regional registers
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-gkgn-regional-registers
+          path: .tmp/gkgn/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Attempt national Rosreestr GKGN open-data CSV
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch-gkgn-open-data.py --out .tmp/gkgn-open-data --ca-cert .tmp/certs/russian-trusted-root-ca.pem
+      - name: Preserve national GKGN open-data retrieval evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: national-gkgn-open-data
+          path: .tmp/gkgn-open-data/
+          if-no-files-found: error
+          retention-days: 90
       - name: Fetch official Rosstat classifier passports with verified TLS
         run: |
           set -euo pipefail
