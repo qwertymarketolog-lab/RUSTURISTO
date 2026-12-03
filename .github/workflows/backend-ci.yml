@@ -116,8 +116,32 @@ jobs:
       - name: Download official Rosstat classifier snapshots with verified TLS
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' --referer 'https://rosstat.gov.ru/opendata/' https://rosstat.gov.ru/opendata/7708234640-okato/data-20260801T1408-structure-20140709T1807.csv --output .tmp/classifiers/okato.csv
-          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' --referer 'https://rosstat.gov.ru/opendata/' https://rosstat.gov.ru/opendata/7708234640-oktmo/data-20261001T1110-structure-20260210T1102.csv --output .tmp/classifiers/oktmo.csv
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+          curl --fail --location --retry 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" https://rosstat.gov.ru/opendata/7708234640-okato --output .tmp/classifiers/okato-passport.html
+          curl --fail --location --retry 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" https://rosstat.gov.ru/opendata/7708234640-oktmo --output .tmp/classifiers/oktmo-passport.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin
+          class Links(HTMLParser):
+              def __init__(self): super().__init__(); self.hrefs=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'a':
+                      self.hrefs.extend(v for k,v in attrs if k == 'href' and v)
+          for key, filename in (
+              ('okato','data-20260801T1408-structure-20140709T1807.csv'),
+              ('oktmo','data-20261001T1110-structure-20260210T1102.csv')):
+              page=f'https://rosstat.gov.ru/opendata/7708234640-{key}'
+              parser=Links()
+              parser.feed(Path(f'.tmp/classifiers/{key}-passport.html').read_text(encoding='utf-8',errors='replace'))
+              candidates=[urljoin(page,href) for href in parser.hrefs if filename in href]
+              if not candidates:
+                  raise SystemExit(f'No official resource link for {filename} in {key} passport HTML')
+              print(f'{key.upper()} resource link: {candidates[0]}')
+              Path(f'.tmp/classifiers/{key}-resource-url.txt').write_text(candidates[0]+'\\n')
+          PY
+          curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer 'https://rosstat.gov.ru/opendata/7708234640-okato' "$(cat .tmp/classifiers/okato-resource-url.txt)" --output .tmp/classifiers/okato.csv
+          curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer 'https://rosstat.gov.ru/opendata/7708234640-oktmo' "$(cat .tmp/classifiers/oktmo-resource-url.txt)" --output .tmp/classifiers/oktmo.csv
           test -s .tmp/classifiers/okato.csv
           test -s .tmp/classifiers/oktmo.csv
           sha256sum .tmp/classifiers/*.csv
