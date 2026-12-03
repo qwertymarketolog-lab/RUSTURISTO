@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review-only comparison of PCGN centres with the official GeoNames Russia extract."""
 from __future__ import annotations
-import argparse, csv, hashlib, io, json, math, re, sys, urllib.request, zipfile
+import argparse, csv, hashlib, io, json, math, re, shutil, sys, urllib.request, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -131,10 +131,14 @@ def main():
     args=ap.parse_args(); out=Path(args.out_dir); out.mkdir(parents=True,exist_ok=True)
     pcgn=read_pcgn(args.pcgn_csv); cw=read_crosswalk(args.crosswalk_csv)
     if {r["region_slug"] for r in pcgn}!=set(cw): raise ValueError("PCGN and GeoNames crosswalk region slugs differ")
-    if args.ru_zip: ru=Path(args.ru_zip).read_bytes(); ru_meta={"url":"local-input","last_modified":None}
+    if args.ru_zip:
+        ru_path=Path(args.ru_zip); ru=ru_path.read_bytes(); shutil.copyfile(ru_path,out/"RU.zip")
+        ru_meta={"url":"local-input","last_modified":None,"original_path":str(ru_path)}
     else:
         ru,ru_meta=fetch(RU_URL); (out/"RU.zip").write_bytes(ru)
-    if args.admin1_file: admin=Path(args.admin1_file).read_bytes(); admin_meta={"url":"local-input","last_modified":None}
+    if args.admin1_file:
+        admin_path=Path(args.admin1_file); admin=admin_path.read_bytes(); shutil.copyfile(admin_path,out/"admin1CodesASCII.txt")
+        admin_meta={"url":"local-input","last_modified":None,"original_path":str(admin_path)}
     else:
         admin,admin_meta=fetch(ADMIN1_URL); (out/"admin1CodesASCII.txt").write_bytes(admin)
     admin_rows=parse_admin1(admin)
