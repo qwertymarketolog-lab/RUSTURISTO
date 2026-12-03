@@ -31,7 +31,9 @@ class GeoNamesComparisonTests(unittest.TestCase):
 
     def test_region_scoped_unique_ambiguous_missing(self):
         pcgn=[{"region_slug":f"r{i}","region_name":"Region","settlement_name":"Alpha","name_aliases":"Alpha City","latitude":"55","longitude":"37"} for i in range(83)]
-        cross={f"r{i}":{"geonames_admin1_code":"RU.01","geonames_admin1_name":"Adygeya Republic"} for i in range(83)}
+        cross={f"r{i}":{"geonames_admin1_code":"RU.01","geonames_admin1_name":"Adygeya Republic",
+            "region_admin1_code":f"RU.{i+1:02d}","region_admin1_name":f"Region {i}",
+            "seat_admin1_relationship":"same_administrative_division"} for i in range(83)}
         g=[{"country_code":"RU","feature_class":"P","feature_code":"PPLA","admin1_code":"01","name":"Alpha","asciiname":"Alpha","alternatenames":"Alfa","latitude":"55.001","longitude":"37.001","geonameid":"1","modification_date":"2026-01-01"}]
         out,amb,miss=m.compare(pcgn,cross,g)
         self.assertEqual(out[0]["match_status"],"unique_name_and_admin1")
