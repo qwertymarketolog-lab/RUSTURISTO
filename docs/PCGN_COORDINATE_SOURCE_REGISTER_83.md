@@ -58,19 +58,21 @@ It does **not** establish that:
 
 Large offsets must be reviewed semantically and against official municipal/regional sources. Distance is a triage measure, not an acceptance criterion.
 
-## GeoNames comparison outputs
+## GeoNames comparison outputs — preserved in GitHub
 
-The successful local GeoNames run previously reported 83 input rows, 75 unique matches, 8 ambiguous matches, and 0 missing matches. Its downloaded source archive and manifest were generated in the user's local working tree. The comparison CSV, ambiguity CSV, missing CSV and manifest were not present in the GitHub branch when this register was assembled. Accordingly, the `geonames_*` columns are preserved but blank here; do not infer that GeoNames was not run.
+The exact successful GeoNames run outputs were committed to this branch in commit `3241557` under `data/catalog/review/geonames-pcgn/`. The repository now contains the original `RU.zip`, `admin1CodesASCII.txt`, `manifest.json`, `pcgn-geonames-coordinate-comparison.csv`, `ambiguous-matches.csv`, and `missing-matches.csv`. The separate candidate and legal review files are also preserved.
 
-Before declaring the full PCGN/GeoNames comparison reproducible from the repository, commit the exact local run outputs and manifest, including the source archive hashes already recorded by the run. Do not regenerate or overwrite them merely to make this register look complete.
+Run totals: 83 input centres, 75 unique matches, 8 ambiguous groups, 0 missing groups. The GeoNames Russia archive SHA-256 is `4f3210311386517b308e55fc31834ead9507d056bdea8989a4b5530f5d09571d`; the admin1 reference SHA-256 is `2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3`. These are source provenance facts from the committed manifest, not claims of coordinate approval.
+
+The eight ambiguous groups now have a separate manual review document at `docs/GEONAMES_EIGHT_AMBIGUOUS_CENTERS_MANUAL_REVIEW_2026-12-03.md`. Preferred GeoNames candidates are recorded there, but coordinate acceptance remains review-only and legal evidence maturity varies by region.
 
 ## Next review gates
 
-1. Import and preserve the exact GeoNames run outputs and manifest in the review directory.
-2. Review all eight ambiguous GeoNames matches using candidate feature code, administrative affiliation, legal role evidence and source provenance; do not accept a candidate solely by distance or PPLA designation.
-3. Review the largest PCGN/reference offsets and all special administrative-seat relationships.
-4. Keep legal role verification separate from coordinate verification.
-5. Only after these gates are complete, prepare proposed values for the canonical register. No canonical coordinate changes are authorized by this consolidation.
+1. Complete primary legal-source checks for the eight ambiguous centres; current evidence maturity and gaps are documented in `docs/LEGAL_PRIMARY_SOURCE_REVIEW_8_CENTERS_2026-12-03.md`.
+2. Independently validate the 83 coordinate reference records. Current coverage comprises 14 preliminary checks, 11 same-NGA-family references, 1 mixed-provenance reference, 56 non-official OSM/Mapcarta references, and 1 special administrative-association case. Coverage is not verification.
+3. Replace weak OSM/Mapcarta-only evidence with independently traceable source records where possible; capture exact object IDs, geometry type, tags, access date and source lineage.
+4. Review the largest PCGN/reference offsets and special administrative-seat relationships (Moscow and Saint Petersburg/Leningrad Oblast).
+5. Keep legal role verification separate from coordinate verification. Only after all gates, prepare a proposed canonical update; no canonical changes are authorized by this review.
 
 ## Protected inputs
 
