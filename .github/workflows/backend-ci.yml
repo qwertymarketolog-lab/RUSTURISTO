@@ -54,8 +54,8 @@ jobs:
       - name: Verify catalog migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
-          result=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT (to_regclass('public.places') IS NOT NULL)::text || '|' || (to_regclass('public.regions') IS NOT NULL)::text || '|' || (to_regclass('public.categories') IS NOT NULL)::text || '|' || (to_regclass('public.place_sources') IS NOT NULL)::text || '|' || (to_regclass('public.place_media') IS NOT NULL)::text || '|' || (to_regclass('public.region_sources') IS NOT NULL)::text || '|' || count(*)::text FROM schema_migrations")
-          test "$result" = "true|true|true|true|true|true|3"
+          result=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT (to_regclass('public.places') IS NOT NULL)::text || '|' || (to_regclass('public.regions') IS NOT NULL)::text || '|' || (to_regclass('public.categories') IS NOT NULL)::text || '|' || (to_regclass('public.place_sources') IS NOT NULL)::text || '|' || (to_regclass('public.place_media') IS NOT NULL)::text || '|' || (to_regclass('public.region_sources') IS NOT NULL)::text || '|' || (to_regclass('public.place_regions') IS NOT NULL)::text || '|' || count(*)::text FROM schema_migrations")
+          test "$result" = "true|true|true|true|true|true|true|4"
           category_count=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM categories")
           test "$category_count" = "8"
       - name: Stop Docker Compose stack
