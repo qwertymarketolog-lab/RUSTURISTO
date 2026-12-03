@@ -41,6 +41,17 @@ class GeoNamesComparisonTests(unittest.TestCase):
         out,amb,miss=m.compare(pcgn,cross,[{**g[0],"admin1_code":"02"}])
         self.assertEqual(len(miss),83)
 
+    def test_external_seat_can_differ_from_region_admin1(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"crosswalk.csv"
+            lines=["region_slug;geonames_admin1_code;geonames_admin1_name;region_admin1_code;region_admin1_name;seat_admin1_relationship"]
+            lines += [f"r{i};RU.{i+1:02d};Seat {i};RU.{i+1:02d};Region {i};same_administrative_division" for i in range(83)]
+            lines[1]="r0;RU.48;Moscow;RU.47;Moscow Oblast;administrative_seat_in_separate_federal_city"
+            path.write_text("\\n".join(lines)+"\\n",encoding="utf-8")
+            crosswalk=m.read_crosswalk(path)
+            self.assertEqual(crosswalk["r0"]["geonames_admin1_code"],"RU.48")
+            self.assertEqual(crosswalk["r0"]["region_admin1_code"],"RU.47")
+
     def test_crosswalk_requires_83_unique_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"crosswalk.csv"
