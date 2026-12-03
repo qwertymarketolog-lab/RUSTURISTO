@@ -157,7 +157,42 @@
     "direct_download": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
     "validation": "Root certificate fingerprint is pinned in CI; Rosstat HTTPS requests use curl --cacert with normal hostname and certificate validation. No insecure TLS bypass."
   },
-  "matching_status": "historical_candidate_matching_pending_current_CSV_download",
+  "matching_status": "historical_candidate_matching_completed_pending_amendment_reconciliation_and_structure_schema_confirmation",
   "no_codes_written": true,
-  "no_records_verified": true
+  "no_records_verified": true,
+  "last_successful_candidate_run": {
+    "workflow_run_id": 47087551817,
+    "commit_sha": "a2cee85cc5b6344064ba9f40426215c5517edfd8",
+    "review_artifact_id": 15709526410,
+    "review_artifact_sha256": "0f50b5ba826719fbd611f232a448dceeb28d76c07adadce97d84f0f14df5e8b4"
+  },
+  "source_files": {
+    "OKATO": {
+      "rows": 188962,
+      "columns": 12,
+      "sha256": "467ec635f1b01e70203a5d551e4b30e6e2446d46edf03b51f40bda1056df8fb0"
+    },
+    "OKTMO": {
+      "rows": 186531,
+      "columns": 13,
+      "sha256": "2e3f1d24ebfcbcf050a1a706a77e7e9639a686749194bf5c6a8200ba598cf37a"
+    }
+  },
+  "candidate_summary": {
+    "regions_total": 89,
+    "OKATO": {
+      "unique_historical_candidates": 89,
+      "ambiguous": 0,
+      "not_found": 0
+    },
+    "OKTMO": {
+      "unique_historical_candidates": 85,
+      "ambiguous": 0,
+      "not_found": 0,
+      "not_applicable": 4,
+      "parent_rows_found": 85,
+      "parent_rows_missing": 0
+    },
+    "schema_note": "CSV column counts validated; official structure CSV download returned HTTP 500, so positional field labels still require independent structure/schema confirmation."
+  }
 }
