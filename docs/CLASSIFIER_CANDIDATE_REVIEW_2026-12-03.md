@@ -176,3 +176,7 @@ The separate Rosstat CSV structure endpoints still returned HTTP 500. Core code/
 - OKTMO: all 89 candidate code + КЧ pairs match the official eight DOCX volumes (manual cross-check; the CI validator is being wired in).
 
 These are classifier candidates with traceable source evidence, not yet approval to modify the canonical administrative-center register.
+
+### DOCX validator result
+
+The classifier workflow now runs `scripts/validate_classifier_docx.py` against the official documents. The eight OKTMO volumes produce 89/89 code+КЧ matches. The extracted OKATO DOCX pair produces zero extractable code rows, so the validator records `unusable_documents` for OKATO and `partial` overall rather than misreporting a mismatch. This is an evidence limitation in the supplied archive, not a failed name match.
