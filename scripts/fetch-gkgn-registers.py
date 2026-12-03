@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch official regional populated-place registers from the State Catalogue of Geographical Names."""
+"""Fetch only GKGN PDFs whose exact URLs were discovered in an official catalogue index."""
 import argparse
 import hashlib
 import json
@@ -10,19 +10,11 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import urlparse
 
-BASE = "https://kadastr.ru/upload/export_kadastr_files/"
-ALIASES = {
-    "Республика Адыгея (Адыгея)": ["Республика Адыгея", "Адыгея"],
-    "Кемеровская область - Кузбасс": ["Кемеровская область - Кузбасс", "Кемеровская область"],
-    "Республика Северная Осетия - Алания": ["Республика Северная Осетия - Алания", "Республика Северная Осетия"],
-    "Чувашская Республика - Чувашия": ["Чувашская Республика - Чувашия", "Чувашская Республика"],
-    "Ханты-Мансийский автономный округ - Югра": ["Ханты-Мансийский автономный округ - Югра", "Ханты-Мансийский автономный округ"],
-    "Москва": ["Москва", "г. Москва"],
-    "Санкт-Петербург": ["Санкт-Петербург", "г. Санкт-Петербург"],
-    "Севастополь": ["Севастополь", "г. Севастополь"],
-}
+PDF_CATALOG_URL = "https://cgkipd.ru/science/names/reestry-gkgn.php"
+ROSREESTR_CSV_CATALOG_URL = "https://rosreestr.gov.ru/opendata/7706560536svedeniyaizgosudarstvennogokatalogageograficheskikhnazvaniy/"
+ALLOWED_HOSTS = {"cgkipd.ru", "www.cgkipd.ru", "kadastr.ru", "www.kadastr.ru"}
 
 
 class FetchFailure(Exception):
@@ -36,8 +28,9 @@ def safe_slug(value):
     return value or "region"
 
 
-def candidate_names(region_name):
-    return list(dict.fromkeys(ALIASES.get(region_name, [region_name])))
+def validate_official_pdf_url(url):
+    parsed = urlparse(url or "")
+    return parsed.scheme == "https" and parsed.hostname in ALLOWED_HOSTS
 
 
 def fetch_pdf(url, timeout=20, context=None):
@@ -45,7 +38,7 @@ def fetch_pdf(url, timeout=20, context=None):
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         "Accept": "application/pdf,application/octet-stream,*/*;q=0.8",
         "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.5",
-        "Referer": "https://kadastr.ru/",
+        "Referer": "https://cgkipd.ru/",
     })
     last_error = None
     for attempt in range(3):
@@ -76,6 +69,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--regions", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--url-map", help="JSON object mapping exact region names to verified official PDF URLs")
     parser.add_argument("--delay", type=float, default=0.2)
     parser.add_argument("--timeout", type=int, default=8)
     parser.add_argument("--ca-cert")
@@ -87,6 +81,9 @@ def main():
     only = {item.strip() for item in args.only.split(",") if item.strip()}
     if only:
         regions = [item for item in regions if (item.get("name") or item.get("region_name") or "") in only]
+    url_map = json.loads(Path(args.url_map).read_text(encoding="utf-8")) if args.url_map else {}
+    if not isinstance(url_map, dict):
+        raise ValueError("--url-map must contain a JSON object")
     out = Path(args.out)
     pdf_dir = out / "pdf"
     pdf_dir.mkdir(parents=True, exist_ok=True)
@@ -98,50 +95,32 @@ def main():
         name = region.get("name") or region.get("region_name") or ""
         if not name:
             continue
+        url = url_map.get(name)
         result = {
-            "region_name": name, "status": "not_found",
+            "region_name": name, "status": "url_not_discovered",
             "source": "State Catalogue of Geographical Names (AGKGN), Roskadastr",
-            "title": "Реестр зарегистрированных в АГКГН географических названий населённых пунктов",
-            "checked_at": checked_at, "url": None, "last_modified": None,
+            "checked_at": checked_at, "url": url, "last_modified": None,
             "bytes": 0, "sha256": None, "error": None,
         }
-        errors = []
-        for alias in candidate_names(name):
-            url = BASE + quote(alias + "_202нп.pdf", safe="")
-            try:
-                body, last_modified, status = fetch_pdf(url, args.timeout, context)
-                path = pdf_dir / (safe_slug(name) + ".pdf")
-                path.write_bytes(body)
-                result.update({
-                    "status": "downloaded", "url": url, "last_modified": last_modified,
-                    "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
-                    "local_file": str(path.relative_to(out)), "http_status": status,
-                })
-                break
-            except FetchFailure as error:
-                errors.append({"status": error.status, "message": f"{alias}: {error}"})
-                if error.status == "forbidden":
-                    break
-        if result["status"] != "downloaded":
-            statuses = {item["status"] for item in errors}
-            if "forbidden" in statuses:
-                result["status"] = "forbidden"
-            elif statuses == {"not_found"}:
-                result["status"] = "not_found"
-            elif "tls_error" in statuses:
-                result["status"] = "tls_error"
-            elif "invalid_content" in statuses:
-                result["status"] = "invalid_content"
-            elif "http_error" in statuses:
-                result["status"] = "http_error"
-            elif errors:
-                result["status"] = "network_error"
+        if url:
+            if not validate_official_pdf_url(url):
+                result.update({"status": "invalid_source_url", "error": "URL is not HTTPS on an approved official catalogue host"})
             else:
-                result["status"] = "not_attempted"
-            result["error"] = " | ".join(item["message"] for item in errors) or "No URL candidate was attempted"
-            result["http_status"] = 403 if "forbidden" in statuses else 404 if statuses == {"not_found"} else None
+                try:
+                    body, last_modified, status = fetch_pdf(url, args.timeout, context)
+                    path = pdf_dir / (safe_slug(name) + ".pdf")
+                    path.write_bytes(body)
+                    result.update({
+                        "status": "downloaded", "last_modified": last_modified,
+                        "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                        "local_file": str(path.relative_to(out)), "http_status": status,
+                    })
+                except FetchFailure as error:
+                    result.update({"status": error.status, "error": str(error)})
+        else:
+            result["error"] = "Exact PDF URL has not yet been discovered from the official catalogue index; no guessed URL was requested."
         results.append(result)
-        print(f"{result['status'].upper()} {name}" + (f" — {result['url']}" if result["url"] else f" — {result['error']}"), flush=True)
+        print(f"{result['status'].upper()} {name}" + (f" — {url}" if url else " — exact source URL not discovered"), flush=True)
         if index + 1 < len(regions):
             time.sleep(max(0, args.delay))
 
@@ -150,10 +129,13 @@ def main():
         counts[item["status"]] = counts.get(item["status"], 0) + 1
     manifest = {
         "source": "PПК Роскадастр / Государственный каталог географических названий",
-        "source_base_url": BASE, "checked_at": checked_at,
-        "requested_regions": len(results), "downloaded_regions": counts.get("downloaded", 0),
+        "pdf_catalog_index": PDF_CATALOG_URL,
+        "rosreestr_csv_catalog": ROSREESTR_CSV_CATALOG_URL,
+        "checked_at": checked_at,
+        "requested_regions": len(results),
+        "downloaded_regions": counts.get("downloaded", 0),
         "status_counts": counts,
-        "license_note": "The PDFs are official factual register extracts; retain source attribution and review reuse terms before redistributing the source files.",
+        "discovery_note": "No regional PDF URL is inferred from a filename pattern. Only exact URLs discovered in the official catalogue index and supplied through --url-map are eligible for download.",
         "regions": results,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
