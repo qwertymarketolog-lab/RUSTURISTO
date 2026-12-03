@@ -129,7 +129,7 @@ jobs:
           path: .tmp/classifiers/*-passport.html
           if-no-files-found: error
           retention-days: 30
-      - name: Resolve official resource links and download CSV
+      - name: Resolve current Rosstat resource links and download CSV
         run: |
           set -euo pipefail
           UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
@@ -137,25 +137,34 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urljoin
+          import json, re
           class Links(HTMLParser):
               def __init__(self): super().__init__(); self.hrefs=[]
               def handle_starttag(self, tag, attrs):
                   if tag == 'a':
                       self.hrefs.extend(v for k,v in attrs if k == 'href' and v)
-          for key, filename in (
-              ('okato','data-20260801T1408-structure-20140709T1807.csv'),
-              ('oktmo','data-20261001T1110-structure-20260210T1102.csv')):
+          metadata={}
+          for key in ('okato','oktmo'):
               page=f'https://rosstat.gov.ru/opendata/7708234640-{key}'
               parser=Links()
               parser.feed(Path(f'.tmp/classifiers/{key}-passport.html').read_text(encoding='utf-8',errors='replace'))
-              candidates=[urljoin(page,href) for href in parser.hrefs if filename in href]
+              candidates=[urljoin(page,href) for href in parser.hrefs if re.search(r'/data-\\d{8}T\\d+-structure-[^/]+\\.csv$',href)]
               if not candidates:
-                  raise SystemExit(f'No HTML anchor found for {filename}; inspect the archived passport HTML and resolve the official resource endpoint.')
-              print(f'{key.upper()} resource link: {candidates[0]}')
-              Path(f'.tmp/classifiers/{key}-resource-url.txt').write_text(candidates[0]+'\\n')
+                  raise SystemExit(f'No current CSV resource link found in {key} passport')
+              url=candidates[0]
+              filename=url.rsplit('/',1)[-1]
+              match=re.search(r'data-(\\d{4})(\\d{2})(\\d{2})T',filename)
+              if not match:
+                  raise SystemExit(f'Cannot derive snapshot date from {filename}')
+              release='-'.join(match.groups())
+              metadata[key]={'url':url,'filename':filename,'release':release}
+              print(f'{key.upper()} current passport resource: {url} (snapshot {release})')
+          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\\n')
           PY
-          curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer 'https://rosstat.gov.ru/opendata/7708234640-okato' "$(cat .tmp/classifiers/okato-resource-url.txt)" --output .tmp/classifiers/okato.csv
-          curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer 'https://rosstat.gov.ru/opendata/7708234640-oktmo' "$(cat .tmp/classifiers/oktmo-resource-url.txt)" --output .tmp/classifiers/oktmo.csv
+          for key in okato oktmo; do
+            url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['url'])")
+            curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer "https://rosstat.gov.ru/opendata/7708234640-$key" "$url" --output ".tmp/classifiers/$key.csv"
+          done
           test -s .tmp/classifiers/okato.csv
           test -s .tmp/classifiers/oktmo.csv
           sha256sum .tmp/classifiers/*.csv
@@ -195,6 +204,8 @@ jobs:
             --oktmo .tmp/classifiers/oktmo.csv \
             --out classifier-review \
             --manifest classifier-review/manifest.json \
+            --okato-release "$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['okato']['release'])")" \
+            --oktmo-release "$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['oktmo']['release'])")" \
             --historical
       - name: Upload classifier review artifact
         uses: actions/upload-artifact@v4
