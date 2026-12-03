@@ -714,11 +714,16 @@
     {
       "region_slug": "khersonskaya-oblast",
       "region_name": "Херсонская область",
-      "name": "Геническ",
+      "name": "Херсон",
       "settlement_type": "city",
       "role": "administrative_center",
       "territorial_status": "disputed",
-      "verification_status": "pending_territorial_review"
+      "verification_status": "pending_territorial_review",
+      "source": {
+        "name": "Закон Херсонской области от 27.12.2024 № 85-ЗХО, приложение № 1 — реестр населённых пунктов",
+        "url": "https://khogov.ru/wp-content/uploads/2024/12/85-zho.pdf",
+        "notes": "В приложении город Херсон прямо обозначен как административный центр. Геническ отдельно не подменяет эту запись: источники 2025–2026 сообщают о временном размещении органов управления в Геническе; это отдельный факт о месте работы органов, а не основание переименовать административный центр в справочнике. Территориальный статус помечен disputed."
+      }
     },
     {
       "region_slug": "chelyabinskaya-oblast",
