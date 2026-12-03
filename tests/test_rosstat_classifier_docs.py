@@ -9,12 +9,28 @@ SPEC.loader.exec_module(MODULE)
 
 
 class RosstatClassifierDocsTests(unittest.TestCase):
+    def test_anchor_parser_associates_download_with_title_after_anchor(self):
+        html = """
+        <div class="document-list__item document-list__item--row">
+          <div class="document-list__item-link"><a href="/storage/mediabank/OKATO.rar">RAR</a></div>
+          <div class="document-list__item-desc">
+            <div class="document-list__item-title">Общероссийский классификатор объектов административно-территориального деления (ОКАТО) ОК 019-95</div>
+          </div>
+        </div>
+        """
+        parser = MODULE.AnchorParser()
+        parser.feed(html)
+        self.assertEqual(len(parser.links), 1)
+        self.assertIn("ОКАТО", parser.links[0]["context"])
+        okato, intro, volumes = MODULE.select_resources(parser.links, MODULE.PAGE)
+        self.assertTrue(okato["url"].endswith("/OKATO.rar"))
+
     def test_select_resources_uses_nearby_titles_when_anchor_text_is_generic(self):
         links = [
-            {"href": "/archive.rar", "text": "RAR", "context_before": "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) ОК 019-95"},
-            {"href": "/intro.docx", "text": "DOCX", "context_before": "Общероссийский классификатор территорий муниципальных образований (ОКТМО) Введение к ОКТМО"},
+            {"href": "/archive.rar", "text": "RAR", "context": "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) ОК 019-95"},
+            {"href": "/intro.docx", "text": "DOCX", "context": "Общероссийский классификатор территорий муниципальных образований (ОКТМО) Введение к ОКТМО"},
         ] + [
-            {"href": f"/volume-{n}.docx", "text": "DOCX", "context_before": f"Том {n}. Федеральный федеральный округ"}
+            {"href": f"/volume-{n}.docx", "text": "DOCX", "context": f"Том {n}. Федеральный федеральный округ"}
             for n in range(1, 9)
         ]
         okato, intro, volumes = MODULE.select_resources(links, MODULE.PAGE)
