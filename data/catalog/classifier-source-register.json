@@ -161,10 +161,10 @@
   "no_codes_written": true,
   "no_records_verified": true,
   "last_successful_candidate_run": {
-    "workflow_run_id": 47088416104,
-    "commit_sha": "802f07a6431e0db7ac7bdee38575d5de478ac74a",
-    "review_artifact_id": 15710591034,
-    "review_artifact_sha256": "406b661b390b1e9934c05b13d2fbdcb24797c842c77c735b28fcda474001ce10",
+    "workflow_run_id": 47088798561,
+    "commit_sha": "7534da6dacbd91b16372022414dee860a0baa090",
+    "review_artifact_id": 15710611388,
+    "review_artifact_sha256": "ae78cff38bbbac148b4fa4a87703446fcea5806449831a65428facfeb94a2f99",
     "versioned_review_files": [
       "data/catalog/review/administrative-centers-okato-candidates.csv",
       "data/catalog/review/administrative-centers-oktmo-candidates.csv",
@@ -188,7 +188,9 @@
     "OKATO": {
       "unique_historical_candidates": 89,
       "ambiguous": 0,
-      "not_found": 0
+      "not_found": 0,
+      "parent_rows_found": 89,
+      "parent_rows_missing": 0
     },
     "OKTMO": {
       "unique_historical_candidates": 85,
