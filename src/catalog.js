@@ -52,7 +52,7 @@ function createCatalogRouter(pool) {
       }
       if (req.query.region) {
         values.push(String(req.query.region), String(req.query.region));
-        conditions.push("(r.slug = $" + (values.length - 1) + " OR p.region = $" + values.length + ")");
+        conditions.push("(r.slug = $" + (values.length - 1) + " OR p.region = $" + values.length + " OR EXISTS (SELECT 1 FROM place_regions pr JOIN regions rr ON rr.id = pr.region_id WHERE pr.place_id = p.id AND (rr.slug = $" + (values.length - 1) + " OR rr.name = $" + values.length + ")))");
       }
       if (req.query.category) {
         values.push(String(req.query.category));
@@ -87,7 +87,7 @@ function createCatalogRouter(pool) {
       const offset = (page - 1) * limit;
       const dataValues = [...values, limit, offset];
       const result = await pool.query(
-        "SELECT p.id, p.slug, p.name, p.short_description, p.description, p.address, p.latitude, p.longitude, p.cover_image_url, p.verification_status, p.verified_at, p.last_checked_at, p.external_id, p.data_checked_at, r.slug AS region_slug, COALESCE(r.name, p.region) AS region_name, COALESCE((SELECT json_agg(json_build_object('slug', c.slug, 'name', c.name) ORDER BY c.sort_order) FROM place_categories pc JOIN categories c ON c.id = pc.category_id WHERE pc.place_id = p.id), '[]'::json) AS categories FROM places p LEFT JOIN regions r ON r.id = p.region_id WHERE " + where + " ORDER BY " + sort + " LIMIT $" + (values.length + 1) + " OFFSET $" + (values.length + 2),
+        "SELECT p.id, p.slug, p.name, p.short_description, p.description, p.address, p.latitude, p.longitude, p.cover_image_url, p.verification_status, p.verified_at, p.last_checked_at, p.external_id, p.data_checked_at, r.slug AS region_slug, COALESCE(r.name, p.region) AS region_name, COALESCE((SELECT json_agg(rr.name ORDER BY rr.name) FROM place_regions pr JOIN regions rr ON rr.id = pr.region_id WHERE pr.place_id = p.id), '[]'::json) AS regions, COALESCE((SELECT json_agg(json_build_object('slug', c.slug, 'name', c.name) ORDER BY c.sort_order) FROM place_categories pc JOIN categories c ON c.id = pc.category_id WHERE pc.place_id = p.id), '[]'::json) AS categories FROM places p LEFT JOIN regions r ON r.id = p.region_id WHERE " + where + " ORDER BY " + sort + " LIMIT $" + (values.length + 1) + " OFFSET $" + (values.length + 2),
         dataValues
       );
       const total = Number(count.rows[0].total);
