@@ -92,3 +92,17 @@ The current candidate CSV has 85 unique Section 2 settlement matches, and **all 
 1. The exact CSV field names/positions remain unverified until the Rosstat structure CSV can be retrieved or its equivalent official schema documentation is extracted. The CI workflow now records structure-download HTTP status instead of stopping the whole review.
 2. The official current OKATO archive and all eight OKTMO volumes are being downloaded from the Rosstat classification page by `scripts/fetch-rosstat-classifier-docs.py`; after artifact inspection, use these primary documents to validate every code and control number.
 3. The matcher output must be revised to distinguish official code, control number, and padded join key. No candidate code has been promoted to canonical/verified.
+
+
+### Matcher correction before accepting the earlier counts
+
+The first candidate pass incorrectly treated OKATO field 5 (`row[4]`) as a section/status flag. The official classifier table shows this field is **КЧ (control number)**. The OKATO section must instead be tracked from the explicit section-heading records. Consequently, the earlier 89/89 OKATO exact-match count is a historical, invalidated result and must not be used as a verification statistic.
+
+The matcher has now been corrected to:
+- identify OKATO sections from the section-heading rows;
+- retain КЧ separately in `control_number_candidate`;
+- emit both the padded 11-character join key (`candidate_code`) and the actual section-dependent `official_code_candidate`;
+- treat OKTMO field 5 as КЧ and field 6 as the section number;
+- emit actual 8-digit OKTMO section-1 codes and 11-digit section-2 populated-place codes.
+
+Unit tests explicitly check an OKATO city whose КЧ is 5, proving that it is still recognized as a section-1 city, and separately verify 8-/11-digit OKTMO codes. The corrected 89-row output is pending the next CI run. The earlier OKTMO count of 85/89 remains a candidate baseline; the new output will carry КЧ and code-section fields and must be re-reviewed.
