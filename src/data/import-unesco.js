@@ -119,17 +119,17 @@ async function importCatalog(pool) {
       await client.query("BEGIN");
       const place = await client.query(
         \`INSERT INTO places
-          (slug, name, short_description, description, category, region, region_id, latitude, longitude, source_url, external_id, cover_image_url, verification_status, publication_status, verified_at, last_checked_at, data_checked_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'verified','published',now(),now(),now())
+          (slug, name, short_description, description, category, region, region_id, latitude, longitude, source_url, external_id, website_url, attributes, cover_image_url, verification_status, publication_status, verified_at, last_checked_at, data_checked_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,'verified','published',now(),now(),now())
          ON CONFLICT (slug) DO UPDATE SET
           name=EXCLUDED.name, short_description=EXCLUDED.short_description, description=EXCLUDED.description,
           category=EXCLUDED.category, region=EXCLUDED.region, region_id=EXCLUDED.region_id,
           latitude=EXCLUDED.latitude, longitude=EXCLUDED.longitude, source_url=EXCLUDED.source_url,
-          external_id=EXCLUDED.external_id, cover_image_url=EXCLUDED.cover_image_url,
+          external_id=EXCLUDED.external_id, website_url=EXCLUDED.website_url, attributes=EXCLUDED.attributes, cover_image_url=EXCLUDED.cover_image_url,
           verification_status='verified', publication_status='published', verified_at=now(),
           last_checked_at=now(), data_checked_at=now(), updated_at=now()
          RETURNING id\`,
-        [property.slug, name, description, description, property.category, property.region, regionId, point.latitude, point.longitude, officialSite, "wikidata:" + property.unesco_id, image.thumbnailUrl]
+        [property.slug, name, description, description, property.category, property.region, regionId, point.latitude, point.longitude, officialSite, "unesco:" + property.unesco_id, row.website?.value || null, JSON.stringify({unesco_id: property.unesco_id, wikidata_url: wikidataUrl}), image.thumbnailUrl]
       );
       const placeId = place.rows[0].id;
       await client.query(
