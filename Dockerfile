@@ -8,5 +8,5 @@ COPY migrations ./migrations
 EXPOSE 4000
 USER node
 CMD ["node","src/server.js"]
-# Catalog seed manifest for the explicit data:import task.
+# Curated source manifest for the repeatable catalog import task.
 COPY data ./data
