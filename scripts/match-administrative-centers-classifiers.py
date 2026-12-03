@@ -13,7 +13,7 @@ def norm(value):
     value = re.sub(r"[^0-9a-zа-я]+", " ", value)
     value = " ".join(value.split())
     # Classifier names may carry the generic settlement prefix (г., город).
-    value = re.sub(r"^(?:г|город)\\s+", "", value)
+    value = re.sub(r"^(?:г|город)\s+", "", value)
     return value
 
 def read_table(path):
