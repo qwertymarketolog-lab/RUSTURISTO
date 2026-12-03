@@ -219,20 +219,6 @@ jobs:
           path: classifier-review/
           if-no-files-found: error
           retention-days: 30
-,href)]
-              if not structures:
-                  raise SystemExit(f'No structure CSV link found in {key} passport')
-              metadata[key]={'url':url,'filename':filename,'release':release,'structure_url':structures[0]}
-              print(f'{key.upper()} current passport resource: {url} (snapshot {release}); structure: {structures[0]}')
-          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
-          PY
-          for key in okato oktmo; do
-            url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['url'])")
-            curl --fail --location --retry 3 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent "$UA" --referer "https://rosstat.gov.ru/opendata/7708234640-$key" "$url" --output ".tmp/classifiers/$key.csv"
-          done
-          test -s .tmp/classifiers/okato.csv
-          test -s .tmp/classifiers/oktmo.csv
-          sha256sum .tmp/classifiers/*.csv
       - name: Preserve official source snapshots and trust anchor evidence
         uses: actions/upload-artifact@v4
         with:
