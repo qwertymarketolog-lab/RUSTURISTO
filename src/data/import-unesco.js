@@ -90,6 +90,7 @@ async function importCatalog(pool) {
   const rows = await fetchWikidataRows(manifest.properties);
   const byId = new Map(rows.map(row => [row.unescoId.value, row]));
   const regionIds = new Map();
+  await pool.query("DELETE FROM places WHERE slug = 'landscapes-of-dauria' AND external_id = 'unesco:769'");
   let imported = 0;
   let skipped = 0;
 
@@ -144,6 +145,15 @@ async function importCatalog(pool) {
         [property.slug, name, description, description, property.category, property.region, regionId, point.latitude, point.longitude, officialSite, "unesco:" + property.unesco_id, row.website?.value || null, JSON.stringify({unesco_id: property.unesco_id, wikidata_url: wikidataUrl}), image.thumbnailUrl]
       );
       const placeId = place.rows[0].id;
+      await client.query("DELETE FROM place_regions WHERE place_id = $1", [placeId]);
+      for (const [index, regionName] of [property.region, ...(property.related_regions || [])].entries()) {
+        const mappedRegionId = regionIds.get(regionName);
+        if (!mappedRegionId) throw new Error("Missing region mapping for " + regionName + " on " + property.slug);
+        await client.query(
+          "INSERT INTO place_regions (place_id, region_id, is_primary) VALUES ($1,$2,$3) ON CONFLICT (place_id,region_id) DO UPDATE SET is_primary=EXCLUDED.is_primary",
+          [placeId, mappedRegionId, index === 0]
+        );
+      }
       await client.query(
         "INSERT INTO place_categories (place_id, category_id, is_primary) VALUES ($1,$2,true) ON CONFLICT (place_id,category_id) DO UPDATE SET is_primary=true",
         [placeId, category.rows[0].id]
