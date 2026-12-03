@@ -5,6 +5,7 @@ const {createApp}=require("../src/app");
 const {loadConfig}=require("../src/config");
 const {parsePoint,stripHtml}=require("../src/data/import-unesco");
 const {loadRegionDataset}=require("../src/data/import-regions");
+const {validateDataset:validateCenters}=require("../src/data/import-administrative-centers");
 const config={corsOrigin:"http://localhost:5173"};
 function makePool(handler=async()=>({rows:[],rowCount:0})){
  const pool={calls:[],query:async(sql,values=[])=>{pool.calls.push({sql,values});return handler(sql,values);}};
@@ -55,4 +56,21 @@ test("canonical region directory contains 89 unique classified records with prov
  assert.equal(dataset.regions.filter(r=>r.international_status==="disputed").length,6);
  assert.equal(dataset.sources.length,5);
  assert.equal(dataset.sources.filter(s=>s.applies_to==="disputed").length,2);
+});
+
+test("administrative center reference maps one record to each of 89 regions",()=>{
+ const dataset=validateCenters();
+ assert.equal(dataset.records.length,89);
+ assert.equal(new Set(dataset.records.map(r=>r.region_slug)).size,89);
+ assert.equal(dataset.records.filter(r=>r.territorial_status==="disputed").length,6);
+ assert.ok(dataset.records.every(r=>r.role==="administrative_center"&&r.name));
+});
+test("settlement list exposes only verified published records",async()=>{
+ const pool=makePool(async()=>({rows:[],rowCount:0}));
+ const app=createApp({config,pool});
+ const response=await request(app).get("/api/v1/settlements?region=krasnodar-krai");
+ assert.equal(response.status,200);
+ assert.deepEqual(response.body.data,[]);
+ assert.match(pool.calls[0].sql,/publication_status = 'published'/);
+ assert.match(pool.calls[0].sql,/verification_status = 'verified'/);
 });
