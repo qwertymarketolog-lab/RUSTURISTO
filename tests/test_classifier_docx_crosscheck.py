@@ -29,6 +29,18 @@ class ClassifierDocxCrosscheckTests(unittest.TestCase):
             ("79701000001", "8")
         )
 
+    def test_blank_docx_produces_no_code_rows(self):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+          <w:body><w:p><w:r><w:t></w:t></w:r></w:p></w:body>
+        </w:document>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            docx = Path(tmp) / "blank.docx"
+            with zipfile.ZipFile(docx, "w") as archive:
+                archive.writestr("word/document.xml", xml)
+            result = MODULE.extract_docx_code_map(docx, {"79401"})
+        self.assertEqual(result, {})
+
     def test_extracts_pairs_from_docx_table_rows(self):
         xml = """<?xml version="1.0" encoding="UTF-8"?>
         <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
