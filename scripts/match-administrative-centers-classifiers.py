@@ -11,7 +11,10 @@ from pathlib import Path
 def norm(value):
     value = unicodedata.normalize("NFKC", str(value or "")).casefold().replace("ё", "е")
     value = re.sub(r"[^0-9a-zа-я]+", " ", value)
-    return " ".join(value.split())
+    value = " ".join(value.split())
+    # Classifier names may carry the generic settlement prefix (г., город).
+    value = re.sub(r"^(?:г|город)\\s+", "", value)
+    return value
 
 def read_table(path):
     raw = Path(path).read_bytes()
