@@ -40,6 +40,6 @@
       "aggregate_codes_found": 4
     }
   },
-  "structure_schema_status": "OKATO: code-length and КЧ field semantics checked; DOCX row-by-row cross-check pending. OKTMO: official introduction and eight DOCX volumes cross-checked 89/89 code+КЧ pairs. Separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending.",
+  "structure_schema_status": "OKATO: code-length and КЧ field semantics checked; official DOCX archive has no extractable code/control rows, so row-by-row cross-check is unavailable. OKTMO: official introduction and eight DOCX volumes cross-checked 89/89 code+КЧ pairs. Separate Rosstat CSV structure resources return HTTP 500; non-core metadata positions remain pending.",
   "future_amendments_effective": "2027-01-01"
 }
