@@ -64,6 +64,13 @@ class OSMNodeEvidenceTests(unittest.TestCase):
             self.assertEqual(candidates[0]["node_id"], "34395341")
             self.assertEqual(missing, [])
 
+    def test_parse_nodes_xml_returns_multiple_node_ids(self):
+        xml = b'<osm><node id="1" lat="43.1" lon="44.8" version="1" timestamp="2026-01-01T00:00:00Z"><tag k="place" v="city"/></node><node id="2" lat="54.7" lon="55.9" version="2" timestamp="2026-01-02T00:00:00Z"><tag k="place" v="town"/></node></osm>'
+        nodes = MODULE.parse_nodes_xml(xml)
+        self.assertEqual(set(nodes), {"1", "2"})
+        self.assertEqual(nodes["1"]["tags"]["place"], "city")
+        self.assertEqual(nodes["2"]["tags"]["place"], "town")
+
     def test_haversine(self):
         self.assertAlmostEqual(MODULE.haversine_m(43.166667, 44.8, 43.1667, 44.8048), 389, delta=3)
 
