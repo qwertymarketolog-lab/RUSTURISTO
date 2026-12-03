@@ -157,7 +157,7 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urljoin
-          import json, re
+          import json
           class Links(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -179,14 +179,14 @@ jobs:
               url=data_candidates[0]
               structure_url=structure_candidates[0]
               filename=url.rsplit('/',1)[-1]
-              match=re.search(r'data-(\\d{4})(\\d{2})(\\d{2})T',filename)
-              if not match:
+              date_token=filename.split('data-',1)[1][:8]
+              if len(date_token) != 8 or not date_token.isdigit():
                   raise SystemExit(f'Cannot derive snapshot date from {filename}')
-              release='-'.join(match.groups())
+              release=date_token[:4]+'-'+date_token[4:6]+'-'+date_token[6:8]
               metadata[key]={'url':url,'filename':filename,'release':release,'structure_url':structure_url,'structure_filename':structure_url.rsplit('/',1)[-1]}
               print(f'{key.upper()} current passport resource: {url} (snapshot {release})')
               print(f'{key.upper()} official structure resource: {structure_url}')
-          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\\n')
+          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+chr(10))
           PY
           for key in okato oktmo; do
             url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['url'])")
