@@ -72,5 +72,7 @@ python3 scripts/compare-nga-pcgn-centers.py \
 - PCGN input: **83/83** координатных пар заполнено.
 - GENC ADM1 crosswalk: **83/83** кодов заполнено по официальной таблице NGA.
 - Романизированные варианты названий: **83/83** заполнено.
-- Проверка этих кодов на фактическом архиве NGA, загрузка ZIP, SHA-256 и сравнительная таблица: ожидают выполнения полного GitHub Actions прогона.
+- Unit-тесты PCGN-входа и сопоставления проходят; backend CI на commit b3a3f63def76607f2ddc5e606c6e6df4aa3f6122 — success.
+- Полный download-run дважды остановился до получения индекса NGA из-за DNS-ошибки runner: Temporary failure in name resolution для geonames.nga.mil. ZIP, manifest и сравнительные CSV не созданы; SHA-256 набора пока отсутствует. Это инфраструктурный сетевой блокер, не результат сопоставления.
+- Workflow .github/workflows/nga-pcgn-review.yml оставлен доступным через GitHub Actions → Run workflow; также запускается при изменении входной таблицы или скрипта. Повторить после восстановления доступа runner к официальному хосту NGA.
 - Канонический реестр не изменялся.
