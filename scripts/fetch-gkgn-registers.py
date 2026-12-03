@@ -12,9 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-
 BASE = "https://kadastr.ru/upload/export_kadastr_files/"
-USER_AGENT = "RusTuristoGKGNReview/1.0 (https://github.com/qwertymarketolog-lab/RUSTURISTO)"
 ALIASES = {
     "Республика Адыгея (Адыгея)": ["Республика Адыгея", "Адыгея"],
     "Кемеровская область - Кузбасс": ["Кемеровская область - Кузбасс", "Кемеровская область"],
@@ -25,6 +23,12 @@ ALIASES = {
     "Санкт-Петербург": ["Санкт-Петербург", "г. Санкт-Петербург"],
     "Севастополь": ["Севастополь", "г. Севастополь"],
 }
+
+
+class FetchFailure(Exception):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
 
 
 def safe_slug(value):
@@ -49,15 +53,23 @@ def fetch_pdf(url, timeout=20, context=None):
             with urllib.request.urlopen(request, context=context, timeout=timeout) as response:
                 body = response.read()
                 if response.status != 200:
-                    raise RuntimeError(f"HTTP {response.status}")
+                    raise FetchFailure("http_error", f"HTTP {response.status}")
                 if not body.startswith(b"%PDF-"):
-                    raise ValueError("response is not a PDF document")
+                    raise FetchFailure("invalid_content", "response is not a PDF document")
                 return body, response.headers.get("Last-Modified"), response.status
-        except (urllib.error.URLError, TimeoutError, RuntimeError, ValueError) as error:
+        except urllib.error.HTTPError as error:
+            status = "forbidden" if error.code == 403 else "not_found" if error.code == 404 else "http_error"
+            raise FetchFailure(status, f"HTTP {error.code}") from error
+        except ssl.SSLError as error:
+            raise FetchFailure("tls_error", str(error)) from error
+        except (TimeoutError, urllib.error.URLError) as error:
+            reason = getattr(error, "reason", error)
+            if isinstance(reason, ssl.SSLError):
+                raise FetchFailure("tls_error", str(reason)) from error
             last_error = error
             if attempt < 2:
                 time.sleep(attempt + 1)
-    raise RuntimeError(str(last_error))
+    raise FetchFailure("network_error", str(last_error))
 
 
 def main():
@@ -87,16 +99,11 @@ def main():
         if not name:
             continue
         result = {
-            "region_name": name,
-            "status": "not_found",
+            "region_name": name, "status": "not_found",
             "source": "State Catalogue of Geographical Names (AGKGN), Roskadastr",
             "title": "Реестр зарегистрированных в АГКГН географических названий населённых пунктов",
-            "checked_at": checked_at,
-            "url": None,
-            "last_modified": None,
-            "bytes": 0,
-            "sha256": None,
-            "error": None,
+            "checked_at": checked_at, "url": None, "last_modified": None,
+            "bytes": 0, "sha256": None, "error": None,
         }
         errors = []
         for alias in candidate_names(name):
@@ -106,38 +113,54 @@ def main():
                 path = pdf_dir / (safe_slug(name) + ".pdf")
                 path.write_bytes(body)
                 result.update({
-                    "status": "downloaded",
-                    "url": url,
-                    "last_modified": last_modified,
-                    "bytes": len(body),
-                    "sha256": hashlib.sha256(body).hexdigest(),
-                    "local_file": str(path.relative_to(out)),
-                    "http_status": status,
+                    "status": "downloaded", "url": url, "last_modified": last_modified,
+                    "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                    "local_file": str(path.relative_to(out)), "http_status": status,
                 })
                 break
-            except (urllib.error.URLError, TimeoutError, RuntimeError, ValueError) as error:
-                errors.append(f"{alias}: {error}")
+            except FetchFailure as error:
+                errors.append({"status": error.status, "message": f"{alias}: {error}"})
+                if error.status == "forbidden":
+                    break
         if result["status"] != "downloaded":
-            result["error"] = " | ".join(errors)
+            statuses = {item["status"] for item in errors}
+            if "forbidden" in statuses:
+                result["status"] = "forbidden"
+            elif statuses == {"not_found"}:
+                result["status"] = "not_found"
+            elif "tls_error" in statuses:
+                result["status"] = "tls_error"
+            elif "invalid_content" in statuses:
+                result["status"] = "invalid_content"
+            elif "http_error" in statuses:
+                result["status"] = "http_error"
+            elif errors:
+                result["status"] = "network_error"
+            else:
+                result["status"] = "not_attempted"
+            result["error"] = " | ".join(item["message"] for item in errors) or "No URL candidate was attempted"
+            result["http_status"] = 403 if "forbidden" in statuses else 404 if statuses == {"not_found"} else None
         results.append(result)
-        print(f"{result['status'].upper()} {name}" + (f" — {result['url']}" if result["url"] else f" — {result['error']}"))
+        print(f"{result['status'].upper()} {name}" + (f" — {result['url']}" if result["url"] else f" — {result['error']}"), flush=True)
         if index + 1 < len(regions):
             time.sleep(max(0, args.delay))
 
+    counts = {}
+    for item in results:
+        counts[item["status"]] = counts.get(item["status"], 0) + 1
     manifest = {
         "source": "PПК Роскадастр / Государственный каталог географических названий",
-        "source_base_url": BASE,
-        "checked_at": checked_at,
-        "requested_regions": len(results),
-        "downloaded_regions": sum(item["status"] == "downloaded" for item in results),
-        "not_found_regions": sum(item["status"] != "downloaded" for item in results),
+        "source_base_url": BASE, "checked_at": checked_at,
+        "requested_regions": len(results), "downloaded_regions": counts.get("downloaded", 0),
+        "status_counts": counts,
         "license_note": "The PDFs are official factual register extracts; retain source attribution and review reuse terms before redistributing the source files.",
         "regions": results,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: manifest[k] for k in ["requested_regions", "downloaded_regions", "not_found_regions"]}, ensure_ascii=False))
+    print(json.dumps({"requested_regions": manifest["requested_regions"], "downloaded_regions": manifest["downloaded_regions"], "status_counts": counts}, ensure_ascii=False))
     if manifest["downloaded_regions"] == 0:
-        print("No regional PDFs were downloaded by the guessed public URL pattern; continue with the national GKGN open-data endpoint and preserve this manifest.")
+        print("ERROR: zero regional PDFs downloaded; manifest preserved, but retrieval is not successful.", flush=True)
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
