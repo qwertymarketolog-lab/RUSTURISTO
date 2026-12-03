@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Download the current official Rosstat OKATO archive and OKTMO documentation."""
+import argparse
+import hashlib
+import json
+import re
+import ssl
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+
+PAGE = "https://rosstat.gov.ru/classification"
+USER_AGENT = "RusTuristoClassifierSchemaReview/1.0 (https://github.com/qwertymarketolog-lab/RUSTURISTO)"
+
+
+class AnchorParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.current = {"href": href, "text": ""}
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            self.current["text"] = " ".join(self.current["text"].split())
+            self.links.append(self.current)
+            self.current = None
+
+
+def download(url, context, timeout=40):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+    })
+    with urllib.request.urlopen(request, context=context, timeout=timeout) as response:
+        body = response.read()
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}")
+        return body, response.headers.get("Content-Type", ""), response.headers.get("Last-Modified")
+
+
+def select_resources(links, page_url):
+    resolved = []
+    for item in links:
+        url = urljoin(page_url, item["href"])
+        ext = Path(urlparse(url).path).suffix.lower()
+        resolved.append({**item, "url": url, "ext": ext})
+    okato = [x for x in resolved if "окато" in x["text"].casefold() and
+             "административно-территориального деления" in x["text"].casefold() and
+             x["ext"] in {".zip", ".rar"}]
+    intro = [x for x in resolved if "введение к октмо" in x["text"].casefold() and x["ext"] == ".docx"]
+    volumes = {}
+    for item in resolved:
+        match = re.search(r"том\s*([1-8])\b", item["text"].casefold())
+        if match and item["ext"] == ".docx":
+            volumes[int(match.group(1))] = item
+    return (okato[-1] if okato else None), (intro[-1] if intro else None), volumes
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--ca-cert")
+    parser.add_argument("--delay", type=float, default=0.2)
+    args = parser.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    context = ssl.create_default_context(cafile=args.ca_cert) if args.ca_cert else ssl.create_default_context()
+    page, content_type, last_modified = download(PAGE, context)
+    (out / "classification.html").write_bytes(page)
+    parser_html = AnchorParser()
+    parser_html.feed(page.decode("utf-8", errors="replace"))
+    okato, intro, volumes = select_resources(parser_html.links, PAGE)
+    resources = []
+    selected = []
+    if okato:
+        selected.append(("okato-classifier", okato))
+    if intro:
+        selected.append(("oktmo-introduction", intro))
+    selected.extend((f"oktmo-volume-{number}", item) for number, item in sorted(volumes.items()))
+    checked_at = datetime.now(timezone.utc).isoformat()
+    for index, (key, item) in enumerate(selected):
+        url = item["url"]
+        filename = Path(urlparse(url).path).name or f"{key}.bin"
+        try:
+            body, file_type, file_modified = download(url, context)
+            target = out / filename
+            target.write_bytes(body)
+            resources.append({
+                "key": key, "title": item["text"], "url": url,
+                "filename": filename, "status": "downloaded",
+                "content_type": file_type, "last_modified": file_modified,
+                "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+            })
+            print(f"DOWNLOADED {key}: {filename} ({len(body)} bytes)")
+        except (urllib.error.URLError, TimeoutError, RuntimeError, ValueError) as error:
+            resources.append({"key": key, "title": item["text"], "url": url, "status": "error", "error": str(error)})
+            print(f"FAILED {key}: {error}")
+        if index + 1 < len(selected):
+            time.sleep(max(0, args.delay))
+    manifest = {
+        "source_page": PAGE, "checked_at": checked_at,
+        "page_last_modified": last_modified, "page_content_type": content_type,
+        "expected_resources": {"okato_archive": bool(okato), "oktmo_introduction": bool(intro), "oktmo_volumes_found": len(volumes)},
+        "downloaded_resources": sum(item["status"] == "downloaded" for item in resources),
+        "resources": resources,
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(manifest["expected_resources"], ensure_ascii=False))
+    if not okato or not intro or len(volumes) != 8:
+        raise SystemExit("Official Rosstat classification page did not expose the expected OKATO/OKTMO resources")
+    if manifest["downloaded_resources"] != len(selected):
+        raise SystemExit("One or more official Rosstat classifier documents could not be downloaded")
+
+
+if __name__ == "__main__":
+    main()
