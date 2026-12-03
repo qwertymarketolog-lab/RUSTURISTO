@@ -30,7 +30,7 @@ jobs:
         run: docker compose up --build -d
       - name: Verify API and database readiness
         run: |
-          for attempt in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             if curl --fail --silent http://localhost:4000/api/v1/ready; then
               echo
               exit 0
