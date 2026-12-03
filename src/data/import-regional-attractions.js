@@ -5,7 +5,7 @@ const { createPool } = require("../db/pool");
 const { importRegions } = require("./import-regions");
 
 const DEFAULT_MANIFEST = path.join(__dirname, "../../data/catalog/regional-attractions-batch-2026-12-04.json");
-const ALLOWED_SOURCE_HOSTS = new Set(["en.kulpole.ru", "www.valdaypark.ru"]);
+const ALLOWED_SOURCE_HOSTS = new Set(["en.kulpole.ru", "www.valdaypark.ru", "www.kazan-kremlin.ru", "kazan-kremlin.ru", "www.peterhofmuseum.com", "peterhofmuseum.com", "peterhofmuseum.ru", "www.peterhofmuseum.ru"]);
 const ALLOWED_CATEGORIES = new Set(["attractions", "museums"]);
 
 function loadManifest(file = DEFAULT_MANIFEST) {
@@ -16,8 +16,8 @@ function validateManifest(manifest) {
   if (manifest.schema_version !== 1 || manifest.status !== "draft_only_pending_review") {
     throw new Error("Unsupported regional attraction manifest version or status");
   }
-  if (!Array.isArray(manifest.objects) || manifest.record_count !== manifest.objects.length || manifest.objects.length !== 15) {
-    throw new Error("Regional attraction manifest must contain exactly 15 records");
+  if (!Array.isArray(manifest.objects) || manifest.objects.length === 0 || manifest.record_count !== manifest.objects.length) {
+    throw new Error("Regional attraction manifest must contain a non-empty object list with a matching record_count");
   }
   if (!Array.isArray(manifest.sources) || manifest.sources.length < 2) {
     throw new Error("Regional attraction manifest must include official source records");
