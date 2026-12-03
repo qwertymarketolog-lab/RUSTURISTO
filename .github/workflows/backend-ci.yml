@@ -95,15 +95,37 @@ jobs:
             echo "=== TLS chain: $host ==="
             timeout 20 openssl s_client -connect "$host:443" -servername "$host" -showcerts -verify_return_error -verify 5 </dev/null 2>&1 | sed -n '1,100p' || true
           done
-      - name: Download official Rosstat classifier snapshots
+      - name: Obtain and pin official Russian Trusted Root CA
         run: |
           set -euo pipefail
-          mkdir -p .tmp/classifiers
-          curl --fail --location --retry 3 --retry-delay 2 https://www.rosstat.gov.ru/storage/mediabank/data-20260801T1408-structure-20140709T1807.csv --output .tmp/classifiers/okato.csv
-          curl --fail --location --retry 3 --retry-delay 2 https://www.rosstat.gov.ru/storage/mediabank/data-20261001T1110-structure-20260210T1102.csv --output .tmp/classifiers/oktmo.csv
+          mkdir -p .tmp/certs .tmp/classifiers
+          if ! curl --fail --location --retry 2 --retry-delay 2 https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt --output .tmp/certs/russian-trusted-root-ca.pem; then
+            rm -f .tmp/certs/russian-trusted-root-ca.pem
+            curl --fail --location --retry 2 --retry-delay 2 http://nuc-cdp.digital.gov.ru/cdp/rootca_ssl_rsa2022.crt --output .tmp/certs/russian-trusted-root-ca.pem
+          fi
+          test -s .tmp/certs/russian-trusted-root-ca.pem
+          actual=$(openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          expected=d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31
+          test "$actual" = "$expected"
+          openssl x509 -in .tmp/certs/russian-trusted-root-ca.pem -noout -subject -issuer -dates
+          echo "Official Russian Trusted Root CA fingerprint verified: $actual"
+      - name: Download official Rosstat classifier snapshots with verified TLS
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem https://rosstat.gov.ru/storage/mediabank/data-20260801T1408-structure-20140709T1807.csv --output .tmp/classifiers/okato.csv
+          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem https://rosstat.gov.ru/storage/mediabank/data-20261001T1110-structure-20260210T1102.csv --output .tmp/classifiers/oktmo.csv
           test -s .tmp/classifiers/okato.csv
           test -s .tmp/classifiers/oktmo.csv
           sha256sum .tmp/classifiers/*.csv
+      - name: Preserve official source snapshots and trust anchor evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosstat-classifier-source-snapshots
+          path: |
+            .tmp/classifiers/*.csv
+            .tmp/certs/russian-trusted-root-ca.pem
+          if-no-files-found: error
+          retention-days: 30
       - name: Fail closed when source snapshot predates official amendments
         run: |
           python3 - <<'PY'
