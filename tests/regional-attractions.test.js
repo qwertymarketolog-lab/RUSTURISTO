@@ -2,13 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { loadManifest, validateManifest } = require("../src/data/import-regional-attractions");
 
-test("regional attraction batch contains 15 official draft records", () => {
+test("regional attraction batch contains 25 official draft records", () => {
   const manifest = validateManifest(loadManifest());
-  assert.equal(manifest.record_count, 15);
-  assert.equal(manifest.objects.length, 15);
-  assert.equal(new Set(manifest.objects.map(item => item.slug)).size, 15);
-  assert.equal(new Set(manifest.objects.map(item => item.external_id)).size, 15);
-  assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorodskaya-oblast"]));
+  assert.equal(manifest.record_count, 25);
+  assert.equal(manifest.objects.length, 25);
+  assert.equal(new Set(manifest.objects.map(item => item.slug)).size, 25);
+  assert.equal(new Set(manifest.objects.map(item => item.external_id)).size, 25);
+  assert.deepEqual(new Set(manifest.objects.map(item => item.region_slug)), new Set(["tulskaya-oblast", "novgorodskaya-oblast", "tatarstan", "saint-petersburg"]));
 });
 
 test("ambiguous official coordinate pairs remain candidates, not forced primary coordinates", () => {
