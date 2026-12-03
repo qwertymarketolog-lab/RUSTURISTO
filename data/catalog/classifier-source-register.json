@@ -11,7 +11,8 @@
       "rosstat_passport_last_change": "578/2026",
       "passport_url": "https://rosstat.gov.ru/opendata/7708234640-okato",
       "status": "historical_baseline_not_latest",
-      "post_snapshot_amendments": [
+      "official_register_url": "https://protect.gost.ru/classificators/details/dc5fe365-e4e1-425c-a262-baeed81c7b08",
+      "changes_after_passport_last_change": [
         {
           "number": "579/2026",
           "date": "2026-09-28"
@@ -120,8 +121,7 @@
           "number": "605/2026",
           "date": "2026-11-09"
         }
-      ],
-      "official_register_url": "https://protect.gost.ru/classificators/details/dc5fe365-e4e1-425c-a262-baeed81c7b08"
+      ]
     },
     {
       "classifier": "OKTMO",
@@ -131,7 +131,8 @@
       "rosstat_passport_last_change": "951/2026",
       "passport_url": "https://rosstat.gov.ru/opendata/7708234640-oktmo",
       "status": "historical_baseline_not_latest",
-      "post_snapshot_amendments": [
+      "official_register_url": "https://protect.gost.ru/classificators/details/dbf4ac44-1c75-4164-aab1-1844ef009a13",
+      "changes_after_passport_last_change": [
         {
           "number": "958/2026",
           "date": "2026-10-12"
@@ -144,8 +145,7 @@
           "number": "967/2026",
           "date": "2026-10-29"
         }
-      ],
-      "official_register_url": "https://protect.gost.ru/classificators/details/dbf4ac44-1c75-4164-aab1-1844ef009a13"
+      ]
     }
   ],
   "tls": {
