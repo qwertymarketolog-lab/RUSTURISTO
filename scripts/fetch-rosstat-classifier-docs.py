@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 
-PAGE = "https://rosstat.gov.ru/classification"
+PAGE = "https://rosstat.gov.ru/classification?print=1"
 USER_AGENT = "RusTuristoClassifierSchemaReview/1.0 (https://github.com/qwertymarketolog-lab/RUSTURISTO)"
 
 
@@ -24,24 +24,27 @@ class AnchorParser(HTMLParser):
         self.links = []
         self.assets = []
         self.current = None
+        self.text_buffer = ""
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "a":
             href = values.get("href")
             if href:
-                self.current = {"href": href, "text": ""}
+                self.current = {"href": href, "text": "", "context_before": self.text_buffer[-500:]}
         for key in ("href", "src", "data-href", "data-url"):
             if values.get(key):
                 self.assets.append({"tag": tag, "attribute": key, "value": values[key]})
 
     def handle_data(self, data):
+        self.text_buffer += data
         if self.current is not None:
             self.current["text"] += data
 
     def handle_endtag(self, tag):
         if tag == "a" and self.current is not None:
             self.current["text"] = " ".join(self.current["text"].split())
+            self.current["context_after"] = self.text_buffer[-500:]
             self.links.append(self.current)
             self.current = None
 
@@ -65,14 +68,15 @@ def select_resources(links, page_url):
         ext = Path(urlparse(url).path).suffix.lower()
         resolved.append({**item, "url": url, "ext": ext})
     okato_candidates = [x for x in resolved if x["ext"] in {".zip", ".rar"} and
-                        ("окато" in (x["text"] + " " + x["url"]).casefold() or "administrative-territorial" in x["url"].casefold())]
+                        ("окато" in (x["text"] + " " + x["url"] + " " + x.get("context_before", "")).casefold() or
+                         "administrative-territorial" in x["url"].casefold())]
     okato_zip = [x for x in okato_candidates if x["ext"] == ".zip"]
     okato = okato_zip or okato_candidates
-    intro = [x for x in resolved if "введение" in (x["text"] + " " + x["url"]).casefold() and
-             "октмо" in (x["text"] + " " + x["url"]).casefold() and x["ext"] == ".docx"]
+    intro = [x for x in resolved if "введение" in (x["text"] + " " + x["url"] + " " + x.get("context_before", "")).casefold() and
+             "октмо" in (x["text"] + " " + x["url"] + " " + x.get("context_before", "")).casefold() and x["ext"] == ".docx"]
     volumes = {}
     for item in resolved:
-        match = re.search(r"том\s*(?:№\s*)?([1-8])\b", (item["text"] + " " + item["url"]).casefold())
+        match = re.search(r"том\s*(?:№\s*)?([1-8])\b", (item["text"] + " " + item["url"] + " " + item.get("context_before", "")).casefold())
         if match and item["ext"] == ".docx":
             volumes[int(match.group(1))] = item
     return (okato[-1] if okato else None), (intro[-1] if intro else None), volumes
