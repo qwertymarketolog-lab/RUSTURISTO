@@ -43,6 +43,8 @@ jobs:
           exit 1
       - name: Import sourced UNESCO places and licensed photographs
         run: docker compose exec -T api npm run data:import
+      - name: Import regional attraction drafts (not publicly published)
+        run: docker compose exec -T api npm run attractions:import
       - name: Verify imported places and photo attribution
         run: |
           place_count=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE verification_status='verified' AND publication_status='published'")
@@ -51,6 +53,10 @@ jobs:
           center_links=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlement_regions")
           disputed_centers=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlements WHERE territorial_status='disputed'")
           source_links=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM settlement_sources")
+          regional_drafts=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%') AND verification_status='pending' AND publication_status='draft'")
+          regional_public=$(docker compose exec -T db psql -U rusturisto -d rusturisto -Atc "SELECT count(*) FROM places WHERE (external_id LIKE 'kulpole:%' OR external_id LIKE 'valdaypark:%') AND (verification_status='verified' OR publication_status='published')")
+          test "$regional_drafts" = "15"
+          test "$regional_public" = "0"
           test "$place_count" -gt 0
           test "$image_count" -gt 0
           test "$region_count" = "89"
@@ -61,7 +67,7 @@ jobs:
           test "$center_links" = "89"
           test "$disputed_centers" = "6"
           test "$source_links" -gt 0
-          echo "Imported places: $place_count; licensed photos: $image_count; classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
+          echo "Published UNESCO places: $place_count; licensed photos: $image_count; regional attraction drafts: $regional_drafts (public/verified: $regional_public); classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
       - name: Verify catalog migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
