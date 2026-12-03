@@ -5,7 +5,7 @@ const { createPool } = require("../db/pool");
 const { importRegions } = require("./import-regions");
 
 const DEFAULT_MANIFEST = path.join(__dirname, "../../data/catalog/regional-attractions-batch-2026-12-04.json");
-const ALLOWED_SOURCE_HOSTS = new Set(["en.kulpole.ru", "www.valdaypark.ru", "www.kazan-kremlin.ru", "kazan-kremlin.ru", "www.peterhofmuseum.com", "peterhofmuseum.com", "peterhofmuseum.ru", "www.peterhofmuseum.ru", "www.zapkivach.ru", "zapkivach.ru", "geopark-toratau.ru", "www.geopark-toratau.ru", "whc.unesco.org", "www.shulgan-tash.ru", "shulgan-tash.ru"]);
+const ALLOWED_SOURCE_HOSTS = new Set(["en.kulpole.ru", "www.valdaypark.ru", "www.kazan-kremlin.ru", "kazan-kremlin.ru", "www.peterhofmuseum.com", "peterhofmuseum.com", "peterhofmuseum.ru", "www.peterhofmuseum.ru", "www.zapkivach.ru", "zapkivach.ru", "geopark-toratau.ru", "www.geopark-toratau.ru", "whc.unesco.org", "www.shulgan-tash.ru", "shulgan-tash.ru", "www.korely.ru", "korely.ru", "park-kosa.ru", "www.park-kosa.ru", "www.ambermuseum.ru", "ambermuseum.ru", "museumperm.ru"]);
 const ALLOWED_CATEGORIES = new Set(["attractions", "museums"]);
 
 function loadManifest(file = DEFAULT_MANIFEST) {
@@ -233,7 +233,8 @@ if (require.main === module) {
   let pool;
   (async () => {
     pool = createPool(loadConfig());
-    const summary = await importRegionalAttractions(pool);
+    const manifestPath = process.argv[2] ? path.resolve(process.argv[2]) : DEFAULT_MANIFEST;
+    const summary = await importRegionalAttractions(pool, validateManifest(loadManifest(manifestPath)));
     console.log(JSON.stringify(summary, null, 2));
   })().catch(error => {
     console.error("Regional attraction import failed:", error);
