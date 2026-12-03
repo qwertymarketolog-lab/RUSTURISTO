@@ -34,9 +34,28 @@ async function getJson(url, options = {}) {
   return response.json();
 }
 
-function selectBestWikidataRows(rows) {
+function buildWikidataQuery(properties) {
+  const values = properties.map(item => '"' + item.unesco_id + '"').join(" ");
+  const explicitItems = properties.filter(item => /^Q\\d+$/.test(item.wikidata_item || ""));
+  const explicitValues = explicitItems.map(item => '("' + item.unesco_id + '" wd:' + item.wikidata_item + ')').join(" ");
+  const itemPattern = explicitValues
+    ? `{ ?item wdt:P757 ?unescoId. } UNION { VALUES (?unescoId ?item) { ${explicitValues} } }`
+    : "?item wdt:P757 ?unescoId.";
+  return `SELECT ?unescoId ?item ?itemLabel ?itemDescription ?coord ?image ?website WHERE {
+    VALUES ?unescoId { ${values} }
+    ${itemPattern}
+    OPTIONAL { ?item wdt:P625 ?coord. }
+    OPTIONAL { ?item wdt:P18 ?image. }
+    OPTIONAL { ?item wdt:P856 ?website. }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "ru,en". }
+  }`;
+}
+
+function selectBestWikidataRows(rows, properties = []) {
   const byId = new Map();
-  const score = row => (row.coord?.value ? 4 : 0) + (row.image?.value ? 2 : 0) +
+  const preferred = new Map(properties.filter(item => item.wikidata_item).map(item => [item.unesco_id, "http://www.wikidata.org/entity/" + item.wikidata_item]));
+  const score = row => (preferred.get(row.unescoId?.value) === row.item?.value ? 100 : 0) +
+    (row.coord?.value ? 4 : 0) + (row.image?.value ? 2 : 0) +
     (row.itemLabel?.value ? 1 : 0) + (row.website?.value ? 1 : 0);
   for (const row of rows) {
     const id = row.unescoId?.value;
@@ -48,16 +67,7 @@ function selectBestWikidataRows(rows) {
 }
 
 async function fetchWikidataRows(properties) {
-  const values = properties.map(item => '"' + item.unesco_id + '"').join(" ");
-  const query = `SELECT ?unescoId ?item ?itemLabel ?itemDescription ?coord ?image ?website WHERE {
-    VALUES ?unescoId { ${values} }
-    ?item wdt:P757 ?unescoId.
-    OPTIONAL { ?item wdt:P625 ?coord. }
-    OPTIONAL { ?item wdt:P18 ?image. }
-    OPTIONAL { ?item wdt:P856 ?website. }
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "ru,en". }
-  }`;
-  const url = WDQS + "?query=" + encodeURIComponent(query);
+  const url = WDQS + "?query=" + encodeURIComponent(buildWikidataQuery(properties));
   const payload = await getJson(url);
   return payload.results.bindings;
 }
@@ -161,7 +171,7 @@ async function fetchCommonsImage(filename) {
 
 async function importCatalog(pool) {
   const rows = await fetchWikidataRows(manifest.properties);
-  const byId = selectBestWikidataRows(rows);
+  const byId = selectBestWikidataRows(rows, manifest.properties);
   const regionIds = new Map();
   await pool.query("DELETE FROM places WHERE slug = 'landscapes-of-dauria' AND external_id = 'unesco:769'");
   let imported = 0;
@@ -272,4 +282,4 @@ if (require.main === module) {
     .finally(async () => { if (pool) await pool.end(); });
 }
 
-module.exports = { importCatalog, parsePoint, stripHtml, selectBestWikidataRows, resolveOfficialUnescoPage, fetchCommonsCategoryImage };
+module.exports = { importCatalog, parsePoint, stripHtml, buildWikidataQuery, selectBestWikidataRows, resolveOfficialUnescoPage, fetchCommonsCategoryImage };
