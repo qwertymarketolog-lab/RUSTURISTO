@@ -179,24 +179,25 @@ jobs:
             .tmp/certs/russian-trusted-root-ca.pem
           if-no-files-found: error
           retention-days: 30
-      - name: Report when source snapshots predate official amendments
+      - name: Check scheduled classifier amendments against as-of date
         run: |
           python3 - <<'PY'
           import json
           from datetime import date
           m=json.load(open('data/catalog/classifier-source-register.json', encoding='utf-8'))
-          stale=[]
+          as_of=date.fromisoformat(m['as_of_date'])
+          already_effective=[]
+          future=[]
           for ds in m['datasets']:
-              passport_change=int(ds['rosstat_passport_last_change'].split('/')[0])
-              for amendment in ds['changes_after_passport_last_change']:
-                  change_number=int(amendment['number'].split('/')[0])
-                  if change_number > passport_change:
-                      stale.append(f"{ds['classifier']}: passport lists {ds['rosstat_passport_last_change']}; later change {amendment['number']} dated {amendment['date']} remains to be reconciled")
-          if stale:
-              print('HISTORICAL BASELINE ONLY — do not transfer candidates to the canonical register:')
-              print('\\n'.join(stale))
-          else:
-              print('Snapshot dates pass the currently recorded amendment-date gate.')
+              for amendment in ds.get('scheduled_future_changes',[]):
+                  effective=date.fromisoformat(amendment['effective_date'])
+                  item=f"{ds['classifier']} {amendment['number']} effective {effective}"
+                  (already_effective if effective <= as_of else future).append(item)
+          if already_effective:
+              print('Snapshot needs refresh/reconciliation before using these changes:')
+              print('\\n'.join(already_effective))
+              raise SystemExit(2)
+          print(f"Snapshots are current as of {as_of}; {len(future)} later amendments are not yet effective.")
           PY
       - name: Generate review-only candidate matches
         run: |
@@ -208,7 +209,6 @@ jobs:
             --manifest classifier-review/manifest.json \
             --okato-release "$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['okato']['release'])")" \
             --oktmo-release "$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['oktmo']['release'])")" \
-            --historical
       - name: Upload classifier review artifact
         uses: actions/upload-artifact@v4
         with:
