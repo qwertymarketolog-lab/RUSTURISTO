@@ -159,7 +159,9 @@ jobs:
           from urllib.parse import urljoin
           import json, re
           class Links(HTMLParser):
-              def __init__(self): super().__init__(); self.hrefs=[]
+              def __init__(self):
+                  super().__init__()
+                  self.hrefs=[]
               def handle_starttag(self, tag, attrs):
                   if tag == 'a':
                       self.hrefs.extend(v for k,v in attrs if k == 'href' and v)
@@ -168,18 +170,23 @@ jobs:
               page=f'https://rosstat.gov.ru/opendata/7708234640-{key}'
               parser=Links()
               parser.feed(Path(f'.tmp/classifiers/{key}-passport.html').read_text(encoding='utf-8',errors='replace'))
-              candidates=[urljoin(page,href) for href in parser.hrefs if re.search(r'/data-\d{8}T\d+-structure-[^/]+\.csv$',href)]
-              if not candidates:
+              data_candidates=[urljoin(page,href) for href in parser.hrefs if '/data-' in href and '-structure-' in href and href.endswith('.csv')]
+              structure_candidates=[urljoin(page,href) for href in parser.hrefs if '/structure-' in href and '/data-' not in href and href.endswith('.csv')]
+              if not data_candidates:
                   raise SystemExit(f'No current CSV resource link found in {key} passport')
-              structures=[urljoin(page,href) for href in parser.hrefs if re.search(r'/structure-[^/]+\\.csv
-              match=re.search(r'data-(\d{4})(\d{2})(\d{2})T',filename)
+              if not structure_candidates:
+                  raise SystemExit(f'No official structure CSV link found in {key} passport')
+              url=data_candidates[0]
+              structure_url=structure_candidates[0]
+              filename=url.rsplit('/',1)[-1]
+              match=re.search(r'data-(\\d{4})(\\d{2})(\\d{2})T',filename)
               if not match:
                   raise SystemExit(f'Cannot derive snapshot date from {filename}')
               release='-'.join(match.groups())
               metadata[key]={'url':url,'filename':filename,'release':release,'structure_url':structure_url,'structure_filename':structure_url.rsplit('/',1)[-1]}
               print(f'{key.upper()} current passport resource: {url} (snapshot {release})')
               print(f'{key.upper()} official structure resource: {structure_url}')
-          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
+          Path('.tmp/classifiers/source-metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\\n')
           PY
           for key in okato oktmo; do
             url=$(python3 -c "import json; print(json.load(open('.tmp/classifiers/source-metadata.json'))['$key']['url'])")
