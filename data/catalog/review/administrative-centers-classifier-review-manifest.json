@@ -1,6 +1,7 @@
 {
-  "warning": "Historical candidates only. Do not transfer codes into the canonical register or mark records verified.",
-  "snapshot_status": "historical_baseline",
+  "warning": "Current-as-of-2026-12-03 candidates only. Do not mark verified until structure schema, administrative role and coordinates are confirmed.",
+  "as_of_date": "2026-12-03",
+  "snapshot_status": "current_as_of_2026-12-03",
   "snapshot_releases": {
     "OKATO": "2026-11-01",
     "OKTMO": "2026-10-01"
@@ -25,7 +26,8 @@
       "not_found": 0,
       "not_applicable": 0,
       "parent_rows_found": 89,
-      "parent_rows_missing": 0
+      "parent_rows_missing": 0,
+      "aggregate_codes_found": 0
     },
     "OKTMO": {
       "regions": 89,
@@ -34,8 +36,10 @@
       "not_found": 0,
       "not_applicable": 4,
       "parent_rows_found": 85,
-      "parent_rows_missing": 0
+      "parent_rows_missing": 0,
+      "aggregate_codes_found": 4
     }
   },
-  "structure_schema_status": "official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only"
+  "structure_schema_status": "official structure CSV retrieval returned HTTP 500; positional layout validated by expected column counts only",
+  "future_amendments_effective": "2027-01-01"
 }
