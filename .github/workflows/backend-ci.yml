@@ -40,4 +40,4 @@ jobs:
       - name: Apply database migrations
         run: npm run db:migrate
       - name: Verify migrated database
-        run: node -e 'const {Pool}=require("pg"); const p=new Pool({connectionString:process.env.DATABASE_URL}); p.query("SELECT to_regclass(\\u0027public.places\\u0027) AS places").then(r=>{if(!r.rows[0].places)process.exit(1);console.log("places table exists")}).finally(()=>p.end())'
+        run: node -e "const {Pool}=require('pg'); const p=new Pool({connectionString:process.env.DATABASE_URL}); p.query(\"SELECT to_regclass('public.places') AS places\").then(r=>{if(!r.rows[0].places)process.exit(1);console.log('places table exists')}).finally(()=>p.end())"
