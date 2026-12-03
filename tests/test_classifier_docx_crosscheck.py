@@ -1,4 +1,5 @@
 import importlib.util
+import csv
 import tempfile
 import unittest
 import zipfile
@@ -40,6 +41,35 @@ class ClassifierDocxCrosscheckTests(unittest.TestCase):
                 archive.writestr("word/document.xml", xml)
             result = MODULE.extract_docx_code_map(docx, {"79401"})
         self.assertEqual(result, {})
+
+    def test_blank_official_docx_marks_pairs_unverified_not_missing(self):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+          <w:body><w:p /></w:body>
+        </w:document>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docx = root / "blank.docx"
+            candidates = root / "candidates.csv"
+            with zipfile.ZipFile(docx, "w") as archive:
+                archive.writestr("word/document.xml", xml)
+            with candidates.open("w", encoding="utf-8", newline="") as target:
+                writer = csv.DictWriter(target, fieldnames=[
+                    "region_name", "settlement_name", "official_code_candidate",
+                    "control_number_candidate", "match_status"
+                ], delimiter=";")
+                writer.writeheader()
+                writer.writerow({
+                    "region_name": "Test region", "settlement_name": "Test city",
+                    "official_code_candidate": "79401", "control_number_candidate": "1",
+                    "match_status": "unique_exact_candidate"
+                })
+            result = MODULE.crosscheck(candidates, [docx], "OKATO")
+        self.assertEqual(result["status"], "unusable_documents")
+        self.assertEqual(result["candidate_rows_with_code"], 1)
+        self.assertEqual(result["unique_candidate_codes"], 1)
+        self.assertEqual(result["unverified_code_control_pairs"], 1)
+        self.assertEqual(result["missing_codes"], [])
 
     def test_extracts_pairs_from_docx_table_rows(self):
         xml = """<?xml version="1.0" encoding="UTF-8"?>
