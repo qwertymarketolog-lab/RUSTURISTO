@@ -1,7 +1,7 @@
 name: Tourism catalog CI
 on:
   push:
-    branches: [product/backend-foundation, product/tourism-catalog, product/catalog-data-mobile, product/public-deployment, data/full-region-directory-2026-12-03]
+    branches: [product/backend-foundation, product/tourism-catalog, product/catalog-data-mobile, product/public-deployment, data/full-region-directory-2026-12-03, data/settlement-directory-2026-12-03]
     paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml","render.yaml",".dockerignore",".env.example",".github/workflows/**"]
   pull_request:
     paths: ["src/**","tests/**","scripts/**","data/**","prototype/**","migrations/**","package.json","package-lock.json","Dockerfile","docker-compose.yml",".dockerignore",".env.example",".github/workflows/**"]
@@ -58,7 +58,7 @@ jobs:
           test "$disputed_count" = "6"
           test "$center_links" = "89"
           test "$disputed_centers" = "6"
-          echo "Imported places: $place_count; licensed photos: $image_count; classified regions: $region_type_count; disputed-status notes: $disputed_count"
+          echo "Imported places: $place_count; licensed photos: $image_count; classified regions: $region_type_count; disputed-status notes: $disputed_count; administrative center links: $center_links; disputed center candidates: $disputed_centers"
       - name: Verify catalog migration idempotency and schema
         run: |
           docker compose exec -T api npm run db:migrate
