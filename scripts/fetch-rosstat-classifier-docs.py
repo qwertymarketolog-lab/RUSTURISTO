@@ -31,7 +31,7 @@ class AnchorParser(HTMLParser):
         values = dict(attrs)
         if tag == "div":
             classes = values.get("class", "").split()
-            is_document_item = any(value.startswith("document-list__item") for value in classes)
+            is_document_item = "document-list__item" in classes
             self.div_stack.append(is_document_item)
             if is_document_item:
                 self.item_stack.append({"text": "", "links": []})
