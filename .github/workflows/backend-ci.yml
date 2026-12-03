@@ -74,6 +74,8 @@ jobs:
 
   classifier-review:
     continue-on-error: true
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/data/administrative-centers-verification-2026-12-03'
     runs-on: ubuntu-latest
     steps:
@@ -214,3 +216,26 @@ jobs:
           path: classifier-review/
           if-no-files-found: error
           retention-days: 30
+      - name: Commit historical candidate CSVs to verification branch
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$BRANCH_NAME"
+          if [ "$(git rev-parse "origin/$BRANCH_NAME")" != "$GITHUB_SHA" ]; then
+            echo "Branch moved after this analysis; refusing to publish stale review output."
+            exit 1
+          fi
+          mkdir -p data/catalog/review
+          cp classifier-review/okato-candidates.csv data/catalog/review/administrative-centers-okato-candidates.csv
+          cp classifier-review/oktmo-candidates.csv data/catalog/review/administrative-centers-oktmo-candidates.csv
+          cp classifier-review/manifest.json data/catalog/review/administrative-centers-classifier-review-manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog/review/
+          if git diff --cached --quiet; then
+            echo "Candidate review files are unchanged."
+            exit 0
+          fi
+          git commit -m "Add historical administrative-center classifier review [skip ci]"
+          git push origin "HEAD:refs/heads/$BRANCH_NAME"
