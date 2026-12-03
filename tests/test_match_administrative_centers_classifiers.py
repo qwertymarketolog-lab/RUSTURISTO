@@ -9,7 +9,7 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ClassifierCodeStructureTests(unittest.TestCase):
-    def test_okato_section_comes_from_heading_not_control_number(self):
+    def test_okato_section_comes_from_code_length_not_control_number(self):
         rows = [
             ["00", "000", "000", "000", "1", "Объекты административно-территориального деления,^ кроме сельских населенных пунктов", "", "", "000", "0", "31.12.1996", "31.12.1996"],
             ["80", "000", "000", "000", "3", "Республика Башкортостан", "г Уфа", "", "000", "0", "31.12.1996", "31.12.1996"],
@@ -26,7 +26,7 @@ class ClassifierCodeStructureTests(unittest.TestCase):
         self.assertEqual(ufa[0][4], "5")  # КЧ is separate from section.
         self.assertEqual(MODULE.official_okato_code(rural[0], rural[1]), "80230884001")
 
-    def test_match_okato_uses_section_heading_and_keeps_control_number_separate(self):
+    def test_match_okato_uses_code_length_and_keeps_control_number_separate(self):
         rows = [
             ["00", "000", "000", "000", "1", "Объекты административно-территориального деления,^ кроме сельских населенных пунктов", "", "", "000", "0", "31.12.1996", "31.12.1996"],
             ["80", "000", "000", "000", "3", "Республика Башкортостан", "г Уфа", "", "000", "0", "31.12.1996", "31.12.1996"],
