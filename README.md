@@ -18,10 +18,12 @@ RusTuristo — туристическая цифровая платформа. �
 После запуска БД и применения миграций выполнить:
 
 ```bash
-npm run data:import
+docker compose exec -T api npm run data:import
 ```
 
 Импорт требует доступа к Wikidata Query Service и Wikimedia Commons API. Неизвестные/неподходящие лицензии изображений пропускаются. Начальный набор не является полным каталогом России.
+
+Запустить прототип локально: `python3 -m http.server 5173 --directory prototype`, затем открыть `http://localhost:5173`.
 
 ## Мобильный интерфейс
 
