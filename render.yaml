@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: rusturisto-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: product/public-deployment
+    autoDeploy: true
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_SSL
+        value: "true"
+      - key: CORS_ORIGIN
+        value: https://qwertymarketolog-lab.github.io
+      - key: DATABASE_URL
+        sync: false
