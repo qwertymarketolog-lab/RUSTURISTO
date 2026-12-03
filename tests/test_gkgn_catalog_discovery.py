@@ -36,7 +36,7 @@ class GKGNDiscoveryTests(unittest.TestCase):
 
     def test_catalog_targets_are_the_two_official_pages(self):
         self.assertIn("rosreestr.gov.ru", MODULE.PAGES["rosreestr_csv_catalog"])
-        self.assertIn("cgkipd.ru", MODULE.PAGES["gkgn_pdf_catalog"])
+        self.assertIn("kadastr.ru/services/gosudarstvennyy-katalog-geograficheskikh-nazvaniy", MODULE.PAGES["gkgn_pdf_catalog"])
 
 
 if __name__ == "__main__":
