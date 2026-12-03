@@ -89,3 +89,12 @@ The batch prioritizes Ufa, Magas, Saint Petersburg, Krasnoyarsk, Vladivostok, Ke
 - `data/catalog/administrative-centers-verification.csv` — unchanged.
 - `data/catalog/review/pcgn-geonames/independent-coordinate-review-83.csv` — unchanged.
 - Batch files 02, 03 and 04 — retained as append-only evidence inputs.
+
+## Raw OSM API evidence snapshot — 2026-12-03
+
+The new fetcher `scripts/fetch-osm-node-evidence.py` retrieved 63/63 unique OSM node objects referenced by the current register and supplemental outlier triage. The run preserved raw XML, object versions, timestamps, tags and SHA-256 hashes in the GitHub Actions artifact:
+https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/47181910950
+
+The OSM nodes are useful independent reference evidence but are not official administrative-centre coordinates. Five register rows lacked explicit node IDs; three were recovered from the supplemental triage file, leaving Gorno-Altaisk and Khabarovsk unresolved in the source register. See `docs/COORDINATE_OUTLIER_TRIAGE_2026-12-03.md` for the seven priority outliers and the first official GKGN coordinate found for Vladivostok.
+
+The official Roskadastr GKGN regional PDF fetcher is `scripts/fetch-gkgn-registers.py`; it now attempts all 89 region registers and preserves source URLs and SHA-256 hashes in a separate CI artifact. The purpose is to compare city records against PCGN/OSM without changing canonical coordinates.
