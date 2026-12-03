@@ -274,6 +274,19 @@ jobs:
           python3 scripts/fetch-rosstat-classifier-docs.py \
             --out .tmp/classifier-docs \
             --ca-cert .tmp/certs/russian-trusted-root-ca.pem
+      - name: Extract official OKATO section documents
+        continue-on-error: true
+        run: |
+          if [ -f .tmp/classifier-docs/OKATO.rar ]; then
+            if ! command -v 7z >/dev/null 2>&1; then
+              sudo apt-get update -qq
+              sudo apt-get install -y p7zip-full
+            fi
+            mkdir -p .tmp/classifier-docs/okato
+            7z x -y .tmp/classifier-docs/OKATO.rar -o.tmp/classifier-docs/okato
+          else
+            echo "Official OKATO RAR not present; raw archive status remains in the manifest."
+          fi
       - name: Preserve official classifier schema documents
         if: always()
         uses: actions/upload-artifact@v4
