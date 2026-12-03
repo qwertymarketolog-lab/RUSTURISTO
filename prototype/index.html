@@ -37,7 +37,7 @@
 <div class="section"><div class="section-head"><div><h2>Маршрут недели</h2><p>Путешествие, которое запомнится</p></div><button class="text-link" onclick="showPage('routes')">Все маршруты →</button></div><div class="split"><div class="feature-panel"><div class="route-visual"><svg viewBox="0 0 600 220" preserveAspectRatio="none"><path d="M0 160 Q100 80 190 145 T360 105 T600 80 L600 220 L0 220Z" fill="#C3DFEC"/><path d="M0 190 Q110 115 220 175 T420 130 T600 135" fill="none" stroke="#1769AA" stroke-width="4" stroke-dasharray="8 9"/><circle cx="80" cy="160" r="8" fill="#F4B942" stroke="#fff" stroke-width="4"/><circle cx="520" cy="115" r="8" fill="#1769AA" stroke="#fff" stroke-width="4"/></svg></div><h3 style="font:700 18px Manrope;color:var(--navy);margin:0 0 8px">Большое путешествие по Алтаю</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Горные панорамы, бирюзовые озёра и дороги среди бескрайних долин.</p><div class="route-info"><span>Длительность<b>5 дней</b></span><span>Формат<b>Автопутешествие</b></span><span>Сложность<b>Средняя</b></span></div><button class="btn btn-primary" style="margin-top:16px" onclick="showPage('routes')">Открыть маршрут →</button></div><div style="display:grid;gap:12px"><div class="event-card"><div class="event-date"><b>14</b> ИЮН</div><div><h3>Фестиваль путешествий</h3><p>Казань · Культура и впечатления</p></div></div><div class="event-card"><div class="event-date"><b>22</b> ИЮН</div><div><h3>День природных парков</h3><p>Вся Россия · Экотуризм</p></div></div><div class="event-card"><div class="event-date"><b>05</b> ИЮЛ</div><div><h3>Летние маршруты</h3><p>Карелия · Активный отдых</p></div></div></div></div></div>
 <div class="section"><div class="section-head"><div><h2>Истории и новости</h2><p>Демонстрационные публикации интерфейса</p></div><button class="text-link" onclick="showPage('news')">Вся лента →</button></div><div class="news-row" id="homeNews"></div></div>
 </section>
-<section class="page" id="page-catalog"><div class="page-title"><h1>Открой новые места</h1><p>Подбирай направления по интересам и находи место для следующего путешествия.</p></div><div class="field"><label for="catalogSearch">Поиск по направлениям</label><input id="catalogSearch" placeholder="Например, Байкал, Карелия, Казань…" oninput="renderCatalog()"></div><div class="filters" id="catalogFilters"><button class="chip active" data-filter="Все">Все места</button><button class="chip" data-filter="Природа">Природа</button><button class="chip" data-filter="Море">Море</button><button class="chip" data-filter="Город">Города</button><button class="chip" data-filter="Активный">Активный отдых</button></div><div class="cards" id="catalogCards"></div><div class="demo-note">Демонстрационный каталог: карточки и описания используются для показа интерфейса. Данные не являются опубликованной базой туристических объектов.</div></section>
+<section class="page" id="page-catalog"><div class="page-title"><h1>Открой новые места</h1><p>Подбирай направления по интересам и находи место для следующего путешествия.</p></div><div class="field"><label for="catalogSearch">Поиск по направлениям</label><input id="catalogSearch" placeholder="Например, Байкал, Карелия, Казань…" oninput="renderCatalog()"></div><div id="catalogApiStatus" class="demo-note" role="status" aria-live="polite">Подключаем каталог RusTuristo…</div><div class="filters" id="catalogFilters"><button class="chip active" data-api-category="">Все места</button></div><div class="field" style="max-width:360px;margin:0 0 18px"><label for="catalogRegionFilter">Регион</label><select id="catalogRegionFilter"><option value="">Все регионы</option></select></div><div class="cards" id="catalogCards"></div><div class="demo-note" id="catalogDataNote">Если API недоступен, отображается демонстрационное наполнение прототипа.</div></section>
 <section class="page" id="page-object"><button class="text-link" onclick="showPage('catalog')">← Назад к направлениям</button><div id="objectContent"></div></section>
 <section class="page" id="page-routes"><div class="page-title"><h1>Маршруты открытий</h1><p>Собирай впечатления в путешествия и исследуй Россию шаг за шагом.</p></div><div class="route-list">
 <article class="route-card"><div class="route-thumb">🏔️</div><div><span class="location">РЕСПУБЛИКА АЛТАЙ</span><h3>Алтай: дорога к бирюзовым озёрам</h3><p>Горные перевалы, Чуйский тракт и панорамы долин.</p><div class="route-info"><span>5 дней</span><span>🚗 Авто</span></div><button class="text-link" onclick="openRoute('Алтай: дорога к бирюзовым озёрам')">Подробнее →</button></div></article>
@@ -101,5 +101,130 @@ function closeModal(){document.getElementById('modalBackdrop').classList.remove(
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 const ticker=document.getElementById('tickerTrack');ticker.addEventListener('focusin',()=>ticker.style.animationPlayState='paused');ticker.addEventListener('focusout',()=>ticker.style.animationPlayState='running');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+
+<script>
+/* Live catalog bridge. Set window.RUSTURISTO_API_BASE before this script to use a hosted API. */
+const RUSTURISTO_API_BASE = window.RUSTURISTO_API_BASE ||
+  ((location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "http://localhost:4000/api/v1" : "/api/v1");
+const demoRenderCatalog = window.renderCatalog;
+let rusturistoApiOnline = false;
+let rusturistoApiCategories = [];
+let rusturistoApiRegions = [];
+let rusturistoCurrentPlaces = [];
+let rusturistoSelectedCategory = "";
+let rusturistoSearchTimer;
+
+function escapeCatalogHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+async function catalogApiRequest(path) {
+  const response = await fetch(RUSTURISTO_API_BASE + path, {headers:{accept:"application/json"}});
+  if (!response.ok) throw new Error("API HTTP " + response.status);
+  return response.json();
+}
+function catalogStatus(message, isLive) {
+  const node=document.getElementById("catalogApiStatus");
+  if(node){node.textContent=message;node.style.borderColor=isLive?"#b8e2d3":"#f0dfb4";node.style.background=isLive?"#effaf5":"#fff9e9";}
+}
+function apiPlaceCard(place) {
+  const categories=(place.categories||[]).map(c=>c.name).join(" · ") || "Туристический объект";
+  const image=place.cover_image_url || "";
+  const imgStyle=image ? "background-image:url('" + escapeCatalogHtml(image) + "')" : "background:linear-gradient(135deg,#dceaf3,#f4f8fb)";
+  const description=place.short_description || place.description || "Описание объекта будет дополнено.";
+  return '<article class="place-card"><div class="place-img" style="'+imgStyle+'"><span class="tag">'+escapeCatalogHtml(categories)+'</span><button class="heart" onclick="toggleSave(this)" aria-label="Сохранить">♡</button></div><div class="card-body"><div class="location">⌖ '+escapeCatalogHtml(place.region_name||"Россия")+'</div><h3>'+escapeCatalogHtml(place.name)+'</h3><p>'+escapeCatalogHtml(description)+'</p><div class="card-foot"><span class="rating">'+(place.verification_status==="verified"?"✓ Источник проверен":"Источник уточняется")+'</span><span>'+(place.latitude!=null&&place.longitude!=null?"Координаты есть":"Координаты уточняются")+'</span></div><button class="text-link" style="padding:12px 0 0" onclick="openApiPlace(\\''+escapeCatalogHtml(place.slug)+'\\')">Подробнее →</button></div></article>';
+}
+function renderApiPlaceCards(places) {
+  const target=document.getElementById("catalogCards");
+  if(!target)return;
+  target.innerHTML=places.length?places.map(apiPlaceCard).join(""):'<div class="panel">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</div>';
+}
+async function queryApiPlaces() {
+  if(!rusturistoApiOnline)return;
+  const params=new URLSearchParams({page:"1",limit:"60"});
+  const q=document.getElementById("catalogSearch")?.value?.trim();
+  const region=document.getElementById("catalogRegionFilter")?.value;
+  if(q)params.set("q",q);
+  if(region)params.set("region",region);
+  if(rusturistoSelectedCategory)params.set("category",rusturistoSelectedCategory);
+  try {
+    const payload=await catalogApiRequest("/places?"+params.toString());
+    rusturistoCurrentPlaces=payload.data||[];
+    renderApiPlaceCards(rusturistoCurrentPlaces);
+  } catch(error) {
+    catalogStatus("Не удалось обновить каталог. Проверьте соединение с API.",false);
+  }
+}
+window.renderCatalog = function() {
+  if(!rusturistoApiOnline){if(demoRenderCatalog)demoRenderCatalog();return;}
+  clearTimeout(rusturistoSearchTimer);
+  rusturistoSearchTimer=setTimeout(queryApiPlaces,220);
+};
+window.searchPlaces = function() {
+  const query=document.getElementById("homeSearch")?.value||"";
+  showPage("catalog");
+  const input=document.getElementById("catalogSearch");
+  if(input)input.value=query;
+  queryApiPlaces();
+};
+window.filterCategory = function(filterName) {
+  showPage("catalog");
+  const match=rusturistoApiCategories.find(c=>c.name===filterName || c.slug===filterName);
+  rusturistoSelectedCategory=match?.slug||"";
+  document.querySelectorAll("#catalogFilters .chip").forEach(b=>b.classList.toggle("active",b.dataset.apiCategory===rusturistoSelectedCategory));
+  queryApiPlaces();
+};
+window.openApiPlace = async function(slug) {
+  try {
+    const payload=await catalogApiRequest("/places/"+encodeURIComponent(slug));
+    const p=payload.data;
+    showPage("object");
+    const media=p.media||[];
+    const cover=media.find(m=>m.is_cover)||media[0];
+    const image=cover?.thumbnail_url||p.cover_image_url||"";
+    const credits=media.map(m=>'<p class="date">Фото: '+escapeCatalogHtml(m.credit_line||m.author||"Автор не указан")+' · '+escapeCatalogHtml(m.license||"Лицензия не указана")+' · <a target="_blank" rel="noopener" href="'+escapeCatalogHtml(m.source_page_url)+'">источник файла</a>'+(m.license_url?' · <a target="_blank" rel="noopener" href="'+escapeCatalogHtml(m.license_url)+'">лицензия</a>':'')+'</p>').join("");
+    const sources=(p.sources||[]).map(s=>'<li><a target="_blank" rel="noopener" href="'+escapeCatalogHtml(s.url)+'">'+escapeCatalogHtml(s.name)+'</a> · '+escapeCatalogHtml(s.type)+'</li>').join("");
+    document.getElementById("objectContent").innerHTML=
+      '<div class="hero" style="margin:18px 0;min-height:270px;background-image:linear-gradient(90deg,#092441bb,#09244122),url(\\''+escapeCatalogHtml(image)+'\\')"><div class="hero-copy"><div class="eyebrow">'+escapeCatalogHtml(p.region_name||"Россия")+'</div><h1>'+escapeCatalogHtml(p.name)+'</h1><p>'+escapeCatalogHtml(p.short_description||p.description||"")+'</p></div></div>'+
+      '<div class="split"><div class="feature-panel"><h2 style="font:800 22px Manrope;color:var(--navy)">Об этом месте</h2><p style="line-height:1.8;color:var(--muted)">'+escapeCatalogHtml(p.description||p.short_description||"Описание уточняется.")+'</p><p>Адрес: '+escapeCatalogHtml(p.address||"не указан")+'</p><p>Координаты: '+(p.latitude??"—")+', '+(p.longitude??"—")+'</p><h3>Категории</h3><p>'+escapeCatalogHtml((p.categories||[]).map(c=>c.name).join(", "))+'</p></div><div class="feature-panel"><h3>Проверка данных</h3><p>Статус: <b>'+escapeCatalogHtml(p.verification_status)+'</b></p><p>Последняя проверка: '+escapeCatalogHtml(p.last_checked_at||"не указана")+'</p><h3>Источники</h3><ul>'+sources+'</ul><h3>Фотографии и лицензии</h3>'+credits+'</div></div>';
+  } catch(error) {
+    toast("Не удалось загрузить карточку из API");
+  }
+};
+async function initializeLiveCatalog() {
+  try {
+    const [regions,categories,places]=await Promise.all([
+      catalogApiRequest("/regions"),catalogApiRequest("/categories"),catalogApiRequest("/places?page=1&limit=60")
+    ]);
+    rusturistoApiRegions=regions.data||[];
+    rusturistoApiCategories=categories.data||[];
+    rusturistoCurrentPlaces=places.data||[];
+    rusturistoApiOnline=true;
+    const filter=document.getElementById("catalogFilters");
+    if(filter){
+      filter.innerHTML='<button class="chip active" data-api-category="">Все места</button>'+rusturistoApiCategories.map(c=>'<button class="chip" data-api-category="'+escapeCatalogHtml(c.slug)+'">'+escapeCatalogHtml(c.name)+'</button>').join("");
+      filter.querySelectorAll("[data-api-category]").forEach(button=>button.addEventListener("click",()=>{
+        rusturistoSelectedCategory=button.dataset.apiCategory;
+        filter.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===button));
+        queryApiPlaces();
+      }));
+    }
+    const regionSelect=document.getElementById("catalogRegionFilter");
+    if(regionSelect){
+      regionSelect.innerHTML='<option value="">Все регионы</option>'+rusturistoApiRegions.map(r=>'<option value="'+escapeCatalogHtml(r.slug)+'">'+escapeCatalogHtml(r.name)+'</option>').join("");
+      regionSelect.addEventListener("change",queryApiPlaces);
+    }
+    catalogStatus("Подключено к API RusTuristo · опубликованные объекты из проверяемых источников",true);
+    const note=document.getElementById("catalogDataNote");
+    if(note)note.textContent="Каталог загружен с сервера. Фотографии сопровождаются авторством и сведениями о лицензии; источники доступны в карточке объекта.";
+    renderApiPlaceCards(rusturistoCurrentPlaces);
+    const home=document.getElementById("homeCards");
+    if(home)home.innerHTML=rusturistoCurrentPlaces.slice(0,3).map(apiPlaceCard).join("");
+  } catch(error) {
+    rusturistoApiOnline=false;
+    catalogStatus("API пока недоступен. Показаны демонстрационные карточки; реальные данные появятся после запуска и настройки сервера.",false);
+  }
+}
+initializeLiveCatalog();
 </script>
 </body></html>
