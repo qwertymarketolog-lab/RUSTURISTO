@@ -43,7 +43,7 @@ def find_region_rows(okato_rows, region_name):
         if row[4] != "1" or row[2:4] != ["000","000"]:
             continue
         candidate = norm_region(row[5])
-        if candidate == key or (candidate and key in candidate) or (candidate and candidate in key):
+        if candidate == key:
             rows.append(row)
     return rows
 
@@ -53,6 +53,8 @@ def match_okato(register, rows, release, digest):
         city_key = norm(rec["settlement_name"])
         region_key = norm_region(rec["region_name"])
         region_rows = find_region_rows(rows, rec["region_name"])
+        if not region_rows and norm_region(rec["region_name"]) == norm_region(rec["settlement_name"]):
+            region_rows = [row for row in rows if row[4]=="1" and row[1:4]==["000","000","000"] and city_key in norm(row[5])]
         region_prefixes = sorted({row[0] for row in region_rows})
         center_rows = [row for row in region_rows if norm(row[6]) == city_key]
         same_federal_subject = region_key == norm_region(rec["settlement_name"])
