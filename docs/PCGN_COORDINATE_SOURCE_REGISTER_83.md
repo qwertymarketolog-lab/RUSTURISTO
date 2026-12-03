@@ -68,11 +68,11 @@ The eight ambiguous groups now have a separate manual review document at `docs/G
 
 ## Next review gates
 
-1. Complete primary legal-source checks for the eight ambiguous centres; current evidence maturity and gaps are documented in `docs/LEGAL_PRIMARY_SOURCE_REVIEW_8_CENTERS_2026-12-03.md`.
-2. Independently validate the 83 coordinate reference records. Current coverage comprises 14 preliminary checks, 11 same-NGA-family references, 1 mixed-provenance reference, 56 non-official OSM/Mapcarta references, and 1 special administrative-association case. Coverage is not verification.
-3. Replace weak OSM/Mapcarta-only evidence with independently traceable source records where possible; capture exact object IDs, geometry type, tags, access date and source lineage.
-4. Review the largest PCGN/reference offsets and special administrative-seat relationships (Moscow and Saint Petersburg/Leningrad Oblast).
-5. Keep legal role verification separate from coordinate verification. Only after all gates, prepare a proposed canonical update; no canonical changes are authorized by this review.
+1. **Coordinate validation is now the active priority and is independent of the unfinished legal-publication queue.** Current coverage comprises 14 preliminary checks, 11 same-NGA-family references, 1 mixed-provenance reference, 56 non-official OSM/Mapcarta references, and 1 special administrative-association case. Coverage is not verification.
+2. Replace weak OSM/Mapcarta-only evidence with independently traceable source records where possible; capture exact object IDs, geometry type, tags, access date and source lineage.
+3. Review the largest PCGN/reference offsets and special administrative-seat relationships (Moscow and Saint Petersburg/Leningrad Oblast).
+4. Verify OKATO/OKTMO candidates separately by official schema, classifier level, region parent and effective date; do not promote candidates solely because the exact-name match is unique.
+5. Keep legal role verification separate from coordinate verification. Four missing original publications (Nalchik, Elista, Perm, Ulan-Ude) remain open and do not block this work. Only after coordinate/classifier evidence is reviewed, prepare a proposed canonical update; no canonical changes are authorized by this review.
 
 ## Protected inputs
 
