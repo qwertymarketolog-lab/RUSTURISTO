@@ -40,11 +40,11 @@ def fetch_bytes(url):
 def discover_russia_zip(index_html):
     parser=TableRows(); parser.feed(index_html)
     for row in parser.rows:
-        texts=[re.sub(r"\\s+"," ",html.unescape(c["text"])).strip() for c in row]
+        texts=[re.sub(r"\s+"," ",html.unescape(c["text"])).strip() for c in row]
         if texts and texts[0].casefold() == "russia":
             links=[urljoin(INDEX_URL,h) for c in row for h in c["links"]]
             if not links: raise ValueError("Russia row found on NGA index but ZIP link is missing")
-            date=next((t for t in texts if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",t)), "")
+            date=next((t for t in texts if re.fullmatch(r"\d{4}-\d{2}-\d{2}",t)), "")
             return links[0], date
     raise ValueError("Could not locate the Russia row in the official NGA GNS download index")
 
@@ -94,7 +94,7 @@ def load_gns_rows(zip_path):
         with zf.open(preferred) as raw:
             import io
             text=io.TextIOWrapper(raw,encoding="utf-8-sig",newline="")
-            reader=csv.DictReader(text,delimiter="\\t")
+            reader=csv.DictReader(text,delimiter="\t")
             if not reader.fieldnames: raise ValueError("GNS data file has no header row")
             required={"ufi","lat_dd","long_dd","adm1","full_name","desig_cd","fc"}
             missing=required-set(reader.fieldnames)
@@ -179,7 +179,7 @@ def main():
       "comparison_rows":len(results),"unique_matches":sum(r["match_quality"]=="unique_name_and_adm1_match" for r in results),
       "ambiguous_matches":len(ambiguous),"missing_matches":len(missing),
       "safety":"Review-only output. Canonical administrative-centers-verification.csv is never read or modified."}
-    (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
     return 0 if len(results)==EXPECTED_PCgn_ROWS else 2
 
