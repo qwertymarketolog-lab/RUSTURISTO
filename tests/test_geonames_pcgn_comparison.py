@@ -44,8 +44,8 @@ class GeoNamesComparisonTests(unittest.TestCase):
     def test_crosswalk_requires_83_unique_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"crosswalk.csv"
-            lines=["region_slug;geonames_admin1_code;geonames_admin1_name"]
-            lines += [f"r{i};RU.{i:02d};Region {i}" for i in range(83)]
+            lines=["region_slug;geonames_admin1_code;geonames_admin1_name;region_admin1_code;region_admin1_name;seat_admin1_relationship"]
+            lines += [f"r{i};RU.{i:02d};Region {i};RU.{i:02d};Region {i};same_administrative_division" for i in range(83)]
             path.write_text("\n".join(lines)+"\n",encoding="utf-8")
             self.assertEqual(len(m.read_crosswalk(path)),83)
             lines[2]=lines[2].replace("RU.01","RU.00")
