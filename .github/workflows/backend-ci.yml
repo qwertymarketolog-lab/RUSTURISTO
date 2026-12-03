@@ -116,8 +116,8 @@ jobs:
       - name: Download official Rosstat classifier snapshots with verified TLS
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' --referer 'https://rosstat.gov.ru/opendata/' https://rosstat.gov.ru/storage/mediabank/data-20260801T1408-structure-20140709T1807.csv --output .tmp/classifiers/okato.csv
-          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' --referer 'https://rosstat.gov.ru/opendata/' https://rosstat.gov.ru/storage/mediabank/data-20261001T1110-structure-20260210T1102.csv --output .tmp/classifiers/oktmo.csv
+          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' --referer 'https://rosstat.gov.ru/opendata/' https://rosstat.gov.ru/opendata/7708234640-okato/data-20260801T1408-structure-20140709T1807.csv --output .tmp/classifiers/okato.csv
+          curl --fail --location --retry 3 --retry-delay 2 --cacert .tmp/certs/russian-trusted-root-ca.pem --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' --referer 'https://rosstat.gov.ru/opendata/' https://rosstat.gov.ru/opendata/7708234640-oktmo/data-20261001T1110-structure-20260210T1102.csv --output .tmp/classifiers/oktmo.csv
           test -s .tmp/classifiers/okato.csv
           test -s .tmp/classifiers/oktmo.csv
           sha256sum .tmp/classifiers/*.csv
