@@ -35,7 +35,7 @@ async function getJson(url, options = {}) {
 async function fetchWikidataRows(properties) {
   const values = properties.map(item => '"' + item.unesco_id + '"').join(" ");
   const query = `SELECT ?unescoId ?item ?itemLabel ?itemDescription ?coord ?image ?website WHERE {
-    VALUES ?unescoId { \${values} }
+    VALUES ?unescoId { ${values} }
     ?item wdt:P757 ?unescoId; wdt:P17 wd:Q159; wdt:P625 ?coord.
     OPTIONAL { ?item wdt:P18 ?image. }
     OPTIONAL { ?item wdt:P856 ?website. }
@@ -67,7 +67,7 @@ async function fetchCommonsImage(filename) {
   return {
     mediaUrl: info.url,
     thumbnailUrl: info.thumburl || info.url,
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/" + encodeURIComponent(title.replace(/ /g, "_")),
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/" + encodeURIComponent(title.replace(/ /g, "_")).replace(/%3A/g, ":"),
     author: stripHtml(metadata.Artist?.value),
     creditLine: stripHtml(metadata.Credit?.value) || stripHtml(metadata.Artist?.value),
     licenseName: license,
