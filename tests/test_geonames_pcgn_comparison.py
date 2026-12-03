@@ -40,6 +40,12 @@ class GeoNamesComparisonTests(unittest.TestCase):
         g.append({**g[0],"geonameid":"2"})
         out,amb,miss=m.compare(pcgn,cross,g)
         self.assertEqual(len(amb),83)
+        self.assertEqual(amb[0]["candidate_geonameids"],"1|2")
+        self.assertEqual(amb[0]["candidate_names"],"Alpha|Alpha")
+        self.assertEqual(amb[0]["candidate_feature_codes"],"PPLA|PPLA")
+        self.assertEqual(amb[0]["candidate_admin1_codes"],"RU.01|RU.01")
+        self.assertEqual(amb[0]["candidate_distances_m"].count("|"),1)
+        self.assertIn("nearest is not automatically accepted",amb[0]["notes"])
         out,amb,miss=m.compare(pcgn,cross,[{**g[0],"admin1_code":"02"}])
         self.assertEqual(len(miss),83)
 
