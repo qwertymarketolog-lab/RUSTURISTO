@@ -135,7 +135,7 @@ def main():
         "pages": records,
         "links": all_links,
     }
-    (out / "discovery.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (out / "discovery.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"pages_captured": inventory["pages_captured"], "link_counts": inventory["link_counts"]}, ensure_ascii=False))
     if inventory["pages_captured"] == 0:
         raise SystemExit(2)
