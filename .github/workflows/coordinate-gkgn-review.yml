@@ -101,7 +101,7 @@ jobs:
           print(json.dumps({
               "requested_regions": manifest["requested_regions"],
               "downloaded_regions": manifest["downloaded_regions"],
-              "not_found_regions": manifest["not_found_regions"],
+              "status_counts": manifest.get("status_counts", {}),
               "checked_at": manifest["checked_at"],
           }, ensure_ascii=False, indent=2))
           print("All retrieved coordinates remain reference-only pending point-concept review.")
