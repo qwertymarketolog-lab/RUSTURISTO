@@ -4,6 +4,7 @@ const request=require("supertest");
 const {createApp}=require("../src/app");
 const {loadConfig}=require("../src/config");
 const {parsePoint,stripHtml}=require("../src/data/import-unesco");
+const {loadRegionDataset}=require("../src/data/import-regions");
 const config={corsOrigin:"http://localhost:5173"};
 function makePool(handler=async()=>({rows:[],rowCount:0})){
  const pool={calls:[],query:async(sql,values=[])=>{pool.calls.push({sql,values});return handler(sql,values);}};
@@ -34,4 +35,20 @@ test("place detail SQL exposes image license and source attribution",async()=>{
  assert.equal(r.body.data.media[0].license,"CC BY-SA 4.0");
  assert.equal(r.body.data.sources[0].name,"UNESCO");
  assert.match(pool.calls[0].sql,/place_media/);assert.match(pool.calls[0].sql,/place_regions/);
+});
+
+test("canonical region directory contains 89 unique classified records with provenance",()=>{
+ const dataset=loadRegionDataset();
+ assert.equal(dataset.record_count,89);
+ assert.equal(dataset.regions.length,89);
+ assert.equal(new Set(dataset.regions.map(r=>r.slug)).size,89);
+ assert.equal(new Set(dataset.regions.map(r=>r.name)).size,89);
+ assert.equal(dataset.regions.filter(r=>r.region_type==="republic").length,24);
+ assert.equal(dataset.regions.filter(r=>r.region_type==="krai").length,9);
+ assert.equal(dataset.regions.filter(r=>r.region_type==="oblast").length,48);
+ assert.equal(dataset.regions.filter(r=>r.region_type==="federal_city").length,3);
+ assert.equal(dataset.regions.filter(r=>r.region_type==="autonomous_oblast").length,1);
+ assert.equal(dataset.regions.filter(r=>r.region_type==="autonomous_okrug").length,4);
+ assert.equal(dataset.regions.filter(r=>r.international_status==="disputed").length,6);
+ assert.equal(dataset.sources.length,3);
 });
