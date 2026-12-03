@@ -61,6 +61,9 @@ def read_candidates(path):
 
 def crosscheck(candidate_path, docx_files, label):
     candidates = read_candidates(candidate_path)
+    candidate_rows_with_code = sum(
+        1 for row in candidates if row.get("official_code_candidate", "").strip()
+    )
     candidate_codes = {
         row.get("official_code_candidate", "").strip()
         for row in candidates
@@ -71,19 +74,43 @@ def crosscheck(candidate_path, docx_files, label):
         for code, controls in extract_docx_code_map(docx, candidate_codes).items():
             combined.setdefault(code, set()).update(controls)
 
+    skipped = [
+        {
+            "region": row.get("region_name", ""),
+            "settlement": row.get("settlement_name", ""),
+            "match_status": row.get("match_status", "")
+        }
+        for row in candidates
+        if not row.get("official_code_candidate", "").strip()
+    ]
+    base = {
+        "classifier": label,
+        "candidate_rows": len(candidates),
+        "candidate_rows_with_code": candidate_rows_with_code,
+        "unique_candidate_codes": len(candidate_codes),
+        "rows_without_candidate_code": skipped,
+        "official_docx_code_count": len(combined),
+        "docx_files": [str(path) for path in docx_files]
+    }
+
+    if docx_files and not combined:
+        return {
+            **base,
+            "matched_code_control_pairs": 0,
+            "unverified_code_control_pairs": candidate_rows_with_code,
+            "missing_codes": [],
+            "control_number_mismatches": [],
+            "status": "unusable_documents",
+            "status_note": "No classifier code/control rows were extractable from the supplied DOCX files."
+        }
+
     matched = []
     missing = []
     mismatches = []
-    skipped = []
     for row in candidates:
         code = row.get("official_code_candidate", "").strip()
         control = row.get("control_number_candidate", "").strip()
         if not code:
-            skipped.append({
-                "region": row.get("region_name", ""),
-                "settlement": row.get("settlement_name", ""),
-                "match_status": row.get("match_status", "")
-            })
             continue
         if code not in combined:
             missing.append({
@@ -104,24 +131,13 @@ def crosscheck(candidate_path, docx_files, label):
             matched.append(code)
 
     return {
-        "classifier": label,
-        "candidate_rows": len(candidates),
-        "candidate_rows_with_code": len(candidate_codes),
+        **base,
         "matched_code_control_pairs": len(matched),
+        "unverified_code_control_pairs": 0,
         "missing_codes": missing,
         "control_number_mismatches": mismatches,
-        "rows_without_candidate_code": skipped,
-        "official_docx_code_count": len(combined),
-        "docx_files": [str(path) for path in docx_files],
-        "status": (
-            "unusable_documents" if docx_files and not combined
-            else "passed" if docx_files and not missing and not mismatches
-            else "failed"
-        ),
-        "status_note": (
-            "No classifier code/control rows were extractable from the supplied DOCX files."
-            if docx_files and not combined else ""
-        )
+        "status": "passed" if docx_files and not missing and not mismatches else "failed",
+        "status_note": ""
     }
 
 
