@@ -1,55 +1,163 @@
 {
   "checked_at": "2026-12-03",
-  "publisher": "Росстат",
-  "independent_register": "Росстандарт",
+  "publisher": "Федеральная служба государственной статистики (Росстат)",
+  "independent_register": "Федеральное агентство по техническому регулированию и метрологии (Росстандарт)",
   "datasets": [
     {
       "classifier": "OKATO",
       "rosstat_open_data_id": "7708234640-okato",
-      "rosstat_snapshot": "2026-08-01",
-      "file": "data-20260801T1408-structure-20140709T1807.csv",
+      "rosstat_snapshot": "2026-11-01",
+      "rosstat_file": "data-20261101T1011-structure-20140709T1807.csv",
+      "rosstat_passport_last_change": "578/2026",
       "passport_url": "https://rosstat.gov.ru/opendata/7708234640-okato",
       "status": "historical_baseline_not_latest",
-      "latest_amendments_observed": [
+      "post_snapshot_amendments": [
+        {
+          "number": "579/2026",
+          "date": "2026-09-28"
+        },
+        {
+          "number": "580/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "581/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "582/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "583/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "584/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "585/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "586/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "587/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "588/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "589/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "590/2026",
+          "date": "2026-10-12"
+        },
+        {
+          "number": "591/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "592/2026",
+          "date": "2026-10-29"
+        },
         {
           "number": "593/2026",
-          "effective_date": "2026-10-29",
-          "official_register_url": "https://protect.gost.ru/classificators/changesdetails/110b201a-e7ee-451a-b2dc-16e5001e453a"
+          "date": "2026-10-29"
+        },
+        {
+          "number": "594/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "595/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "596/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "597/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "598/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "599/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "600/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "601/2026",
+          "date": "2026-11-09"
+        },
+        {
+          "number": "602/2026",
+          "date": "2026-11-09"
+        },
+        {
+          "number": "603/2026",
+          "date": "2026-11-09"
+        },
+        {
+          "number": "604/2026",
+          "date": "2026-11-09"
+        },
+        {
+          "number": "605/2026",
+          "date": "2026-11-09"
         }
-      ]
+      ],
+      "official_register_url": "https://protect.gost.ru/classificators/details/dc5fe365-e4e1-425c-a262-baeed81c7b08"
     },
     {
       "classifier": "OKTMO",
       "rosstat_open_data_id": "7708234640-oktmo",
       "rosstat_snapshot": "2026-10-01",
-      "file": "data-20261001T1110-structure-20260210T1102.csv",
+      "rosstat_file": "data-20261001T1010-structure-20260210T1102.csv",
+      "rosstat_passport_last_change": "951/2026",
       "passport_url": "https://rosstat.gov.ru/opendata/7708234640-oktmo",
       "status": "historical_baseline_not_latest",
-      "latest_amendments_observed": [
+      "post_snapshot_amendments": [
         {
-          "number": "975/2026",
-          "effective_date": "2026-11-09",
-          "official_register_url": "https://protect.gost.ru/classificators/changesdetails/017a1d22-d7ce-4c5c-a8f5-1c61ee0f83bb"
+          "number": "958/2026",
+          "date": "2026-10-12"
         },
         {
-          "number": "976/2026",
-          "effective_date": "2026-11-09",
-          "official_register_url": "https://protect.gost.ru/classificators/changesdetails/1e1c9e36-2bf3-4a73-b36b-77f73f98c069"
+          "number": "964/2026",
+          "date": "2026-10-29"
+        },
+        {
+          "number": "967/2026",
+          "date": "2026-10-29"
         }
-      ]
+      ],
+      "official_register_url": "https://protect.gost.ru/classificators/details/dbf4ac44-1c75-4164-aab1-1844ef009a13"
     }
   ],
-  "acquisition": {
-    "attempted_hosts": [
-      "rosstat.gov.ru",
-      "www.rosstat.gov.ru"
-    ],
-    "result": "blocked_by_tls_validation",
-    "curl_error": "60: self-signed certificate in certificate chain",
-    "security_policy": "Do not use curl -k/--insecure, disable certificate validation, or accept an unverified mirror. Obtain and validate the relevant CA certificate through an independently trusted official channel, or use a source whose TLS chain validates.",
-    "candidate_independent_channel": "Rosstandart official classifier register confirms classifier identity and amendment register, but latest amendment pages report full text/PDF not loaded; it is not currently a complete replacement for Rosstat CSV."
+  "tls": {
+    "server_certificate_subject": "CN=*.rosstat.gov.ru, O=Федеральная служба государственной статистики, OGRN=1047708023483",
+    "issuer": "Russian Trusted Sub CA",
+    "root_ca": "Russian Trusted Root CA",
+    "root_ca_sha256": "D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31",
+    "root_ca_distribution": "https://www.gosuslugi.ru/crt",
+    "direct_download": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
+    "validation": "Root certificate fingerprint is pinned in CI; Rosstat HTTPS requests use curl --cacert with normal hostname and certificate validation. No insecure TLS bypass."
   },
-  "matching_status": "blocked_until_current_classifier_snapshot_and_amendments_are_available",
+  "matching_status": "historical_candidate_matching_pending_current_CSV_download",
   "no_codes_written": true,
   "no_records_verified": true
 }
