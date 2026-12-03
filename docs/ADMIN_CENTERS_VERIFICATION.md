@@ -46,7 +46,7 @@
 
 Добавлены:
 - `scripts/match-administrative-centers-classifiers.py` — консервативный exact-name matcher для двух официальных CSV. Он нормализует регистр/пробелы/ё-е, сохраняет все найденные совпадения и не выбирает произвольно одну строку при дублях.
-- `.github/workflows/match-administrative-centers-classifiers.yml` — загрузка официальных снимков Росстата, генерация двух таблиц кандидатов и JSON-манифеста с SHA-256 исходных файлов; результаты публикуются как GitHub Actions artifact на 30 дней.
+- job `classifier-review` в `.github/workflows/backend-ci.yml` — загрузка официальных снимков Росстата, генерация двух таблиц кандидатов и JSON-манифеста с SHA-256 исходных файлов; результаты публикуются как GitHub Actions artifact на 30 дней.
 
 Артефакты:
 - `okato-candidates.csv`
