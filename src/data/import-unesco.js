@@ -3,6 +3,7 @@ const path = require("node:path");
 const { loadConfig } = require("../config");
 const { createPool } = require("../db/pool");
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/catalog/unesco-russia.json"), "utf8"));
+const { importRegions } = require("./import-regions");
 
 const WDQS = "https://query.wikidata.org/sparql";
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
@@ -94,17 +95,8 @@ async function importCatalog(pool) {
   let imported = 0;
   let skipped = 0;
 
-  for (const region of manifest.regions) {
-    const result = await pool.query(
-      "INSERT INTO regions (slug, name) VALUES ($1, $2) ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, updated_at = now() RETURNING id",
-      [region.slug, region.name]
-    );
-    regionIds.set(region.name, result.rows[0].id);
-    await pool.query(
-      "INSERT INTO region_sources (region_id, source_name, source_url, checked_at, notes) VALUES ($1, $2, $3, now(), $4) ON CONFLICT (region_id, source_url) DO UPDATE SET checked_at = now(), notes = EXCLUDED.notes",
-      [result.rows[0].id, "Росстат — список субъектов Российской Федерации", manifest.regions_source, "Источник административного наименования региона; состав и границы следует сверять с актуальными официальными реестрами."]
-    );
-  }
+  const regionImport = await importRegions(pool);
+  for (const [name, id] of regionImport.ids) regionIds.set(name, id);
 
   for (const property of manifest.properties) {
     const row = byId.get(property.unesco_id);
@@ -183,7 +175,7 @@ async function importCatalog(pool) {
       throw error;
     } finally { client.release(); }
   }
-  return { requested: manifest.properties.length, imported, skipped, regions: manifest.regions.length };
+  return { requested: manifest.properties.length, imported, skipped, regions: regionImport.imported };
 }
 
 if (require.main === module) {
