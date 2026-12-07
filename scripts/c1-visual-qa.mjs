@@ -60,7 +60,8 @@ try {
     await page.waitForURL(/\/account\/trips\/[^/]+$/);
     const detailUrl = page.url();
     await capture(page, "C1-04-trip-details", viewport.name);
-    await page.goto(detailUrl + "/edit", { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: "Редактировать маршрут" }).click();
+    await page.waitForURL(/\/edit$/);
     const activeTripNav = await page.locator(".rt-c1-bottom-nav:visible a.is-active, .rt-c1-sidebar:visible nav a.is-active").count();
     if (activeTripNav !== 1) throw new Error(viewport.name + ": trip editor does not retain active navigation");
     await page.getByRole("button", { name: "＋ Добавить в маршрут" }).click();
