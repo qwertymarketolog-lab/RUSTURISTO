@@ -37,7 +37,7 @@ export function C1Shell({ children }: { children: ReactNode }) {
         <main className="rt-c1-main">{children}</main>
       </div>
       <nav className="rt-c1-bottom-nav" aria-label="Мобильная навигация">
-        {navigation.filter((item) => ["/account", "/account/trips", "/account/favorites", "/account/profile"].includes(item[0])).map(([href, label, icon]) => <Link key={href} href={href} className={pathname === href ? "is-active" : ""}><span aria-hidden="true">{icon}</span><small>{label}</small></Link>)}
+        {navigation.filter((item) => ["/account", "/account/trips", "/account/favorites", "/account/profile"].includes(item[0])).map(([href, label, icon]) => <Link key={href} href={href} className={pathname === href || (href !== "/account" && pathname.startsWith(href + "/")) ? "is-active" : ""}><span aria-hidden="true">{icon}</span><small>{label}</small></Link>)}
       </nav>
     </div>
   );

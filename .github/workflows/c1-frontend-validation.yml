@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Typecheck, lint and build
+    name: Typecheck, lint, build and responsive QA
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,3 +36,16 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+      - name: Install Playwright for visual QA
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run C1 responsive and interaction QA
+        run: node scripts/c1-visual-qa.mjs
+      - name: Upload C1 screenshots and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c1-visual-qa
+          path: artifacts/c1-visual-qa/
+          retention-days: 7

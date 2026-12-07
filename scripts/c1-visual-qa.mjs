@@ -1,0 +1,93 @@
+import { chromium } from "playwright";
+import { spawn } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
+
+const baseURL = "http://127.0.0.1:3000";
+const outDir = "artifacts/c1-visual-qa";
+const server = spawn("npm", ["run", "start", "--", "--hostname", "127.0.0.1", "--port", "3000"], { stdio: "ignore" });
+let browser;
+const report = { viewports: [], checks: [], screenshots: [], errors: [] };
+const routes = [
+  ["C1-01-home", "/account"],
+  ["C1-02-trips", "/account/trips"],
+  ["C1-03-create-trip", "/account/trips/new"],
+  ["C1-06-favorites", "/account/favorites"],
+  ["C1-07-reviews", "/account/reviews"],
+  ["C1-08-notifications", "/account/notifications"],
+  ["C1-09-profile", "/account/profile"],
+  ["C1-10-settings", "/account/settings"],
+  ["C1-11-security", "/account/security"],
+];
+async function waitForServer() {
+  for (let i = 0; i < 60; i++) {
+    try { const response = await fetch(baseURL); if (response.ok) return; } catch {}
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  throw new Error("Next.js server did not become ready");
+}
+async function capture(page, name, viewport) {
+  const layout = await page.evaluate(() => ({ viewportWidth: window.innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, viewportHeight: window.innerHeight, documentHeight: document.documentElement.scrollHeight }));
+  const overflow = layout.documentWidth > layout.viewportWidth || layout.bodyWidth > layout.viewportWidth;
+  report.checks.push({ viewport, name, horizontalOverflow: overflow, ...layout });
+  if (overflow) throw new Error(viewport + "/" + name + ": horizontal overflow " + layout.documentWidth + "px > " + layout.viewportWidth + "px");
+  const file = outDir + "/" + viewport + "/" + name + ".png";
+  await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
+  report.screenshots.push(file);
+}
+try {
+  await mkdir(outDir + "/desktop", { recursive: true });
+  await mkdir(outDir + "/mobile", { recursive: true });
+  await waitForServer();
+  browser = await chromium.launch({ headless: true });
+  for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 390, height: 844 }]) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => report.errors.push(viewport.name + ": " + error.message));
+    await page.goto(baseURL + "/account", { waitUntil: "networkidle" });
+    const sideCount = await page.locator(".rt-c1-sidebar nav a").count();
+    const bottomCount = await page.locator(".rt-c1-bottom-nav a").count();
+    report.checks.push({ viewport: viewport.name, desktopNavigationLinks: sideCount, mobileNavigationLinks: bottomCount });
+    if (viewport.name === "desktop" && sideCount !== 8) throw new Error("Expected 8 desktop navigation links, found " + sideCount);
+    if (viewport.name === "mobile" && bottomCount !== 4) throw new Error("Expected 4 mobile navigation links, found " + bottomCount);
+    await capture(page, "C1-01-home", viewport.name);
+    await page.goto(baseURL + "/account/trips", { waitUntil: "networkidle" });
+    await capture(page, "C1-02-trips", viewport.name);
+    await page.goto(baseURL + "/account/trips/new", { waitUntil: "networkidle" });
+    await capture(page, "C1-03-create-trip", viewport.name);
+    await page.getByLabel("Название поездки").fill("QA " + viewport.name + " trip");
+    await page.getByRole("button", { name: "Создать в демо-сессии" }).click();
+    await page.waitForURL(/\/account\/trips\/[^/]+$/);
+    const detailUrl = page.url();
+    await capture(page, "C1-04-trip-details", viewport.name);
+    await page.goto(detailUrl + "/edit", { waitUntil: "networkidle" });
+    const activeTripNav = await page.locator(".rt-c1-bottom-nav a.is-active, .rt-c1-sidebar nav a.is-active").count();
+    if (activeTripNav !== 1) throw new Error(viewport.name + ": trip editor does not retain active navigation");
+    await capture(page, "C1-05-route-editor", viewport.name);
+    for (const item of routes.slice(3)) {
+      await page.goto(baseURL + item[1], { waitUntil: "networkidle" });
+      if (item[0] === "C1-10-settings") {
+        const toggle = page.getByRole("switch").first();
+        const before = await toggle.getAttribute("aria-checked");
+        await toggle.click();
+        const after = await toggle.getAttribute("aria-checked");
+        if (before === after) throw new Error(viewport.name + ": settings toggle did not change state");
+      }
+      if (item[0] === "C1-11-security") {
+        await page.getByRole("button", { name: "Показать сценарий удаления" }).click();
+        await page.getByLabel("Подтверждение").fill("УДАЛИТЬ");
+        await page.getByRole("button", { name: "Подтвердить демо" }).click();
+        if (!(await page.getByText(/Демо-сценарий подтверждён/).isVisible())) throw new Error(viewport.name + ": demo deletion confirmation did not appear");
+      }
+      await capture(page, item[0], viewport.name);
+    }
+    await context.close();
+  }
+} catch (error) {
+  report.errors.push(error && error.stack ? error.stack : String(error));
+  process.exitCode = 1;
+} finally {
+  if (browser) await browser.close();
+  server.kill("SIGTERM");
+  await writeFile(outDir + "/report.json", JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+}
