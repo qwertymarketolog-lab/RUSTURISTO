@@ -86,7 +86,7 @@ try {
       }
       if (item[0] === "C1-11-security") {
         await page.getByRole("button", { name: "Показать сценарий удаления" }).click();
-        await page.getByLabel("Подтверждение").fill("УДАЛИТЬ");
+        await page.getByRole("textbox", { name: "Подтверждение" }).fill("УДАЛИТЬ");
         await page.getByRole("button", { name: "Подтвердить демо" }).click();
         if (!(await page.getByText(/Демо-сценарий подтверждён/).isVisible())) throw new Error(viewport.name + ": demo deletion confirmation did not appear");
       }
