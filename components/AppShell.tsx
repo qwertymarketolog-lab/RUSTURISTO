@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { DemoBanner } from "@/components/DemoBanner";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -21,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <DemoBanner />
+      <div className="border-b border-copper-200 bg-copper-50"><div className="container-shell py-2 text-xs font-semibold text-copper-900">ДЕМО — данные вымышлены · Все действия в этой версии демонстрационные.</div></div>
       <main>{children}</main>
       <footer className="mt-12 border-t border-ural-200 bg-white">
         <div className="container-shell py-6 text-xs text-ural-500">RusTuristo · демонстрационный прототип. Данные синтетические.</div>

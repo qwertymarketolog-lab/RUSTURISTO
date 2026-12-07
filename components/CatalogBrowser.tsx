@@ -9,7 +9,7 @@ export function CatalogBrowser({ places }: { places: Place[] }) {
   const params = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [category, setCategory] = useState(params.get("category") ?? "all");
-  const categories = Array.from(new Map(places.map((place) => [place.primary_category_id, place.category_label])).entries());
+  const categories = Array.from(new Map(places.map((place) => [place.primary_category_id, place.category_label] as const)).entries());
   const filtered = useMemo(() => places.filter((place) => {
     const text = [place.name, place.description, place.category_label, place.tags.join(" ")].join(" ").toLocaleLowerCase("ru");
     return (!query.trim() || text.includes(query.trim().toLocaleLowerCase("ru"))) && (category === "all" || place.primary_category_id === category);
