@@ -40,6 +40,7 @@ try {
   await waitForServer();
   browser = await chromium.launch({ headless: true });
   for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 390, height: 844 }]) {
+    report.viewports.push(viewport);
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     page.on("pageerror", (error) => report.errors.push(viewport.name + ": " + error.message));
@@ -60,11 +61,21 @@ try {
     const detailUrl = page.url();
     await capture(page, "C1-04-trip-details", viewport.name);
     await page.goto(detailUrl + "/edit", { waitUntil: "networkidle" });
-    const activeTripNav = await page.locator(".rt-c1-bottom-nav a.is-active, .rt-c1-sidebar nav a.is-active").count();
+    const activeTripNav = await page.locator(".rt-c1-bottom-nav:visible a.is-active, .rt-c1-sidebar:visible nav a.is-active").count();
     if (activeTripNav !== 1) throw new Error(viewport.name + ": trip editor does not retain active navigation");
+    await page.getByRole("button", { name: "＋ Добавить в маршрут" }).click();
+    if (await page.locator(".rt-c1-list li").count() !== 1) throw new Error(viewport.name + ": adding a catalog item to the trip failed");
     await capture(page, "C1-05-route-editor", viewport.name);
     for (const item of routes.slice(3)) {
       await page.goto(baseURL + item[1], { waitUntil: "networkidle" });
+      if (item[0] === "C1-06-favorites") {
+        await page.getByRole("button", { name: "Добавить в избранное" }).click();
+        if (await page.locator(".rt-c1-card-grid article").count() !== 1) throw new Error(viewport.name + ": adding a favorite failed");
+      }
+      if (item[0] === "C1-08-notifications") {
+        const readButton = page.getByRole("button", { name: "Отметить прочитанным" }).first();
+        if (await readButton.count()) await readButton.click();
+      }
       if (item[0] === "C1-10-settings") {
         const toggle = page.getByRole("switch").first();
         const before = await toggle.getAttribute("aria-checked");
@@ -80,6 +91,7 @@ try {
       }
       await capture(page, item[0], viewport.name);
     }
+    if (report.errors.length) throw new Error("Browser page errors: " + report.errors.join("; "));
     await context.close();
   }
 } catch (error) {
