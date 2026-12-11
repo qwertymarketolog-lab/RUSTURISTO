@@ -9,7 +9,7 @@ interface C1ContextValue {
   notifications: DemoNotification[];
   preferences: DemoPreferences;
   deletionRequested: boolean;
-  createTrip: (input: Omit<DemoTrip, "id" | "items">) => string;
+  createTrip: (input: Omit<DemoTrip, "id" | "items" | "dayCount">) => string;
   toggleFavorite: (placeId: string) => void;
   addPlaceToTrip: (tripId: string, placeId: string, dayNumber: number) => void;
   addTripDay: (tripId: string) => void;
