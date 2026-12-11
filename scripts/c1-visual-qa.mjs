@@ -73,6 +73,14 @@ try {
     if (await page.locator(".rt-c1-day").count() !== 2) throw new Error(viewport.name + ": adding a second trip day failed");
     await page.getByRole("button", { name: "День 2 →" }).click();
     if (await page.locator(".rt-c1-day").nth(1).locator(".rt-c1-route-item").count() !== 1) throw new Error(viewport.name + ": moving a route item to day 2 failed");
+    await page.getByLabel("Добавить в день").selectOption("2");
+    const nextPlace = await page.getByLabel("Объект каталога").locator("option:not([disabled])").evaluateAll((options) => options.map((option) => ({ value: option.value, label: option.textContent || "" })).filter((option) => option.value)[0]);
+    if (!nextPlace) throw new Error(viewport.name + ": no second catalog item available for ordering test");
+    await page.getByLabel("Объект каталога").selectOption(nextPlace.value);
+    await page.getByRole("button", { name: "＋ Добавить в День 2" }).click();
+    await page.getByRole("button", { name: "Переместить выше: " + nextPlace.label }).click();
+    const firstRouteItem = await page.locator(".rt-c1-day").nth(1).locator(".rt-c1-route-item").first().innerText();
+    if (!firstRouteItem.includes(nextPlace.label)) throw new Error(viewport.name + ": reordering route items failed");
     await capture(page, "C1-05-route-editor", viewport.name);
     for (const item of routes.slice(3)) {
       await page.goto(baseURL + item[1], { waitUntil: "networkidle" });
