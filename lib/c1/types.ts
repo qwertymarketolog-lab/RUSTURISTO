@@ -1,7 +1,7 @@
 export interface TripItem {
   id: string;
   placeId: string;
-  dayLabel: string;
+  dayNumber: number;
 }
 
 export interface DemoTrip {
@@ -10,6 +10,7 @@ export interface DemoTrip {
   destination: string;
   startDate: string;
   endDate: string;
+  dayCount: number;
   items: TripItem[];
 }
 
