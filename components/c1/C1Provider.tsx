@@ -13,6 +13,7 @@ interface C1ContextValue {
   toggleFavorite: (placeId: string) => void;
   addPlaceToTrip: (tripId: string, placeId: string) => void;
   markNotificationRead: (id: string) => void;
+  markAllNotificationsRead: () => void;
   updatePreference: (key: keyof DemoPreferences, value: boolean) => void;
   requestDemoDeletion: () => void;
 }
@@ -49,13 +50,17 @@ export function C1Provider({ children }: { children: ReactNode }) {
     setNotifications((current) => current.map((item) => item.id === id ? { ...item, read: true } : item));
   }, []);
 
+  const markAllNotificationsRead = useCallback(() => {
+    setNotifications((current) => current.map((item) => ({ ...item, read: true })));
+  }, []);
+
   const updatePreference = useCallback((key: keyof DemoPreferences, value: boolean) => {
     setPreferences((current) => ({ ...current, [key]: value }));
   }, []);
 
   const requestDemoDeletion = useCallback(() => setDeletionRequested(true), []);
 
-  const value = useMemo(() => ({ trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, markNotificationRead, updatePreference, requestDemoDeletion }), [trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, markNotificationRead, updatePreference, requestDemoDeletion]);
+  const value = useMemo(() => ({ trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion }), [trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion]);
 
   return <C1Context.Provider value={value}>{children}</C1Context.Provider>;
 }
