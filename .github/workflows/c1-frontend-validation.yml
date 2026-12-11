@@ -40,7 +40,7 @@ jobs:
       - name: Install Playwright for visual QA
         run: |
           npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Run C1 responsive and interaction QA
         run: node scripts/c1-visual-qa.mjs
       - name: Upload C1 screenshots and QA report
