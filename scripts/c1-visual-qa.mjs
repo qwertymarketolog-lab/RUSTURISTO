@@ -74,8 +74,9 @@ try {
         if (await page.locator(".rt-c1-card-grid article").count() !== 1) throw new Error(viewport.name + ": adding a favorite failed");
       }
       if (item[0] === "C1-08-notifications") {
-        const readButton = page.getByRole("button", { name: "Отметить прочитанным" }).first();
-        if (await readButton.count()) await readButton.click();
+        const markAllButton = page.getByRole("button", { name: "Прочитать всё" });
+        if (await markAllButton.count()) await markAllButton.click();
+        if (!(await page.getByText("Непрочитанных: 0").isVisible())) throw new Error(viewport.name + ": mark-all notifications action failed");
       }
       if (item[0] === "C1-10-settings") {
         const toggle = page.getByRole("switch").first();
