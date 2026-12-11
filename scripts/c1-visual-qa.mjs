@@ -64,8 +64,15 @@ try {
     await page.waitForURL(/\/edit$/);
     const activeTripNav = await page.locator(".rt-c1-bottom-nav:visible a.is-active, .rt-c1-sidebar:visible nav a.is-active").count();
     if (activeTripNav !== 1) throw new Error(viewport.name + ": trip editor does not retain active navigation");
-    await page.getByRole("button", { name: "＋ Добавить в маршрут" }).click();
-    if (await page.locator(".rt-c1-list li").count() !== 1) throw new Error(viewport.name + ": adding a catalog item to the trip failed");
+    await page.getByLabel("Поиск по названию и описанию").fill("zz-no-such-demo-place-zz");
+    if (!(await page.getByText("По вашему запросу ничего не найдено.").isVisible())) throw new Error(viewport.name + ": route catalog search did not filter results");
+    await page.getByLabel("Поиск по названию и описанию").fill("");
+    await page.getByRole("button", { name: /Добавить в День 1/ }).click();
+    if (await page.locator(".rt-c1-day").first().locator(".rt-c1-route-item").count() !== 1) throw new Error(viewport.name + ": adding a catalog item to day 1 failed");
+    await page.getByRole("button", { name: "＋ Добавить день" }).click();
+    if (await page.locator(".rt-c1-day").count() !== 2) throw new Error(viewport.name + ": adding a second trip day failed");
+    await page.getByRole("button", { name: "День 2 →" }).click();
+    if (await page.locator(".rt-c1-day").nth(1).locator(".rt-c1-route-item").count() !== 1) throw new Error(viewport.name + ": moving a route item to day 2 failed");
     await capture(page, "C1-05-route-editor", viewport.name);
     for (const item of routes.slice(3)) {
       await page.goto(baseURL + item[1], { waitUntil: "networkidle" });
