@@ -39,7 +39,7 @@ try {
   await mkdir(outDir + "/mobile", { recursive: true });
   await waitForServer();
   browser = await chromium.launch({ headless: true });
-  for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", width: 390, height: 844 }]) {
+  for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet-landscape", width: 1024, height: 900 }, { name: "tablet-portrait", width: 768, height: 1024 }, { name: "mobile", width: 390, height: 844 }]) {
     report.viewports.push(viewport);
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
@@ -92,6 +92,14 @@ try {
       }
       await capture(page, item[0], viewport.name);
     }
+    const unknownRouteResponse = await page.goto(baseURL + "/account/unknown-section", { waitUntil: "networkidle" });
+    const unknownRouteStatus = unknownRouteResponse ? unknownRouteResponse.status() : 0;
+    report.checks.push({ viewport: viewport.name, route: "/account/unknown-section", expectedStatus: 404, actualStatus: unknownRouteStatus });
+    if (unknownRouteStatus !== 404) throw new Error(viewport.name + ": unknown account route returned " + unknownRouteStatus + " instead of 404");
+    const malformedTripResponse = await page.goto(baseURL + "/account/trips/demo/edit/extra", { waitUntil: "networkidle" });
+    const malformedTripStatus = malformedTripResponse ? malformedTripResponse.status() : 0;
+    report.checks.push({ viewport: viewport.name, route: "/account/trips/demo/edit/extra", expectedStatus: 404, actualStatus: malformedTripStatus });
+    if (malformedTripStatus !== 404) throw new Error(viewport.name + ": malformed trip route returned " + malformedTripStatus + " instead of 404");
     if (report.errors.length) throw new Error("Browser page errors: " + report.errors.join("; "));
     await context.close();
   }
