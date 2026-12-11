@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/fe-0-foundation
+      - work/c1-improved-2026-12-12
   pull_request:
     branches:
       - work/fe-0-foundation
