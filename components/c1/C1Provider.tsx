@@ -35,7 +35,7 @@ export function C1Provider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<DemoPreferences>({ productUpdates: true, tripReminders: true, quietMode: false });
   const [deletionRequested, setDeletionRequested] = useState(false);
 
-  const createTrip = useCallback((input: Omit<DemoTrip, "id" | "items">) => {
+  const createTrip = useCallback((input: Omit<DemoTrip, "id" | "items" | "dayCount">) => {
     const id = "demo-trip-" + Date.now().toString(36);
     setTrips((current) => [...current, { ...input, id, dayCount: 1, items: [] }]);
     return id;
