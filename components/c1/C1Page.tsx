@@ -33,7 +33,7 @@ export function C1Page({ sections = [] }: { sections?: string[] }) {
 
   const section = sections[0] ?? "home";
   const isNew = section === "trips" && sections[1] === "new";
-  const isEdit = section === "trips" && sections.length >= 3 && sections[2] === "edit";
+  const isEdit = section === "trips" && sections.length === 3 && sections[2] === "edit";
   const tripId = section === "trips" && sections[1] && sections[1] !== "new" ? sections[1] : "";
   const trip = state.trips.find((item) => item.id === tripId);
   const favoritePlaces = useMemo(() => places.filter((place) => state.favorites.includes(place.id)), [places, state.favorites]);
