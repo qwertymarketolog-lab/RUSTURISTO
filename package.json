@@ -21,11 +21,11 @@
     "dotenv": "16.4.7",
     "express": "5.1.0",
     "helmet": "8.1.0",
-    "pg": "8.16.3"
+    "pg": "8.16.3",
+    "prisma": "6.19.0"
   },
   "devDependencies": {
-    "supertest": "7.1.4",
-    "prisma": "6.19.0"
+    "supertest": "7.1.4"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
