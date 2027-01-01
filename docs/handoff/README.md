@@ -1,7 +1,7 @@
 # RUSTURISTO — пакет передачи в разработку
 
-**Версия:** 1.0-draft  
-**Статус:** подготовлено для оценки и согласования основателем; не является разрешением на коммерческий запуск.  
+**Версия:** 1.0-draft + техническое дополнение 2027-01-02  
+**Статус:** подготовлено для оценки и согласования основателем; технический baseline OpenAPI/Prisma/SQL/seed прошёл CI; приложение и production не реализованы; не является разрешением на коммерческий запуск.  
 **База:** стратегические документы `docs/strategy/*`, ветка `main`.  
 **Цель:** дать продуктовой, UX/UI и инженерной командам единый исходный комплект для оценки, проектирования и реализации веб-платформы.
 
@@ -67,6 +67,9 @@
 - [21 — Prisma schema](../../prisma/schema.prisma)
 - [22 — Seed script](../../prisma/seed.ts)
 - [23 — Отчёт готовности передачи](23-handoff-readiness-report.md)
+- [24 — Prisma и PostgreSQL: parity](24-prisma-sql-parity.md)
+- [25 — Готовность AT-01…AT-18 к исполнению](25-test-execution-readiness.md)
+- [26 — Консолидированный пакет передачи подрядчику](26-contractor-handoff-package.md)
 - [Prisma и запуск seed](../../prisma/README.md)
 - [SQL migration 0001](../../database/migrations/0001_init.sql)
 - [Автоматическая проверка OpenAPI и Prisma](../../.github/workflows/openapi-validation.yml)
