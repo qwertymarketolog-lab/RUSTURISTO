@@ -14,7 +14,7 @@ model Region {
   name        String        @db.VarChar(240)
   countryCode String        @map("country_code") @db.Char(2)
   description String?
-  status      String @default(draft)
+  status      String @default("draft") @db.VarChar(20)
   createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
   parent      Region?       @relation("RegionTree", fields: [parentId], references: [id], onDelete: Restrict)
@@ -45,7 +45,7 @@ model User {
   email          String     @db.VarChar(254)
   displayName    String     @map("display_name") @db.VarChar(160)
   passwordHash   String     @map("password_hash")
-  status         String @default(active)
+  status         String @default("active") @db.VarChar(20)
   createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
   userRoles      UserRole[]
@@ -103,7 +103,7 @@ model RolePermission {
 model MediaAsset {
   id                 String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   objectKey          String      @unique @map("object_key")
-  mediaType          String   @map("media_type")
+  mediaType          String   @map("media_type") @db.VarChar(20)
   mimeType           String      @map("mime_type") @db.VarChar(120)
   sizeBytes          BigInt      @map("size_bytes")
   durationSeconds    Int?        @map("duration_seconds")
@@ -140,7 +140,7 @@ model Place {
   lastVerifiedAt    DateTime?          @map("last_verified_at") @db.Timestamptz(6)
   seoTitle          String?            @map("seo_title") @db.VarChar(240)
   seoDescription    String?            @map("seo_description") @db.VarChar(500)
-  status            ContentStatus      @default(draft)
+  status            ContentStatus      @default("draft")
   createdBy         String?            @map("created_by") @db.Uuid
   updatedBy         String?            @map("updated_by") @db.Uuid
   publishedBy       String?            @map("published_by") @db.Uuid
@@ -184,7 +184,7 @@ model Route {
   lastVerifiedAt      DateTime?     @map("last_verified_at") @db.Timestamptz(6)
   seoTitle            String?       @map("seo_title") @db.VarChar(240)
   seoDescription      String?       @map("seo_description") @db.VarChar(500)
-  status              ContentStatus @default(draft)
+  status              ContentStatus @default("draft")
   createdBy           String?       @map("created_by") @db.Uuid
   updatedBy           String?       @map("updated_by") @db.Uuid
   publishedBy         String?       @map("published_by") @db.Uuid
@@ -212,7 +212,7 @@ model RoutePoint {
   estimatedStopMin Int?      @map("estimated_stop_min")
   audioAssetId   String?     @map("audio_asset_id") @db.Uuid
   transcript     String?
-  status         ContentStatus @default(draft)
+  status         ContentStatus @default("draft")
   route          Route       @relation(fields: [routeId], references: [id], onDelete: Cascade)
   place          Place?      @relation(fields: [placeId], references: [id], onDelete: SetNull)
   audioAsset     MediaAsset? @relation(fields: [audioAssetId], references: [id], onDelete: Restrict)
@@ -228,7 +228,7 @@ model FeedbackSubmission {
   type           String @db.VarChar(30)
   message        String              @db.VarChar(2000)
   contact        String?             @db.VarChar(254)
-  status         String      @default(new)
+  status         String      @default("new")
   moderationNote String?             @map("moderation_note")
   handledBy      String?             @map("handled_by") @db.Uuid
   retentionUntil DateTime?           @map("retention_until") @db.Timestamptz(6)
