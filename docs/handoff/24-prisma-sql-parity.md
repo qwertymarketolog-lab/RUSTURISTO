@@ -33,8 +33,8 @@
 
 | Объект | Правило | Контроль |
 |---|---|---|
-| users_email_lower_uq | Уникальность email без учёта регистра | CI: наличие индекса; требуется негативный insert test |
-| place_media_one_cover_uq | Не более одного cover на place | CI: наличие partial unique index; требуется негативный insert test |
+| users_email_lower_uq | Уникальность email без учёта регистра | CI: наличие индекса + негативный insert test |
+| place_media_one_cover_uq | Не более одного cover на place | CI: наличие partial unique index + негативный insert test |
 | status/type CHECK | Допустимые значения статусов и типов в regions, categories, users, media_assets, places, routes, route_points, feedback_submissions | SQL migration + CI constraint assertions |
 | media size/duration | size_bytes > 0; duration_seconds >= 0 или NULL | SQL CHECK |
 | place coordinates | latitude/longitude задаются парой; latitude [-90,90], longitude [-180,180] | SQL CHECK |
@@ -57,8 +57,12 @@ CI должен выполнять проверки в следующем пор
 5. Проверить наличие SQL-native indexes и CHECK constraints.
 6. Выполнить database/tests/constraints.sql: отрицательные проверки case-insensitive email, partial cover uniqueness, media size, coordinates, route distance/order и feedback message.
 
-Успешный run 53185193960 подтверждает пункты 1, 2, 4 и исходные assertions пункта 5. Первый запуск parity step выявил несовпадение referential update action: Prisma ожидает ON UPDATE CASCADE, а SQL baseline использовал PostgreSQL default NO ACTION. Все 24 FK определения в SQL baseline приведены к ON UPDATE CASCADE. Исправление должно быть подтверждено новым run; negative constraint tests добавлены в database/tests/constraints.sql и запускаются в CI; их результат ожидает нового run.
+Подтверждающий run 53187442121 (completed/success) прошёл все шесть пунктов. В ходе разработки parity check выявил несовпадение referential update action: Prisma ожидает ON UPDATE CASCADE, а SQL baseline использовал PostgreSQL default NO ACTION. Все 24 FK определения приведены к ON UPDATE CASCADE; последующий diff пустой. Negative constraint tests из database/tests/constraints.sql исполняются в CI и прошли.
 
-## 5. Правило сопровождения
+## 5. Подтверждение CI
+
+[Run 53187442121](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53187442121) завершился completed/success на commit fdaef55a3ab000e5b35e3a06d2240ff3facb169c. В нём успешно прошли OpenAPI lint, PostgreSQL migration, Prisma validate/generate, Prisma-managed parity, double seed, negative SQL constraint tests и critical index/CHECK assertions. Позднейшие изменения в ветке затронули handoff documentation/index; application runtime не добавлялся.
+
+## 6. Правило сопровождения
 
 Не считать Prisma schema единственным источником истины для SQL-native objects. При изменении моделей или генерации миграций обязательно сверять итоговый SQL с этой матрицей. Удаление или ослабление SQL CHECK/partial/expression indexes без согласованного изменения требований запрещено.
