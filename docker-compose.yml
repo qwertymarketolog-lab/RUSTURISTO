@@ -1,31 +1,46 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:17
     environment:
       POSTGRES_DB: rusturisto
       POSTGRES_USER: rusturisto
-      POSTGRES_PASSWORD: rusturisto
-    ports: ["5432:5432"]
-    volumes: [rusturisto_pgdata:/var/lib/postgresql/data]
+      POSTGRES_PASSWORD: rusturisto_local_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - rusturisto_pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U rusturisto -d rusturisto"]
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
   api:
     build: .
     environment:
       NODE_ENV: production
       APP_ENV: development
+      HOST: 0.0.0.0
       PORT: 4000
-      DATABASE_URL: postgresql://rusturisto:rusturisto@db:5432/rusturisto
+      DATABASE_URL: postgresql://rusturisto:rusturisto_local_only@db:5432/rusturisto
       DATABASE_SSL: "false"
+      DATABASE_POOL_MAX: 5
       SEED_ALLOWED_DATABASE_HOSTS: db
       CORS_ORIGIN: http://localhost:5173
-    ports: ["4000:4000"]
+    ports:
+      - "127.0.0.1:4000:4000"
     depends_on:
       db:
         condition: service_healthy
     command: sh -c "npm run db:migrate && npm run db:seed && npm start"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
 volumes:
   rusturisto_pgdata:

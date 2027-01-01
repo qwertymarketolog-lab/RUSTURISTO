@@ -12,6 +12,9 @@ on:
       - "Dockerfile"
       - "docker-compose.yml"
       - "render.yaml"
+      - "compose.beget.yaml"
+      - ".env.beget.example"
+      - "ops/beget/**"
       - ".github/workflows/handoff-prisma-ci.yml"
   pull_request:
     paths:
@@ -23,10 +26,14 @@ on:
       - "Dockerfile"
       - "docker-compose.yml"
       - "render.yaml"
+      - "compose.beget.yaml"
+      - ".env.beget.example"
+      - "ops/beget/**"
       - ".github/workflows/handoff-prisma-ci.yml"
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
@@ -58,8 +65,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Bootstrap dependency lock (first run only)
-        run: npm install --no-audit --no-fund
       - name: Verify clean locked install
         run: npm ci --no-audit --no-fund
       - name: Validate Prisma schema
@@ -98,20 +103,23 @@ jobs:
           done
           curl --fail --silent http://localhost:4000/api/v1/categories > /tmp/categories.json
           node -e "const data=require('/tmp/categories.json'); if(data.data.length!==8) process.exit(1)"
-      - name: Commit generated lockfile on branch push
-        if: github.event_name == 'push'
+      - name: Build portable production image
+        run: docker build --pull -t rusturisto-api:${GITHUB_SHA} .
+      - name: Smoke-test production image against PostgreSQL
         run: |
-          if ! git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "build: commit reproducible npm lockfile"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-      - name: Upload generated package lock for initial bootstrap
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 7
+          docker run --detach --name rusturisto-image-smoke --network host \
+            -e NODE_ENV=production -e APP_ENV=test -e HOST=0.0.0.0 -e PORT=4001 \
+            -e DATABASE_URL="$DATABASE_URL" -e DATABASE_SSL=false -e DATABASE_POOL_MAX=5 \
+            -e CORS_ORIGIN=http://localhost:5173 rusturisto-api:${GITHUB_SHA}
+          trap 'docker rm -f rusturisto-image-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4001/api/v1/ready; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:4001/api/v1/categories > /tmp/container-categories.json
+          node -e "const data=require('/tmp/container-categories.json'); if(data.data.length!==8) process.exit(1)"
+      - name: Validate local and Beget Compose definitions
+        run: |
+          docker compose config --quiet
+          cp .env.beget.example .env.beget
+          docker compose -f compose.beget.yaml config --quiet
