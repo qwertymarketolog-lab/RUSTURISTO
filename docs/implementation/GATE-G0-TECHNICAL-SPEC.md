@@ -3,7 +3,7 @@
 - **Статус:** Ready for owner decision; implementation not started
 - **Дата:** 2027-01-02
 - **Основание:** независимый технический аудит от 2027-01-02 и PR #34
-- **ADR:** [ADR-002 — Целевая архитектура платформы](../adr/ADR-002-platform-architecture.md)
+- **ADR:** [ADR-002 — Целевая архитектура платформы](../adr/ADR-007-architecture-reconciliation.md)
 - **Аудит:** [RUSTURISTO — независимый технический аудит](../audits/independent-technical-audit-2027-01-02.md)
 - **Связанный PR:** [#34](https://github.com/qwertymarketolog-lab/RUSTURISTO/pull/34)
 
@@ -103,6 +103,9 @@
 
 ## 5. Критерии приёмки Gate G0
 
+**Gate G0 нельзя закрыть только созданием документов.** По текущим доказательствам статус остаётся BLOCKED / owner decision pending: необходимо письменное решение по ADR-001/ADR-002, проверка возможных существующих БД и данных, согласование расширения схемы, фиксация C1 SHA и воспроизводимости, а также dry-run ETL на изолированной копии. Никаких production/staging изменений в этом пакете не выполнялось.
+
+
 Gate G0 считается завершённым только если:
 
 1. ADR-002 явно утверждён владельцем или возвращён на доработку.
@@ -131,6 +134,10 @@ Gate G0 считается завершённым только если:
 - ETL preserves counts, provenance, media attribution and expected category mapping.
 
 ## 7. Deliverables
+
+- [ADR-007 — согласование runtime, frontend и схемы](../adr/ADR-007-architecture-reconciliation.md)
+- [Карта переноса данных](DATA-MIGRATION-MAP.md)
+
 
 1. Approved ADR-002 (or documented rejection/change request).
 2. Architecture source-of-truth matrix.
