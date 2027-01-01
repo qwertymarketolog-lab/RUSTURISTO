@@ -2,9 +2,19 @@ name: Generate frontend lockfile
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - frontend/react-demo
+    paths:
+      - "frontend/package.json"
+      - ".github/workflows/generate-frontend-lockfile.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: frontend-lockfile
+  cancel-in-progress: false
 
 jobs:
   lockfile:
