@@ -8,18 +8,19 @@ on:
   pull_request:
     branches:
       - work/fe-0-foundation
+      - work/c1-improved-2026-12-12
 
 permissions:
   contents: read
 
 concurrency:
-  group: c1-frontend-validation
+  group: c1-frontend-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
     name: Typecheck, lint, build and responsive QA
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,8 +28,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Typecheck
         run: npm run typecheck
       - name: Lint
@@ -37,10 +40,8 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
-      - name: Install Playwright for visual QA
-        run: |
-          npm install --no-save --no-package-lock playwright
-          npx playwright install chromium
+      - name: Install Chromium for visual QA
+        run: npx playwright install chromium
       - name: Run C1 responsive and interaction QA
         run: node scripts/c1-visual-qa.mjs
       - name: Upload C1 screenshots and QA report
