@@ -85,3 +85,9 @@ GitHub Actions run [53185193960](https://github.com/qwertymarketolog-lab/RUSTURI
 - Добавлена документация docs/handoff/24-prisma-sql-parity.md с перечнем SQL-native invariants и правилами сохранения.
 
 **Статус после run 53185193960:** этапы OpenAPI lint, migration, Prisma validate/generate, seed idempotency и исходные critical SQL assertions — подтверждены. Новая Prisma/PostgreSQL parity assertion ещё ожидает отдельного CI run. Это не следует смешивать с уже пройденными проверками.
+
+## Prisma/PostgreSQL parity: first diff and correction — 2027-01-02
+
+В первом run с новой проверкой (53186794494) шаг prisma migrate diff завершился exit code 2. Diff показал пары Removed/Added FK для 24 связей. Причина — Prisma default onUpdate Cascade против PostgreSQL default NO ACTION в SQL migration. SQL baseline обновлён: для всех 24 FK явно добавлено ON UPDATE CASCADE (commit 482a293f3c053eb024d3332149e1749d3c7a2e66).
+
+Новый CI run должен подтвердить, что Prisma-managed schema diff пустой. До этого parity считается незакрытой. SQL-native indexes и CHECK constraints остаются отдельным слоем контроля.
