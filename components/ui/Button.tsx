@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-primary/90",
   secondary: "border border-border bg-surface text-foreground hover:bg-surface-muted",
   ghost: "text-foreground hover:bg-surface-muted",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  danger: "bg-danger text-danger-foreground hover:bg-danger/90",
 };
 const sizes: Record<Size, string> = {
   sm: "min-h-8 px-3 text-sm",
