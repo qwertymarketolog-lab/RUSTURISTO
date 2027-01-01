@@ -76,3 +76,29 @@ test("configuration validates required URL and port", () => {
   assert.throws(() => loadConfig({ PORT: "4000" }), /DATABASE_URL is required/);
   assert.throws(() => loadConfig({ PORT: "70000", DATABASE_URL: "postgres://localhost/test" }), /PORT must be an integer/);
 });
+
+test("configuration accepts provider-neutral PostgreSQL URLs and explicit runtime settings", () => {
+  const loaded = loadConfig({
+    NODE_ENV: "production",
+    APP_ENV: "production",
+    HOST: "0.0.0.0",
+    PORT: "8080",
+    DATABASE_URL: "postgresql://app:secret@db.example.net:5432/rusturisto",
+    DATABASE_SSL: "true",
+    DATABASE_SSL_CA_FILE: "/run/secrets/postgres-ca.crt",
+    DATABASE_POOL_MAX: "12",
+    CORS_ORIGIN: "https://rusturisto.example"
+  });
+  assert.equal(loaded.host, "0.0.0.0");
+  assert.equal(loaded.port, 8080);
+  assert.equal(loaded.databaseSsl, true);
+  assert.equal(loaded.databaseSslCaFile, "/run/secrets/postgres-ca.crt");
+  assert.equal(loaded.databasePoolMax, 12);
+  assert.equal(loaded.appEnv, "production");
+});
+
+test("configuration rejects unsupported database protocols and invalid SSL/pool settings", () => {
+  assert.throws(() => loadConfig({ DATABASE_URL: "mysql://localhost/test" }), /must use the postgres/);
+  assert.throws(() => loadConfig({ DATABASE_URL: "postgres://localhost/test", DATABASE_SSL: "yes" }), /DATABASE_SSL must be true or false/);
+  assert.throws(() => loadConfig({ DATABASE_URL: "postgres://localhost/test", DATABASE_POOL_MAX: "0" }), /DATABASE_POOL_MAX must be an integer/);
+});
