@@ -91,3 +91,38 @@ GitHub Actions run [53185193960](https://github.com/qwertymarketolog-lab/RUSTURI
 В первом run с новой проверкой (53186794494) шаг prisma migrate diff завершился exit code 2. Diff показал пары Removed/Added FK для 24 связей. Причина — Prisma default onUpdate Cascade против PostgreSQL default NO ACTION в SQL migration. SQL baseline обновлён: для всех 24 FK явно добавлено ON UPDATE CASCADE (commit 482a293f3c053eb024d3332149e1749d3c7a2e66).
 
 Новый CI run должен подтвердить, что Prisma-managed schema diff пустой. До этого parity считается незакрытой. SQL-native indexes и CHECK constraints остаются отдельным слоем контроля.
+
+## Контрольный прогон: OpenAPI, Prisma, SQL и seed — 2027-01-02
+
+**Подтверждающий run:** [53187260933](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53187260933) — completed / success. Head SHA: e88788ad49ff235ba6c36ee8dcecbb33dc632ffb.
+
+Все шаги run завершились успешно:
+
+1. OpenAPI 3.1 lint — valid, 0 warnings.
+2. SQL migration 0001 — применена на чистой PostgreSQL 16.
+3. Prisma validate и Prisma Client generate — success.
+4. Prisma-managed schema diff — пустой после исключения только служебного public schema bootstrap.
+5. Seed выполнен дважды; проверки стабильного количества записей и disabled seed users — success.
+6. database/tests/constraints.sql — success: БД отклоняет duplicate email без учёта регистра, второй cover для place, media size = 0, координату вне диапазона, отрицательную длину маршрута, order_index = 0 и слишком короткое feedback message.
+7. Проверки наличия users_email_lower_uq, place_media_one_cover_uq и CHECK constraints на восьми таблицах — success.
+
+## Текущий статус этапов handoff
+
+| Этап | Статус | Подтверждение / ограничение |
+|---|---|---|
+| 1. OpenAPI | Закрыт для baseline | OpenAPI 3.1 lint без warnings в run 53187260933; CMS request/response schemas, workflow, media lifecycle, pagination/filtering добавлены |
+| 2. Prisma schema | Закрыт для baseline | Все 14 SQL tables имеют Prisma models; validate/generate и Prisma-managed parity прошли |
+| 3. SQL + seed | Закрыт для baseline | PostgreSQL 16 migration, 2× seed, SQL-native negative tests и critical indexes/checks прошли |
+| 4. CMS API contract | Контракт дополнен | Typed response schemas, create/patch payloads, workflow, media associations/upload completion, moderation, roles, audit. Это спецификация, не реализованный backend |
+| 5. Сквозная проверка требований и тестов | Не закрыт | Нет реализованного приложения/API; AT-01…AT-18 ещё нельзя выполнить как e2e на staging. Нужны contract tests и runtime/e2e suite |
+| 6. Финальный пакет подрядчику | Частично готов | Документы и проверенный технический baseline есть; mobile/CMS Figma, инфраструктура, legal/retention и staging/backup runbook не закрыты |
+
+## Решения и ограничения
+
+- В SQL baseline для всех 24 FK явно указано ON UPDATE CASCADE, чтобы соответствовать Prisma defaults.
+- Expression/partial indexes и CHECK constraints остаются SQL-owned; не удалять их при последующей генерации миграций только из Prisma.
+- Feedback subject остаётся полиморфным: CHECK обеспечивает правило general/non-general, но существование place/route subject_id требует сервисной проверки.
+- CI run 53187260933 подтверждает baseline на чистой PostgreSQL 16, но не подтверждает rollback, staging upgrade, backup/restore, нагрузку или безопасность реализованного приложения.
+- PR #10 остаётся Draft/open; не сливать его автоматически. Merge и production readiness требуют отдельного решения владельца.
+
+**Итог:** технический baseline OpenAPI + Prisma + SQL migration + seed для передачи в реализацию подтверждён CI. Полный production handoff пока не заявляется: этап 5 и часть этапа 6 требуют готового приложения, тестового окружения и продуктово-инфраструктурных решений.
