@@ -6,6 +6,9 @@ ENV HOST=0.0.0.0
 ENV PORT=4000
 ENV DATABASE_URL=postgresql://build:build@127.0.0.1:5432/build
 
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \\
+  && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY package.json package-lock.json ./
