@@ -41,7 +41,7 @@
 | `work/fe-0-foundation` | README и package.json указывают на ту же основу Next.js; полный diff не проверен | Основа frontend; аудит кода не выполнялся | Сопоставить с work/c1 и выбрать |
 | `docs/product-architecture-v1.0` | Ветка обнаружена поиском; содержимое не проверено | Не оценён | Инвентаризировать |
 
-> Это не полный аудит веток и не утверждение, что перечисленные ветки актуальны. Ветки не удалять. Перед архитектурным ADR получить SHA HEAD, дату, список файлов, diff от общего предка, CI и тестовые результаты каждой содержательной ветки.
+> Полный список 25 branch refs и HEAD SHA на 2027-01-02 приведён в [30 — расширенном реестре веток](30-branch-inventory.md). Реестр содержит tree inventory и выборочные подтверждения, но не является полным code/security review. H-01 остаётся Open до сравнения всех содержательных линий и утверждения ADR владельцем.
 
 ### 3.2 Вопросы ADR, требующие решения владельца
 
@@ -152,36 +152,36 @@
 
 ## 5. Реестр замечаний и контроль закрытия
 
-| ID | Приоритет | Поток работ | Критерий закрытия |
+| ID | Приоритет | Статус | Поток работ | Критерий закрытия |
 |---|---|---|---|
-| H-01 | High | Этап 1 | все ветки инвентаризированы, ADR выбора/судьбы утверждён |
-| H-02 | High | Этап 3 | auth/CSRF contract + security tests |
-| H-03 | High | Этап 5 | полный taxonomy/admin CRUD + API scenario |
-| H-04 | High | Этап 5 | все обязательные поля/переходы записываемы и проверены |
-| H-05 | High | Этап 4 | revision workflow и тесты переходов |
-| H-06 | High | Этап 4 | reorder swap/concurrency integration tests |
-| H-07 | High | Этап 1, 4 | один migration source; пустая БД migrate успешно |
-| H-08 | High | Этап 4 | slug history и redirect 301 test |
-| H-09 | High | Этап 3 | единая permission matrix и role/object tests |
-| H-10 | High | Этап 7 | runtime + исполняемые интеграционные/E2E тесты |
-| M-01 | Medium | Этап 5 | PATCH одного поля проходит contract test |
-| M-02 | Medium | Этап 4 | trim, subject validation/FK, negative tests |
-| M-03 | Medium | Этап 4 | UPDATE/DELETE audit запрещены тестом |
-| M-04 | Medium | Этап 4 | publication/media invariants доказаны |
-| M-05 | Medium | Этап 4 | updated_at/version concurrency tests |
-| M-06 | Medium | Этап 5 | полные ответы/ошибки и lint rules |
-| M-07 | Medium | Этап 5 | topic filter и route sorting tests |
-| M-08 | Medium | Этап 2, 3 | retention/erasure/access rules и tests |
-| M-09 | Medium | Этап 6 | lockfile, SHA pinning, permissions, scans, full CI |
-| M-10 | Medium | Этап 0 | документация согласована с актуальными SHA/решениями |
-| M-11 | Medium | Этап 5 | Idempotency-Key и duplicate request test |
-| M-12 | Medium | Этап 5 | upload size/MIME/signature tests 413/415 |
-| L-01 | Low | Этап 4 | нет дублирующего индекса, pg_indexes evidence |
-| L-02 | Low | Этап 4 | FK/FTS indexes, EXPLAIN evidence |
-| L-03 | Low | Этап 4 | self-parent/cycle negative tests |
-| L-04 | Low | Этап 6 | seed rejects unapproved DB host |
-| I-01 | Info | Этап 6 | dependency scan по lockfile и triage |
-| I-02 | Info | Этап 4 | fixtures удовлетворяют source/rights/verification invariants |
+| H-01 | High | Open | Этап 1 | все ветки инвентаризированы, ADR выбора/судьбы утверждён |
+| H-02 | High | Open | Этап 3 | auth/CSRF contract + security tests |
+| H-03 | High | Open | Этап 5 | полный taxonomy/admin CRUD + API scenario |
+| H-04 | High | Open | Этап 5 | все обязательные поля/переходы записываемы и проверены |
+| H-05 | High | Open | Этап 4 | revision workflow и тесты переходов |
+| H-06 | High | Open | Этап 4 | reorder swap/concurrency integration tests |
+| H-07 | High | Open | Этап 1, 4 | один migration source; пустая БД migrate успешно |
+| H-08 | High | Open | Этап 4 | slug history и redirect 301 test |
+| H-09 | High | Open | Этап 3 | единая permission matrix и role/object tests |
+| H-10 | High | Open | Этап 7 | runtime + исполняемые интеграционные/E2E тесты |
+| M-01 | Medium | Open | Этап 5 | PATCH одного поля проходит contract test |
+| M-02 | Medium | Open | Этап 4 | trim, subject validation/FK, negative tests |
+| M-03 | Medium | Open | Этап 4 | UPDATE/DELETE audit запрещены тестом |
+| M-04 | Medium | Open | Этап 4 | publication/media invariants доказаны |
+| M-05 | Medium | Open | Этап 4 | updated_at/version concurrency tests |
+| M-06 | Medium | Open | Этап 5 | полные ответы/ошибки и lint rules |
+| M-07 | Medium | Open | Этап 5 | topic filter и route sorting tests |
+| M-08 | Medium | Open | Этап 2, 3 | retention/erasure/access rules и tests |
+| M-09 | Medium | Open | Этап 6 | lockfile, SHA pinning, permissions, scans, full CI |
+| M-10 | Medium | Open | Этап 0 | документация согласована с актуальными SHA/решениями |
+| M-11 | Medium | Open | Этап 5 | Idempotency-Key и duplicate request test |
+| M-12 | Medium | Open | Этап 5 | upload size/MIME/signature tests 413/415 |
+| L-01 | Low | Open | Этап 4 | нет дублирующего индекса, pg_indexes evidence |
+| L-02 | Low | Open | Этап 4 | FK/FTS indexes, EXPLAIN evidence |
+| L-03 | Low | Open | Этап 4 | self-parent/cycle negative tests |
+| L-04 | Low | Open | Этап 6 | seed rejects unapproved DB host |
+| I-01 | Info | Open | Этап 6 | dependency scan по lockfile и triage |
+| I-02 | Info | Open | Этап 4 | fixtures удовлетворяют source/rights/verification invariants |
 
 ## 6. Definition of Done для каждого изменения
 
