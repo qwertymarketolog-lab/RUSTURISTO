@@ -7,13 +7,13 @@
 
 ## 1. Полный список веток на дату снимка
 
-Все 25 веток, возвращённые GitHub branches API:
+Все 25 веток, возвращённые GitHub branches API. SHA в таблице — снимок на момент инвентаризации; для `docs/audit-remediation-plan-v1` указан SHA до последующих документальных правок, поскольку включение текущего SHA самого документа создало бы самоссылку. Актуальный HEAD этой ветки указан в PR #25.
 
 | Ветка | HEAD SHA | Что установлено по дереву/выборочным файлам | Статус оценки / следующий шаг |
 |---|---|---|---|
 | `main` | `bab9c887a5c6cfcd1d3a86094bf889a928a7ab6e` | 3 файла; базовая ветка репозитория | baseline; не считать приложением |
 | `handoff/site-development-spec-v1` | `9a9e3dbc51e39980eb53aae9f08f8aca68c36b0e` | 37 файлов; OpenAPI, Prisma schema/seed, SQL baseline/tests, CI, handoff docs; PR #10 Draft | контрактный/документальный baseline; runtime в этой ветке не обнаружен |
-| `docs/audit-remediation-plan-v1` | `b0a205038ff456a725574d69fa1e9671a85d43ea` | 6 файлов в PR #25; архив аудита, план, реестр и handoff updates | текущая документальная ветка; PR #25 Draft |
+| `docs/audit-remediation-plan-v1` | `b0a205038ff456a725574d69fa1e9671a85d43ea` (HEAD до документальных правок этого обновления) | 6 файлов в PR #25 на момент первоначальной инвентаризации; архив аудита, план, реестр и handoff updates | SHA приведён как исторический снимок до исправлений; текущий HEAD смотреть в PR #25 |
 | `product/backend-foundation` | `16a464395ecaab59e4553abc7f861879ee210b4c` | 32 файла; `src/server.js`, Node/Express backend, `migrations/001_initial_schema.sql`, package manifest | отдельная backend-линия; сравнить с product/public-deployment |
 | `product/catalog-data-mobile` | `c558b80b5be845950b7c7e0b73cf70479eaf87e5` | 40 файлов; Express backend, каталог данных, migrations 001–004, prototype/design docs | backend + data line; проверить diff и происхождение данных |
 | `product/public-deployment` | `d7e96e4530ecfd7459402e859a60c0ea0f534f89` | Express 5 / Node 22, PostgreSQL, API, tests, data import, migrations; Render Blueprint | backend/deployment candidate; Blueprint не доказывает production deployment |
