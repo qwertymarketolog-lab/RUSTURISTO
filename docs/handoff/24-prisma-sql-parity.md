@@ -52,7 +52,7 @@ CI должен выполнять проверки в следующем пор
 
 1. Применить SQL baseline на чистой PostgreSQL 16.
 2. Выполнить Prisma validate и generate.
-3. Сверить Prisma-managed subset с БД через prisma migrate diff --exit-code.
+3. Сверить Prisma-managed subset с БД через prisma migrate diff с выводом SQL и проверкой пустого diff.
 4. Выполнить seed дважды и проверить стабильные counts/состояния.
 5. Проверить наличие SQL-native indexes и CHECK constraints.
 6. Для критичных CHECK/unique rules выполнить отрицательные тесты вставки/обновления, подтверждающие отклонение некорректных данных.
