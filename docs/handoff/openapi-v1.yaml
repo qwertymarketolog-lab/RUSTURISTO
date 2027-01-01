@@ -1,0 +1,396 @@
+openapi: 3.1.0
+info:
+  title: RUSTURISTO API
+  version: 1.0.0
+  description: >-
+    Машиночитаемый контракт MVP. Проектный draft, не свидетельство работающего backend.
+    Перед реализацией подтвердить ADR по стеку, CMS, аутентификации и инфраструктуре.
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: Placeholder; заменить адресом staging/production
+tags:
+  - name: Public
+  - name: Admin
+paths:
+  /regions:
+    get:
+      tags: [Public]
+      operationId: listRegions
+      summary: Опубликованные регионы
+      responses:
+        '200':
+          description: Список регионов
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {type: array, items: {$ref: '#/components/schemas/Region'}}
+  /categories:
+    get:
+      tags: [Public]
+      operationId: listCategories
+      summary: Опубликованные категории
+      responses:
+        '200':
+          description: Список категорий
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {type: array, items: {$ref: '#/components/schemas/Category'}}
+  /places:
+    get:
+      tags: [Public]
+      operationId: listPlaces
+      summary: Поиск и фильтрация объектов
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: region, in: query, schema: {type: string, maxLength: 120}}
+        - {name: category, in: query, schema: {type: string, maxLength: 120}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+        - {name: sort, in: query, schema: {type: string, enum: [relevance, name_asc], default: relevance}}
+      responses:
+        '200':
+          description: Страница опубликованных объектов
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlacePage'}
+        '400': {$ref: '#/components/responses/Error'}
+  /places/{slug}:
+    get:
+      tags: [Public]
+      operationId: getPlace
+      summary: Карточка опубликованного объекта
+      parameters:
+        - {$ref: '#/components/parameters/Slug'}
+      responses:
+        '200':
+          description: Объект
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/Place'}
+        '404': {$ref: '#/components/responses/Error'}
+  /routes:
+    get:
+      tags: [Public]
+      operationId: listRoutes
+      summary: Поиск маршрутов
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: region, in: query, schema: {type: string, maxLength: 120}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Страница маршрутов
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RoutePage'}
+  /routes/{slug}:
+    get:
+      tags: [Public]
+      operationId: getRoute
+      summary: Маршрут и точки в порядке orderIndex
+      parameters:
+        - {$ref: '#/components/parameters/Slug'}
+      responses:
+        '200':
+          description: Маршрут
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/Route'}
+        '404': {$ref: '#/components/responses/Error'}
+  /feedback:
+    post:
+      tags: [Public]
+      operationId: createFeedback
+      summary: Отправить обращение
+      description: Rate limited; message is plain text; contact is optional.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackCreate'}
+      responses:
+        '201':
+          description: Принято
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    required: [id, status]
+                    properties:
+                      id: {type: string, format: uuid}
+                      status: {type: string, const: received}
+        '400': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /admin/places:
+    get:
+      tags: [Admin]
+      operationId: adminListPlaces
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: CMS objects list}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreatePlace
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlaceWrite'}
+      responses:
+        '201': {description: Draft created}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdatePlace
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlaceWrite'}
+      responses:
+        '200': {description: Updated}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/publish:
+    post:
+      tags: [Admin]
+      operationId: publishPlace
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200': {description: Published after server-side validation}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /admin/routes:
+    post:
+      tags: [Admin]
+      operationId: adminCreateRoute
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouteWrite'}
+      responses:
+        '201': {description: Draft route created}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/points/order:
+    put:
+      tags: [Admin]
+      operationId: reorderRoutePoints
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pointIds]
+              properties:
+                pointIds: {type: array, minItems: 1, uniqueItems: true, items: {type: string, format: uuid}}
+      responses:
+        '200': {description: Atomically reordered}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/feedback:
+    get:
+      tags: [Admin]
+      operationId: adminListFeedback
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: Moderation queue}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: rusturisto_session
+      description: Placeholder; confirm secure HttpOnly SameSite cookie and CSRF strategy in ADR.
+  parameters:
+    Slug: {name: slug, in: path, required: true, schema: {type: string, minLength: 1, maxLength: 160}}
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+  responses:
+    Error:
+      description: Error without stack trace or secrets
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+  schemas:
+    Region: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}}}
+    Category: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}}}
+    Coordinates:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: {type: number, minimum: -90, maximum: 90}
+        longitude: {type: number, minimum: -180, maximum: 180}
+    Media:
+      type: object
+      required: [url, mediaType]
+      properties:
+        url: {type: string, format: uri}
+        mediaType: {type: string, enum: [image, audio]}
+        altText: {type: [string, 'null']}
+        caption: {type: [string, 'null']}
+    PlaceSummary:
+      type: object
+      required: [id, slug, name, shortDescription]
+      properties:
+        id: {type: string, format: uuid}
+        slug: {type: string}
+        name: {type: string}
+        shortDescription: {type: string}
+        coverImage: {oneOf: [{$ref: '#/components/schemas/Media'}, {type: 'null'}]}
+        region: {$ref: '#/components/schemas/Region'}
+        category: {$ref: '#/components/schemas/Category'}
+    Place:
+      allOf:
+        - {$ref: '#/components/schemas/PlaceSummary'}
+        - type: object
+          required: [description]
+          properties:
+            description: {type: string}
+            address: {type: [string, 'null']}
+            coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+            websiteUrl: {type: [string, 'null'], format: uri}
+            media: {type: array, items: {$ref: '#/components/schemas/Media'}}
+    RouteSummary:
+      type: object
+      required: [id, slug, title, summary]
+      properties:
+        id: {type: string, format: uuid}
+        slug: {type: string}
+        title: {type: string}
+        summary: {type: string}
+        distanceM: {type: [integer, 'null'], minimum: 0}
+        estimatedDurationMin: {type: [integer, 'null'], minimum: 0}
+    RoutePoint:
+      type: object
+      required: [id, orderIndex, title, description]
+      properties:
+        id: {type: string, format: uuid}
+        orderIndex: {type: integer, minimum: 1}
+        title: {type: string}
+        description: {type: string}
+        place: {oneOf: [{$ref: '#/components/schemas/PlaceSummary'}, {type: 'null'}]}
+        coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+        estimatedStopMin: {type: [integer, 'null'], minimum: 0}
+        transcript: {type: [string, 'null']}
+        audioUrl: {type: [string, 'null'], format: uri}
+    Route:
+      allOf:
+        - {$ref: '#/components/schemas/RouteSummary'}
+        - type: object
+          required: [description, points]
+          properties:
+            description: {type: string}
+            region: {$ref: '#/components/schemas/Region'}
+            difficulty: {type: [string, 'null']}
+            safetyNotes: {type: [string, 'null']}
+            points: {type: array, items: {$ref: '#/components/schemas/RoutePoint'}}
+    PageMeta:
+      type: object
+      required: [page, pageSize, total, totalPages]
+      properties:
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+        totalPages: {type: integer, minimum: 0}
+    PlacePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/PlaceSummary'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    RoutePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/RouteSummary'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    FeedbackCreate:
+      type: object
+      additionalProperties: false
+      required: [subjectType, type, message]
+      properties:
+        subjectType: {type: string, enum: [place, route, general]}
+        subjectSlug: {type: [string, 'null'], maxLength: 160}
+        type: {type: string, enum: [factual_error, correction, contact, other]}
+        message: {type: string, minLength: 10, maxLength: 2000}
+        contact: {type: [string, 'null'], maxLength: 254}
+    PlaceWrite:
+      type: object
+      additionalProperties: false
+      properties:
+        slug: {type: string, minLength: 1, maxLength: 160}
+        regionId: {type: string, format: uuid}
+        categoryId: {type: string, format: uuid}
+        name: {type: string, minLength: 1, maxLength: 240}
+        shortDescription: {type: string, maxLength: 500}
+        description: {type: string}
+        address: {type: [string, 'null']}
+        coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+        websiteUrl: {type: [string, 'null'], format: uri}
+        sourceUrl: {type: [string, 'null'], format: uri}
+    RouteWrite:
+      type: object
+      additionalProperties: false
+      properties:
+        slug: {type: string, minLength: 1, maxLength: 160}
+        regionId: {type: string, format: uuid}
+        title: {type: string, minLength: 1, maxLength: 240}
+        summary: {type: string, maxLength: 500}
+        description: {type: string}
+        distanceM: {type: [integer, 'null'], minimum: 0}
+        estimatedDurationMin: {type: [integer, 'null'], minimum: 0}
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            fields: {type: object, additionalProperties: {type: string}}
+            requestId: {type: string}
