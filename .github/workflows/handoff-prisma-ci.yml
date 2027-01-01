@@ -26,7 +26,7 @@ on:
       - ".github/workflows/handoff-prisma-ci.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
@@ -98,6 +98,16 @@ jobs:
           done
           curl --fail --silent http://localhost:4000/api/v1/categories > /tmp/categories.json
           node -e "const data=require('/tmp/categories.json'); if(data.data.length!==8) process.exit(1)"
+      - name: Commit generated lockfile on branch push
+        if: github.event_name == 'push'
+        run: |
+          if ! git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "build: commit reproducible npm lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Upload generated package lock for initial bootstrap
         uses: actions/upload-artifact@v4
         with:
