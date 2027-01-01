@@ -116,6 +116,35 @@ try {
     const malformedTripStatus = malformedTripResponse ? malformedTripResponse.status() : 0;
     report.checks.push({ viewport: viewport.name, route: "/account/trips/demo/edit/extra", expectedStatus: 404, actualStatus: malformedTripStatus });
     if (malformedTripStatus !== 404) throw new Error(viewport.name + ": malformed trip route returned " + malformedTripStatus + " instead of 404");
+    const routeSmoke = [
+      ["/", false],
+      ["/catalog", false],
+      ["/map", false],
+      ["/place/demo-place-001", false],
+      ["/account", true],
+      ["/partner", false],
+    ];
+    for (const [route, hasAccountShell] of routeSmoke) {
+      const response = await page.goto(baseURL + route, { waitUntil: "networkidle" });
+      const status = response ? response.status() : 0;
+      const shellCount = await page.locator(".rt-c1").count();
+      report.checks.push({ viewport: viewport.name, route, expectedStatus: 200, actualStatus: status, expectedAccountShell: hasAccountShell, actualAccountShell: shellCount === 1 });
+      if (status !== 200) throw new Error(viewport.name + ": direct route " + route + " returned " + status);
+      if ((shellCount === 1) !== hasAccountShell) throw new Error(viewport.name + ": unexpected account shell presence on " + route);
+      const reload = await page.reload({ waitUntil: "networkidle" });
+      if (!reload || reload.status() !== 200) throw new Error(viewport.name + ": reload failed for " + route);
+    }
+    await page.goto(baseURL + "/catalog", { waitUntil: "networkidle" });
+    await page.locator('a[href="/account"]').click();
+    await page.waitForURL(baseURL + "/account");
+    if (await page.locator(".rt-c1").count() !== 1) throw new Error(viewport.name + ": client navigation did not mount the tourist shell");
+    await page.goBack({ waitUntil: "networkidle" });
+    await page.waitForURL(baseURL + "/catalog");
+    if (await page.locator(".rt-c1").count() !== 0) throw new Error(viewport.name + ": account CSS scope leaked into the public route after SPA back navigation");
+    await page.goForward({ waitUntil: "networkidle" });
+    await page.waitForURL(baseURL + "/account");
+    if (await page.locator(".rt-c1").count() !== 1) throw new Error(viewport.name + ": SPA forward navigation did not restore the tourist shell");
+    report.checks.push({ viewport: viewport.name, check: "account-public-spa-style-scope", passed: true });
     if (report.errors.length) throw new Error("Browser page errors: " + report.errors.join("; "));
     await context.close();
   }

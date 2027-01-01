@@ -31,14 +31,14 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-ural-50 text-ural-900 antialiased; }
+  body { @apply bg-canvas text-foreground antialiased; }
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    @apply outline-none ring-2 ring-copper-500 ring-offset-2 ring-offset-ural-50;
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-canvas;
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
