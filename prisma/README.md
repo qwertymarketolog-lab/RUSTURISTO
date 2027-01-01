@@ -39,3 +39,20 @@ APP_ENV=local npx tsx prisma/seed.ts
 3. Частичный уникальный индекс place_media_one_cover_uq и expression index users_email_lower_uq поддерживаются SQL, но не выражены в Prisma schema. Не удалять их при последующей генерации миграций.
 4. CI должен запускать `prisma validate`, `prisma generate`, два последовательных seed-run и проверки SQL-native индексов/ограничений на чистой PostgreSQL 16. Результат фиксируется только по завершённому run.
 5. SQL baseline проверен на чистом PostgreSQL 16 в GitHub Actions; это не заменяет проверку rollback, staging upgrade и backup/restore.
+
+## Сверка Prisma schema и PostgreSQL baseline
+
+prisma/schema.prisma описывает все 14 таблиц и их Prisma-managed columns, relations, primary/unique keys и обычные индексы. В PostgreSQL baseline дополнительно существуют SQL-native invariants, которые Prisma Schema Language не выражает полностью. Они намеренно остаются в database/migrations/0001_init.sql и проверяются отдельно в CI.
+
+SQL-owned objects:
+
+- users_email_lower_uq — unique expression index на lower(email);
+- place_media_one_cover_uq — partial unique index, не более одного is_cover = true на объект;
+- CHECK constraints на допустимые значения status/type, положительный размер media, неотрицательные duration/distance/stop duration, route_points.order_index > 0, парность и диапазоны координат;
+- feedback CHECK constraints на тип/длину сообщения и согласованность subject_type с subject_id.
+
+CI выполняет prisma migrate diff --from-schema-datamodel ... --to-schema-datasource ... --exit-code для проверки отсутствия drift в Prisma-managed subset. Это сравнение не заменяет проверки SQL-native objects: expression/partial indexes и CHECK constraints проверяются отдельными SQL assertions. Не генерировать production migration только из Prisma schema без ручного переноса этих объектов.
+
+### Текущие границы подтверждения
+
+Успешный prisma validate и prisma generate доказывают валидность Prisma schema и генерацию клиента. Они сами по себе не доказывают полную эквивалентность SQL baseline. Для полного handoff нужны оба набора CI checks: Prisma-managed parity и SQL-native invariants.
