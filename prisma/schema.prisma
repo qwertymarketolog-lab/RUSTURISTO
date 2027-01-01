@@ -7,65 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ContentStatus {
-  draft
-  review
-  published
-  archived
-  @@map("content_status")
-}
-
-enum UserStatus {
-  active
-  disabled
-  locked
-  @@map("user_status")
-}
-
-enum MediaType {
-  image
-  audio
-  @@map("media_type")
-}
-
-enum MediaStatus {
-  processing
-  ready
-  failed
-  archived
-  @@map("media_status")
-}
-
-enum VerificationStatus {
-  unverified
-  checked
-  needs_review
-  @@map("verification_status")
-}
-
-enum FeedbackSubjectType {
-  place
-  route
-  general
-  @@map("feedback_subject_type")
-}
-
-enum FeedbackType {
-  factual_error
-  correction
-  contact
-  other
-  @@map("feedback_type")
-}
-
-enum FeedbackStatus {
-  new
-  in_review
-  resolved
-  rejected
-  @@map("feedback_status")
-}
-
 model Region {
   id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   parentId    String?       @map("parent_id") @db.Uuid
@@ -73,7 +14,7 @@ model Region {
   name        String        @db.VarChar(240)
   countryCode String        @map("country_code") @db.Char(2)
   description String?
-  status      ContentStatus @default(draft)
+  status      String @default(draft)
   createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
   parent      Region?       @relation("RegionTree", fields: [parentId], references: [id], onDelete: Restrict)
@@ -104,7 +45,7 @@ model User {
   email          String     @db.VarChar(254)
   displayName    String     @map("display_name") @db.VarChar(160)
   passwordHash   String     @map("password_hash")
-  status         UserStatus @default(active)
+  status         String @default(active)
   createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime   @default(now()) @map("updated_at") @db.Timestamptz(6)
   userRoles      UserRole[]
@@ -118,7 +59,6 @@ model User {
   assignedFeedback FeedbackSubmission[] @relation("FeedbackHandler")
   auditLogs      AuditLog[]
   assignedRoles  UserRole[] @relation("RoleAssigner")
-  @@unique([email], map: "users_email_lower_uq")
   @@map("users")
 }
 
@@ -163,7 +103,7 @@ model RolePermission {
 model MediaAsset {
   id                 String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   objectKey          String      @unique @map("object_key")
-  mediaType          MediaType   @map("media_type")
+  mediaType          String   @map("media_type")
   mimeType           String      @map("mime_type") @db.VarChar(120)
   sizeBytes          BigInt      @map("size_bytes")
   durationSeconds    Int?        @map("duration_seconds")
@@ -173,7 +113,7 @@ model MediaAsset {
   rightsHolder       String?     @map("rights_holder")
   licenseType        String?     @map("license_type") @db.VarChar(80)
   permissionReference String?    @map("permission_reference")
-  status             MediaStatus @default(processing)
+  status             String @default("processing") @db.VarChar(20)
   uploadedBy         String?     @map("uploaded_by") @db.Uuid
   createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
   uploader           User?       @relation("MediaUploader", fields: [uploadedBy], references: [id], onDelete: SetNull)
@@ -196,7 +136,7 @@ model Place {
   websiteUrl        String?            @map("website_url")
   sourceUrl         String?            @map("source_url")
   sourceNotes       String?            @map("source_notes")
-  verificationStatus VerificationStatus @default(unverified) @map("verification_status")
+  verificationStatus String @default("unverified") @map("verification_status") @db.VarChar(20)
   lastVerifiedAt    DateTime?          @map("last_verified_at") @db.Timestamptz(6)
   seoTitle          String?            @map("seo_title") @db.VarChar(240)
   seoDescription    String?            @map("seo_description") @db.VarChar(500)
@@ -283,12 +223,12 @@ model RoutePoint {
 
 model FeedbackSubmission {
   id             String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  subjectType    FeedbackSubjectType @map("subject_type")
+  subjectType    String @map("subject_type") @db.VarChar(20)
   subjectId      String?             @map("subject_id") @db.Uuid
-  type           FeedbackType
+  type           String @db.VarChar(30)
   message        String              @db.VarChar(2000)
   contact        String?             @db.VarChar(254)
-  status         FeedbackStatus      @default(new)
+  status         String      @default(new)
   moderationNote String?             @map("moderation_note")
   handledBy      String?             @map("handled_by") @db.Uuid
   retentionUntil DateTime?           @map("retention_until") @db.Timestamptz(6)
