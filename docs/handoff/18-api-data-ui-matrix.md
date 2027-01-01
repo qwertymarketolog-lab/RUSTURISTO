@@ -12,9 +12,9 @@
 | Форма обращения | POST /feedback | feedback_submissions | Контакт необязателен; rate limit; retention и consent определить юридически |
 | CMS: объекты | GET/POST/PATCH /admin/places, submit-review, publish, archive, media association | places, place_media, media_assets, users, audit_logs | Server-side validation, RBAC, atomic media association; one cover maximum |
 | CMS: маршруты | GET/POST/PATCH /admin/routes, submit-review, publish, archive, CRUD points, reorder | routes, route_points | Order is unique and positive; reordering is atomic; point media via audioAssetId |
-| CMS: медиа | GET/POST /admin/media, complete upload, DELETE /admin/media/{id} | media_assets | Signed upload lifecycle, post-upload MIME/size verification, rights metadata, delete guard |
+| CMS: медиа | GET/POST/PATCH /admin/media, complete upload, DELETE /admin/media/{id} | media_assets | Signed upload lifecycle, post-upload MIME/size verification, editable rights metadata, delete guard |
 | CMS: модерация | GET/PATCH /admin/feedback | feedback_submissions, users | Status transitions and moderation note; filtered paginated queue |
-| CMS: роли и аудит | GET /admin/roles, PUT /admin/users/{id}/roles, GET /admin/audit | users, roles, permissions, user_roles, role_permissions, audit_logs | Server-side permission checks; audit payload excludes secrets/contact data |
+| CMS: роли и аудит | GET /admin/users, GET /admin/roles, PUT /admin/users/{id}/roles, GET /admin/audit | users, roles, permissions, user_roles, role_permissions, audit_logs | Server-side permission checks; user list excludes password hashes/session data; audit payload excludes secrets/contact data |
 
 ## Несоответствия, которые необходимо закрыть до реализации
 1. Добавить в OpenAPI фильтр маршрутов `theme` либо убрать тематический фильтр из UX.
@@ -26,7 +26,7 @@
 
 ## Дополнение по CMS OpenAPI — 2027-01-02
 
-В `docs/handoff/openapi-v1.yaml` добавлены типизированные response schemas для списков и mutation endpoints CMS, create/patch request schemas, фильтры и pagination для CMS lists, workflow submit-review/publish/archive для объектов и маршрутов, атомарная замена media associations объекта и завершение upload lifecycle. Права на медиа задаются при создании upload session; backend обязан повторно проверить фактический объект в storage до status=ready.
+В `docs/handoff/openapi-v1.yaml` добавлены типизированные response schemas для списков и mutation endpoints CMS, create/patch request schemas, фильтры и pagination для CMS lists, workflow submit-review/publish/archive для объектов и маршрутов, атомарная замена media associations объекта, завершение upload lifecycle, редактирование медиа-метаданных и безопасный список CMS users для назначения ролей. Права на медиа задаются при создании upload session; backend обязан повторно проверить фактический объект в storage до status=ready.
 
 Это contract baseline, а не реализованный backend. Перед production нужны executable contract tests, проверка CSRF/RBAC и e2e acceptance scenarios.
 
