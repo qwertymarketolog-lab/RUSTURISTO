@@ -61,13 +61,13 @@ jobs:
           npx tsx prisma/seed.ts
           npx tsx prisma/seed.ts
           psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
+          DO $$
           BEGIN
             IF (SELECT count(*) FROM places) <> 8 THEN RAISE EXCEPTION 'expected 8 seed places'; END IF;
             IF (SELECT count(*) FROM routes) <> 2 THEN RAISE EXCEPTION 'expected 2 seed routes'; END IF;
             IF (SELECT count(*) FROM feedback_submissions) <> 4 THEN RAISE EXCEPTION 'expected 4 seed feedback rows'; END IF;
             IF (SELECT count(*) FROM users WHERE status <> 'disabled') <> 0 THEN RAISE EXCEPTION 'seed users must remain disabled'; END IF;
-          END $;
+          END $$;
           SQL
       - name: Check critical database constraints
         env:
