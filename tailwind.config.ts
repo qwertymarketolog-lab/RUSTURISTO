@@ -13,6 +13,9 @@ const config: Config = {
         muted: "hsl(var(--rt-text-muted) / <alpha-value>)",
         border: "hsl(var(--rt-border) / <alpha-value>)",
         ring: "hsl(var(--rt-ring) / <alpha-value>)",
+        success: { DEFAULT: "hsl(var(--rt-success) / <alpha-value>)", soft: "hsl(var(--rt-success-soft) / <alpha-value>)" },
+        warning: { DEFAULT: "hsl(var(--rt-warning) / <alpha-value>)", soft: "hsl(var(--rt-warning-soft) / <alpha-value>)" },
+        danger: { DEFAULT: "hsl(var(--rt-danger) / <alpha-value>)", soft: "hsl(var(--rt-danger-soft) / <alpha-value>)", foreground: "hsl(var(--rt-danger-foreground) / <alpha-value>)" },
         // Backward-compatible brand palettes used by existing screens.
         ural: {
           50: "#f4f6f8", 100: "#e6ebf0", 200: "#cbd6e0", 300: "#9db2c4",
