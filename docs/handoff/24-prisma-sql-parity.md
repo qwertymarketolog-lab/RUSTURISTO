@@ -55,9 +55,9 @@ CI должен выполнять проверки в следующем пор
 3. Сверить Prisma-managed subset с БД через prisma migrate diff с выводом SQL и проверкой пустого diff.
 4. Выполнить seed дважды и проверить стабильные counts/состояния.
 5. Проверить наличие SQL-native indexes и CHECK constraints.
-6. Для критичных CHECK/unique rules выполнить отрицательные тесты вставки/обновления, подтверждающие отклонение некорректных данных.
+6. Выполнить database/tests/constraints.sql: отрицательные проверки case-insensitive email, partial cover uniqueness, media size, coordinates, route distance/order и feedback message.
 
-Успешный run 53185193960 подтверждает пункты 1, 2, 4 и исходные assertions пункта 5. Первый запуск parity step выявил несовпадение referential update action: Prisma ожидает ON UPDATE CASCADE, а SQL baseline использовал PostgreSQL default NO ACTION. Все 24 FK определения в SQL baseline приведены к ON UPDATE CASCADE. Исправление должно быть подтверждено новым run; negative constraint tests также остаются открытыми.
+Успешный run 53185193960 подтверждает пункты 1, 2, 4 и исходные assertions пункта 5. Первый запуск parity step выявил несовпадение referential update action: Prisma ожидает ON UPDATE CASCADE, а SQL baseline использовал PostgreSQL default NO ACTION. Все 24 FK определения в SQL baseline приведены к ON UPDATE CASCADE. Исправление должно быть подтверждено новым run; negative constraint tests добавлены в database/tests/constraints.sql и запускаются в CI; их результат ожидает нового run.
 
 ## 5. Правило сопровождения
 
