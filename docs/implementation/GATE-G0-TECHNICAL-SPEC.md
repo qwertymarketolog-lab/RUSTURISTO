@@ -25,6 +25,10 @@
 
 ## 3. Область работ Gate G0
 
+**Актуальный read-only baseline:** [Gate G0 inventory report от 2027-01-02](../audits/gate-g0-readonly-inventory-2027-01-02.md). Проверка выявила, что Render frontend preview пока указывает на Vite `frontend/react-demo`, а выбранная Next.js C1 ветка `work/c1-improved-2026-12-12` не содержит `package-lock.json`. Neon staging не пустая: сохранены seeded categories/roles/permissions, Neon Auth project_config и запись Prisma migration. Все сведения получены read-only; ресурсы не изменялись.
+
+
+
 ### G0.1 — Зафиксировать архитектурные решения
 
 - [x] Владелец утвердил ADR-007 2027-01-02.
@@ -39,11 +43,11 @@
 
 ### G0.2 — Инвентаризация и baseline
 
-- [ ] Повторно получить актуальные commit SHA для main, backend, C1, data и handoff веток.
+- [x] Повторно получить актуальные commit SHA для main, backend, C1 и handoff; data refs видны в GitHub inventory. Полный baseline всех data-source refs и их содержимого остаётся отдельной проверкой.
 - [ ] Зафиксировать актуальные открытые PR, их base/head и CI статусы.
-- [ ] Проверить текущее состояние staging API, Neon schema и Render deployment без изменения ресурсов.
-- [ ] Зафиксировать фактические таблицы/индексы/constraints и сопоставить с Prisma schema.
-- [ ] Подтвердить отсутствие неожиданных пользовательских данных и определить безопасную среду для тестов.
+- [x] Проверить текущее состояние staging API, Neon schema и Render deployment без изменения ресурсов.
+- [x] Зафиксировать фактические таблицы/индексы/constraints; сопоставление с точной Prisma schema ещё не выполнено.
+- [x] Снять точные row counts по доступной Neon staging DB: users, places, routes, media и связующие таблицы пусты; есть 8 categories, 3 roles, 6 permissions, 1 project_config и 1 migration record. Полное отсутствие данных вне доступной Neon/Render организации не подтверждено.
 - [ ] Составить перечень расхождений между OpenAPI и Express routes.
 
 **Результат:** baseline report с SHA, schema diff, route inventory и ссылками на CI.
@@ -61,8 +65,8 @@
 
 ### G0.4 — Frontend source-of-truth
 
-- [ ] Зафиксировать C1 конкретным commit SHA.
-- [ ] Проверить lockfile; если отсутствует — оформить отдельную задачу на генерацию и commit lockfile.
+- [x] Зафиксировать C1 конкретным commit SHA: `ca35466e267f8b0107c1258f287f347d15cf6206` (branch `work/c1-improved-2026-12-12`).
+- [x] Проверить lockfile: `package-lock.json` отсутствует на выбранном C1 SHA; генерация/commit lockfile и CI остаются открытыми.
 - [ ] Определить API base URL и typed client generation из единого OpenAPI контракта.
 - [ ] Составить список mock данных, KPI и booking CTA, которые должны оставаться явно демо либо быть скрыты до появления backend.
 - [ ] Зафиксировать маршруты публичного сайта, туристического и партнёрского кабинетов.
@@ -135,6 +139,7 @@ Gate G0 считается завершённым только если:
 
 ## 7. Deliverables
 
+- [Read-only inventory baseline 2027-01-02](../audits/gate-g0-readonly-inventory-2027-01-02.md)
 - [ADR-007 — согласование runtime, frontend и схемы](../adr/ADR-007-architecture-reconciliation.md)
 - [Карта переноса данных](DATA-MIGRATION-MAP.md)
 
