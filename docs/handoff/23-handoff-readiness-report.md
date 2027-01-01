@@ -63,3 +63,12 @@
 - [Run 53181755842](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53181755842)
 
 **Примечание по сверке схем:** Prisma не описывает expression index users_email_lower_uq, partial unique index place_media_one_cover_uq и все PostgreSQL CHECK constraints. Эти объекты остаются частью SQL baseline и защищаются отдельными CI assertions; при последующем создании миграций их нельзя терять.
+
+
+## CI diagnosis and correction — 2027-01-01
+
+По завершённым GitHub Actions run 53181814198 установлена конкретная причина падения: Prisma P1012 в `prisma/schema.prisma:231` — у `FeedbackSubmission.status` атрибут `@db.VarChar(20)` был указан дважды. Предшествующие шаги этого run прошли: установка toolchain, OpenAPI lint (с 4 предупреждениями) и применение SQL migration к PostgreSQL 16. Seed был пропущен из-за ошибки Prisma validate.
+
+Исправление внесено в commit `a2819279c0129789df686d0ef10ff35fda3c7c4e`: удалён повторный native type attribute. После этого workflow повторно запущен на commit `1edbcb06b99be37b5aae777080a7bf515e706243`. Run `53184854622` и параллельный run `53184859459` на момент обновления находятся в `in_progress`, на шаге инициализации PostgreSQL service. Успешный Prisma validate, seed и constraint checks ещё не подтверждены.
+
+OpenAPI lint завершился с exit code 0, но выдал 4 warnings: отсутствует license identifier/url и не описаны 4XX ответы у трёх GET операций. Это не блокировало pipeline, но замечания следует устранить до финального утверждения контракта.
