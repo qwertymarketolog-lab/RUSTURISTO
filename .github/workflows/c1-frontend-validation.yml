@@ -5,15 +5,17 @@ on:
     branches:
       - work/fe-0-foundation
       - work/c1-improved-2026-12-12
+      - work/c1-design-system
   pull_request:
     branches:
       - work/fe-0-foundation
+      - work/c1-improved-2026-12-12
 
 permissions:
   contents: read
 
 concurrency:
-  group: c1-frontend-validation
+  group: c1-frontend-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
