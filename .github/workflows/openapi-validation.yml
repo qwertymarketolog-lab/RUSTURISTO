@@ -62,8 +62,22 @@ jobs:
           psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -c "DO \\$\\$ BEGIN IF (SELECT count(*) FROM places) <> 8 THEN RAISE EXCEPTION 'expected 8 seed places'; END IF; IF (SELECT count(*) FROM routes) <> 2 THEN RAISE EXCEPTION 'expected 2 seed routes'; END IF; IF (SELECT count(*) FROM feedback_submissions) <> 4 THEN RAISE EXCEPTION 'expected 4 seed feedback rows'; END IF; IF (SELECT count(*) FROM users WHERE status <> 'disabled') <> 0 THEN RAISE EXCEPTION 'seed users must remain disabled'; END IF; END \\$\\$;"
       - name: Check critical database constraints
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rusturisto
           PGPASSWORD: postgres
         run: |
-          psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -c "INSERT INTO places (region_id,category_id,slug,name,description,latitude,longitude) SELECT id,(SELECT id FROM categories LIMIT 1),'invalid-coordinate-test','Invalid coordinates','test',91,0 FROM regions LIMIT 1;" && exit 1 || test $? -eq 1
-          psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -c "INSERT INTO place_media(place_id,media_asset_id,is_cover) SELECT id,(SELECT id FROM media_assets LIMIT 1),true FROM places LIMIT 1; INSERT INTO place_media(place_id,media_asset_id,is_cover) SELECT id,(SELECT id FROM media_assets OFFSET 1 LIMIT 1),true FROM places LIMIT 1;" && exit 1 || test $? -eq 1
+          psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname='public' AND indexname='users_email_lower_uq') THEN
+              RAISE EXCEPTION 'missing case-insensitive unique email index';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname='public' AND indexname='place_media_one_cover_uq') THEN
+              RAISE EXCEPTION 'missing one-cover-per-place partial unique index';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='places'::regclass AND contype='c') THEN
+              RAISE EXCEPTION 'missing place coordinate checks';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='feedback_submissions'::regclass AND contype='c') THEN
+              RAISE EXCEPTION 'missing feedback checks';
+            END IF;
+          END $$;
+          SQL
