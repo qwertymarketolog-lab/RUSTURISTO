@@ -86,6 +86,19 @@ jobs:
             IF (SELECT count(*) FROM places) <> 0 THEN RAISE EXCEPTION 'seed must not create or publish places'; END IF;
             IF to_regclass('public.place_media_one_cover_uq') IS NULL THEN RAISE EXCEPTION 'partial cover index missing'; END IF;
             IF to_regclass('public.users_email_lower_uq') IS NULL THEN RAISE EXCEPTION 'case-insensitive email index missing'; END IF;
+            IF to_regclass('public.places_public_filter_idx') IS NULL THEN RAISE EXCEPTION 'places public filter index missing'; END IF;
+            IF to_regclass('public.routes_public_filter_idx') IS NULL THEN RAISE EXCEPTION 'routes public filter index missing'; END IF;
+            IF to_regclass('public.route_points_route_order_idx') IS NULL THEN RAISE EXCEPTION 'route points order index missing'; END IF;
+            IF to_regclass('public.feedback_status_created_idx') IS NULL THEN RAISE EXCEPTION 'feedback index missing'; END IF;
+            IF to_regclass('public.audit_entity_created_idx') IS NULL THEN RAISE EXCEPTION 'audit index missing'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='regions'::regclass AND contype='c') <> 1 THEN RAISE EXCEPTION 'regions CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='categories'::regclass AND contype='c') <> 1 THEN RAISE EXCEPTION 'categories CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='users'::regclass AND contype='c') <> 1 THEN RAISE EXCEPTION 'users CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='media_assets'::regclass AND contype='c') <> 4 THEN RAISE EXCEPTION 'media_assets CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='places'::regclass AND contype='c') <> 5 THEN RAISE EXCEPTION 'places CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='routes'::regclass AND contype='c') <> 3 THEN RAISE EXCEPTION 'routes CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='route_points'::regclass AND contype='c') <> 6 THEN RAISE EXCEPTION 'route_points CHECK constraints mismatch'; END IF;
+            IF (SELECT count(*) FROM pg_constraint WHERE conrelid='feedback_submissions'::regclass AND contype='c') <> 5 THEN RAISE EXCEPTION 'feedback CHECK constraints mismatch'; END IF;
           END \$\$;"
       - name: Check JavaScript and tests
         run: |
@@ -100,6 +113,18 @@ jobs:
           done
           curl --fail --silent http://localhost:4000/api/v1/categories > /tmp/categories.json
           node -e "const data=require('/tmp/categories.json'); if(data.data.length!==8) process.exit(1)"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "INSERT INTO regions (slug,name,country_code,status) VALUES ('ci-region','CI Region','RU','published'); INSERT INTO categories (slug,name,status) VALUES ('ci-category','CI Category','published'); INSERT INTO places (region_id,category_id,slug,name,description,verification_status,status,latitude,longitude) SELECT r.id,c.id,'ci-published-place','CI Published Place','CI integration fixture','checked','published',55,60 FROM regions r CROSS JOIN categories c WHERE r.slug='ci-region' AND c.slug='ci-category'; INSERT INTO places (region_id,category_id,slug,name,description,status) SELECT r.id,c.id,'ci-draft-place','CI Draft Place','Must remain private','draft' FROM regions r CROSS JOIN categories c WHERE r.slug='ci-region' AND c.slug='ci-category';"
+          curl --fail --silent "http://localhost:4000/api/v1/places?region=ci-region&category=ci-category&q=Published&verified=true&min_lat=54&max_lat=56&min_lon=59&max_lon=61" > /tmp/places.json
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const result = JSON.parse(fs.readFileSync('/tmp/places.json', 'utf8'));
+          if (result.data.length !== 1 || result.data[0].slug !== 'ci-published-place') process.exit(1);
+          if (result.pagination.total !== 1) process.exit(1);
+          NODE
+          curl --fail --silent http://localhost:4000/api/v1/places/ci-published-place > /tmp/place-detail.json
+          node -e "const data=require('/tmp/place-detail.json'); if(data.data.slug!=='ci-published-place') process.exit(1)"
+          draft_status=$(curl --silent --output /tmp/draft-place.json --write-out '%{http_code}' http://localhost:4000/api/v1/places/ci-draft-place)
+          test "$draft_status" = "404"
       - name: Build production Docker image
         run: docker build --tag rusturisto-api:ci .
       - name: Upload independent schema comparison artifacts
