@@ -72,3 +72,16 @@
 Исправление внесено в commit `a2819279c0129789df686d0ef10ff35fda3c7c4e`: удалён повторный native type attribute. После этого workflow повторно запущен на commit `1edbcb06b99be37b5aae777080a7bf515e706243`. Run `53184854622` и параллельный run `53184859459` на момент обновления находятся в `in_progress`, на шаге инициализации PostgreSQL service. Успешный Prisma validate, seed и constraint checks ещё не подтверждены.
 
 OpenAPI lint завершился с exit code 0, но выдал 4 warnings: отсутствует license identifier/url и не описаны 4XX ответы у трёх GET операций. Это не блокировало pipeline, но замечания следует устранить до финального утверждения контракта.
+
+## Обновление контрольной проверки — 2027-01-02
+
+GitHub Actions run [53185193960](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53185193960) завершился с conclusion success. Подтверждены OpenAPI lint, применение SQL migration 0001 на PostgreSQL 16, prisma validate, prisma generate, два последовательных seed-run с проверкой идемпотентности и проверки критических SQL indexes/constraints.
+
+Сверка модели и SQL baseline:
+
+- В Prisma schema присутствуют модели для всех 14 таблиц baseline.
+- Два SQL-native индекса (users_email_lower_uq и place_media_one_cover_uq) и SQL CHECK constraints намеренно не представлены как Prisma attributes; их источником истины остаётся SQL migration.
+- CI дополнен проверкой drift для Prisma-managed subset через prisma migrate diff --exit-code. Результат этой новой проверки будет считаться подтверждённым только после завершения нового run.
+- Добавлена документация docs/handoff/24-prisma-sql-parity.md с перечнем SQL-native invariants и правилами сохранения.
+
+**Статус после run 53185193960:** этапы OpenAPI lint, migration, Prisma validate/generate, seed idempotency и исходные critical SQL assertions — подтверждены. Новая Prisma/PostgreSQL parity assertion ещё ожидает отдельного CI run. Это не следует смешивать с уже пройденными проверками.
