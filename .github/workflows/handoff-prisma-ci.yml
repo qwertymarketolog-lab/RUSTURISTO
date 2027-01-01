@@ -105,6 +105,19 @@ jobs:
           node -e "const data=require('/tmp/categories.json'); if(data.data.length!==8) process.exit(1)"
       - name: Build portable production image
         run: docker build --pull -t rusturisto-api:${GITHUB_SHA} .
+      - name: Smoke-test production image against PostgreSQL
+        run: |
+          docker run --detach --name rusturisto-image-smoke --network host \
+            -e NODE_ENV=production -e APP_ENV=test -e HOST=0.0.0.0 -e PORT=4001 \
+            -e DATABASE_URL="$DATABASE_URL" -e DATABASE_SSL=false -e DATABASE_POOL_MAX=5 \
+            -e CORS_ORIGIN=http://localhost:5173 rusturisto-api:${GITHUB_SHA}
+          trap 'docker rm -f rusturisto-image-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4001/api/v1/ready; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:4001/api/v1/categories > /tmp/container-categories.json
+          node -e "const data=require('/tmp/container-categories.json'); if(data.data.length!==8) process.exit(1)"
       - name: Validate local and Beget Compose definitions
         run: |
           docker compose config --quiet
