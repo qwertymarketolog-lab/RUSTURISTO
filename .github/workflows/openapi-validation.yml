@@ -58,12 +58,13 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rusturisto
         run: |
           diff_output="$(npx prisma migrate diff --from-schema-datamodel prisma/schema.prisma --to-schema-datasource prisma/schema.prisma --script)"
-          if [ -n "$diff_output" ]; then
-            printf '%s\n' "$diff_output"
+          normalized_diff="$(printf '%s\n' "$diff_output" | sed '/^-- CreateSchema$/d; /^CREATE SCHEMA IF NOT EXISTS "public";$/d; /^[[:space:]]*$/d')"
+          if [ -n "$normalized_diff" ]; then
+            printf '%s\n' "$normalized_diff"
             echo 'Prisma-managed schema drift detected.'
             exit 1
           fi
-          echo 'No Prisma-managed schema drift detected.'
+          echo 'No Prisma-managed schema drift detected (public schema bootstrap ignored).' 
       - name: Run seed twice and verify idempotency
         env:
           APP_ENV: test
