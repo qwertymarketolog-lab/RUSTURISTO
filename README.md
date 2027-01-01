@@ -6,6 +6,8 @@ Travel & Industrial Tourism Platform.
 
 Полный пакет подготовки веб-платформы находится в [docs/handoff/README.md](docs/handoff/README.md).
 
+**Консолидированный пакет подрядчику:** [docs/handoff/26-contractor-handoff-package.md](docs/handoff/26-contractor-handoff-package.md).
+
 В пакет входят:
 - паспорт проекта и границы MVP;
 - PRD / техническое задание;
