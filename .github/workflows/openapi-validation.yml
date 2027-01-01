@@ -1,4 +1,4 @@
-name: OpenAPI validation
+name: OpenAPI and database contract validation
 on:
   pull_request:
     paths:
