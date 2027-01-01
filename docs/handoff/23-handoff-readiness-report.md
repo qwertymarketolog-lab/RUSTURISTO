@@ -138,3 +138,17 @@ GitHub Actions run [53185193960](https://github.com/qwertymarketolog-lab/RUSTURI
 Для проверки приёмки добавлен документ docs/handoff/25-test-execution-readiness.md: AT-01…AT-18 сопоставлены с целевыми API/browser/resilience tests и текущими блокерами. Он явно отделяет уже работающие OpenAPI/DB checks от ещё не исполняемых application-level tests.
 
 **Проверка последнего расширения OpenAPI:** run 53187442121 (commit fdaef55a3ab000e5b35e3a06d2240ff3facb169c) выполняется. До его завершения новые user/media metadata endpoints не считать подтверждёнными lint.
+## Подтверждение расширенного CMS OpenAPI — 2027-01-02
+
+Run [53187442121](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53187442121) завершился completed/success на commit fdaef55a3ab000e5b35e3a06d2240ff3facb169c. Проверка прошла для актуальной версии OpenAPI с добавленными:
+
+- GET /admin/users с пагинацией и безопасной схемой пользователя;
+- PATCH /admin/media/{id} для редактирования медиа-метаданных и атрибуции;
+- workflow submit-review/publish/archive, media association и upload completion;
+- CMS request/response schemas, filters и pagination.
+
+Все CI steps в run 53187442121 успешны: OpenAPI lint (0 warnings), PostgreSQL migration, Prisma validate/generate, Prisma-managed parity, double seed, negative SQL constraint tests и critical index/CHECK assertions.
+
+Документ docs/handoff/25-test-execution-readiness.md подготовлен как traceability matrix AT-01…AT-18. Он фиксирует, какие проверки уже автоматизированы на уровне OpenAPI/DB и какие остаются unverified до реализации API/UI и staging.
+
+**Обновлённый вывод:** этапы 1–3 закрыты для технического baseline; этап 4 CMS API contract дополнен и прошёл lint. Этап 5 остаётся открытым до реализации приложения и исполнения AT-01…AT-18. Этап 6 остаётся частично готовым из-за mobile/CMS Figma, staging/backup runbook и инфраструктурно-юридических решений.
