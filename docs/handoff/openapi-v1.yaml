@@ -4,6 +4,7 @@ info:
   version: 1.0.0
   license:
     name: Proprietary
+    identifier: LicenseRef-Proprietary
   description: >-
     Машиночитаемый контракт MVP. Проектный draft, не свидетельство работающего backend.
     Перед реализацией подтвердить ADR по стеку, CMS, аутентификации и инфраструктуре.
@@ -228,6 +229,66 @@ paths:
         '403': {$ref: '#/components/responses/Error'}
         '409': {$ref: '#/components/responses/Error'}
         '422': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/submit-review:
+    post:
+      tags: [Admin]
+      operationId: submitPlaceForReview
+      summary: Передать объект на редакционную проверку
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Place moved to review
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/archive:
+    post:
+      tags: [Admin]
+      operationId: archivePlace
+      summary: Архивировать объект
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Place archived
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/media:
+    put:
+      tags: [Admin]
+      operationId: setPlaceMedia
+      summary: Заменить набор медиафайлов объекта и порядок отображения
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlaceMediaSet'}
+      responses:
+        '200':
+          description: Media association replaced atomically
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlaceMediaResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
   /admin/routes:
     get:
       tags: [Admin]
@@ -341,6 +402,42 @@ paths:
         '403': {$ref: '#/components/responses/Error'}
         '409': {$ref: '#/components/responses/Error'}
         '422': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/submit-review:
+    post:
+      tags: [Admin]
+      operationId: submitRouteForReview
+      summary: Передать маршрут на редакционную проверку
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Route moved to review
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/archive:
+    post:
+      tags: [Admin]
+      operationId: archiveRoute
+      summary: Архивировать маршрут
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Route archived
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
   /admin/routes/{id}/points:
     get:
       tags: [Admin]
@@ -449,6 +546,26 @@ paths:
         '401': {$ref: '#/components/responses/Error'}
         '403': {$ref: '#/components/responses/Error'}
         '413': {$ref: '#/components/responses/Error'}
+  /admin/media/{id}/complete:
+    post:
+      tags: [Admin]
+      operationId: completeMediaUpload
+      summary: Подтвердить завершение загрузки медиа
+      description: Сервер повторно проверяет наличие объекта, фактический размер и MIME в object storage перед переводом asset в ready.
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Media asset validated and ready
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminMediaResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
   /admin/media/{id}:
     delete:
       tags: [Admin]
@@ -936,6 +1053,42 @@ components:
     RoutePointPatch:
       allOf:
         - {$ref: '#/components/schemas/RoutePointWrite'}
+
+
+    AdminMediaResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/AdminMedia'}
+    PlaceMediaSet:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required: [mediaAssetId, sortOrder, isCover]
+            properties:
+              mediaAssetId: {type: string, format: uuid}
+              sortOrder: {type: integer, minimum: 0}
+              isCover: {type: boolean}
+    PlaceMediaResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            required: [mediaAssetId, sortOrder, isCover]
+            properties:
+              mediaAssetId: {type: string, format: uuid}
+              sortOrder: {type: integer, minimum: 0}
+              isCover: {type: boolean}
 
     ErrorResponse:
       type: object
