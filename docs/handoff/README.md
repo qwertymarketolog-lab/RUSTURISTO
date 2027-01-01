@@ -80,6 +80,7 @@
 - [29 — План устранения замечаний аудита](29-audit-remediation-plan.md)
 - [30 — Реестр существующих веток](30-branch-inventory.md)
 - [31 — Сравнение схем Express и handoff SQL + Prisma](31-schema-comparison.md)
+- [32 — Инфраструктурная стратегия РФ/СНГ и переносимость на Beget](32-beget-portability-and-deployment-plan.md)
 - [Prisma и запуск seed](../../prisma/README.md)
 - [SQL migration 0001](../../database/migrations/0001_init.sql)
 - [Автоматическая проверка OpenAPI и Prisma](../../.github/workflows/openapi-validation.yml)
