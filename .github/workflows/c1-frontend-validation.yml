@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: c1-frontend-validation
+  group: c1-frontend-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
