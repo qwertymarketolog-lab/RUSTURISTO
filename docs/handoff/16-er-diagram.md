@@ -23,19 +23,114 @@ erDiagram
   ROLES ||--o{ USER_ROLES : grants
   ROLES ||--o{ ROLE_PERMISSIONS : includes
   PERMISSIONS ||--o{ ROLE_PERMISSIONS : defines
-  REGIONS { uuid id PK; uuid parent_id FK; varchar slug UK; varchar name; char country_code; content_status status }
-  CATEGORIES { uuid id PK; uuid parent_id FK; varchar slug UK; varchar name; int sort_order; content_status status }
-  PLACES { uuid id PK; uuid region_id FK; uuid category_id FK; varchar slug UK; varchar name; text description; numeric latitude; numeric longitude; content_status status; uuid created_by FK; uuid updated_by FK; uuid published_by FK }
-  ROUTES { uuid id PK; uuid region_id FK; varchar slug UK; varchar title; text description; int distance_m; int estimated_duration_min; content_status status }
-  ROUTE_POINTS { uuid id PK; uuid route_id FK; uuid place_id FK; int order_index; varchar title; text description; numeric latitude; numeric longitude; uuid audio_asset_id FK }
-  MEDIA_ASSETS { uuid id PK; text object_key UK; varchar media_type; varchar mime_type; bigint size_bytes; text rights_holder; text permission_reference; uuid uploaded_by FK }
-  FEEDBACK_SUBMISSIONS { uuid id PK; varchar subject_type; uuid subject_id; varchar type; text message; text contact; varchar status; uuid handled_by FK; timestamptz retention_until }
-  USERS { uuid id PK; varchar email UK; varchar display_name; text password_hash; varchar status }
-  ROLES { uuid id PK; varchar key UK; varchar name }
-  PERMISSIONS { uuid id PK; varchar key UK; text description }
-  USER_ROLES { uuid user_id PK,FK; uuid role_id PK,FK; uuid assigned_by FK }
-  ROLE_PERMISSIONS { uuid role_id PK,FK; uuid permission_id PK,FK }
-  AUDIT_LOGS { uuid id PK; uuid actor_user_id FK; varchar action; varchar entity_type; uuid entity_id; jsonb before_summary; jsonb after_summary; timestamptz created_at }
+  REGIONS {
+    uuid id PK
+    uuid parent_id FK
+    varchar slug UK
+    varchar name
+    char country_code
+    varchar status
+  }
+  CATEGORIES {
+    uuid id PK
+    uuid parent_id FK
+    varchar slug UK
+    varchar name
+    int sort_order
+    varchar status
+  }
+  PLACES {
+    uuid id PK
+    uuid region_id FK
+    uuid category_id FK
+    varchar slug UK
+    varchar name
+    text description
+    numeric latitude
+    numeric longitude
+    varchar status
+    uuid created_by FK
+    uuid updated_by FK
+    uuid published_by FK
+  }
+  ROUTES {
+    uuid id PK
+    uuid region_id FK
+    varchar slug UK
+    varchar title
+    text description
+    int distance_m
+    int estimated_duration_min
+    varchar status
+  }
+  ROUTE_POINTS {
+    uuid id PK
+    uuid route_id FK
+    uuid place_id FK
+    int order_index
+    varchar title
+    text description
+    numeric latitude
+    numeric longitude
+    uuid audio_asset_id FK
+  }
+  MEDIA_ASSETS {
+    uuid id PK
+    text object_key UK
+    varchar media_type
+    varchar mime_type
+    bigint size_bytes
+    text rights_holder
+    text permission_reference
+    uuid uploaded_by FK
+  }
+  FEEDBACK_SUBMISSIONS {
+    uuid id PK
+    varchar subject_type
+    uuid subject_id
+    varchar type
+    text message
+    text contact
+    varchar status
+    uuid handled_by FK
+    timestamptz retention_until
+  }
+  USERS {
+    uuid id PK
+    varchar email UK
+    varchar display_name
+    text password_hash
+    varchar status
+  }
+  ROLES {
+    uuid id PK
+    varchar key UK
+    varchar name
+  }
+  PERMISSIONS {
+    uuid id PK
+    varchar key UK
+    text description
+  }
+  USER_ROLES {
+    uuid user_id PK,FK
+    uuid role_id PK,FK
+    uuid assigned_by FK
+  }
+  ROLE_PERMISSIONS {
+    uuid role_id PK,FK
+    uuid permission_id PK,FK
+  }
+  AUDIT_LOGS {
+    uuid id PK
+    uuid actor_user_id FK
+    varchar action
+    varchar entity_type
+    uuid entity_id
+    jsonb before_summary
+    jsonb after_summary
+    timestamptz created_at
+  }
 ```
 
 ## Важные уточнения
