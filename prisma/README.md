@@ -37,5 +37,5 @@ APP_ENV=local npx tsx prisma/seed.ts
 1. Seed не загружает реальные файлы в S3; media rows — только тестовые метаданные.
 2. Полиморфная связь feedback.subject_type/subject_id проверяется CHECK-ограничением для общего обращения и сервисной логикой для place/route. PostgreSQL FK на оба типа объектов отсутствует.
 3. Частичный уникальный индекс place_media_one_cover_uq и expression index users_email_lower_uq поддерживаются SQL, но не выражены в Prisma schema. Не удалять их при последующей генерации миграций.
-4. Prisma schema прошла редактирование после выявленного CI failure; финальный повторный CI validate обязателен.
+4. CI должен запускать `prisma validate`, `prisma generate`, два последовательных seed-run и проверки SQL-native индексов/ограничений на чистой PostgreSQL 16. Результат фиксируется только по завершённому run.
 5. SQL baseline проверен на чистом PostgreSQL 16 в GitHub Actions; это не заменяет проверку rollback, staging upgrade и backup/restore.
