@@ -15,6 +15,13 @@
   --rt-text-muted: 210 12% 43%;
   --rt-border: 210 22% 86%;
   --rt-ring: 25 70% 46%;
+  --rt-success: 142 71% 29%;
+  --rt-success-soft: 138 76% 97%;
+  --rt-warning: 32 95% 35%;
+  --rt-warning-soft: 48 100% 96%;
+  --rt-danger: 0 72% 45%;
+  --rt-danger-soft: 0 86% 97%;
+  --rt-danger-foreground: 0 0% 100%;
   --rt-radius-sm: 0.375rem;
   --rt-radius-md: 0.75rem;
   --rt-radius-lg: 1rem;
