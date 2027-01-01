@@ -31,7 +31,7 @@ model Category {
   name        String        @db.VarChar(160)
   description String?
   sortOrder   Int           @default(0) @map("sort_order")
-  status      String @default("published") @db.VarChar(20)
+  status      String @default("published") @db.VarChar(20) @db.VarChar(20)
   createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime      @default(now()) @map("updated_at") @db.Timestamptz(6)
   parent      Category?     @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
@@ -140,7 +140,7 @@ model Place {
   lastVerifiedAt    DateTime?          @map("last_verified_at") @db.Timestamptz(6)
   seoTitle          String?            @map("seo_title") @db.VarChar(240)
   seoDescription    String?            @map("seo_description") @db.VarChar(500)
-  status            String      @default("draft") @db.VarChar(20)
+  status            String      @default("draft") @db.VarChar(20) @db.VarChar(20)
   createdBy         String?            @map("created_by") @db.Uuid
   updatedBy         String?            @map("updated_by") @db.Uuid
   publishedBy       String?            @map("published_by") @db.Uuid
@@ -228,7 +228,7 @@ model FeedbackSubmission {
   type           String @db.VarChar(30)
   message        String              @db.VarChar(2000)
   contact        String?             @db.VarChar(254)
-  status         String      @default("new") @db.VarChar(20)
+  status         String      @default("new") @db.VarChar(20) @db.VarChar(20)
   moderationNote String?             @map("moderation_note")
   handledBy      String?             @map("handled_by") @db.Uuid
   retentionUntil DateTime?           @map("retention_until") @db.Timestamptz(6)
