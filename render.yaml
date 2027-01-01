@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rusturisto-api-staging
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: implementation/handoff-prisma-backend
+    autoDeploy: false
+    buildCommand: npm ci --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
