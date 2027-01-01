@@ -4,7 +4,7 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE regions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  parent_id uuid REFERENCES regions(id) ON DELETE RESTRICT,
+  parent_id uuid REFERENCES regions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   slug varchar(160) NOT NULL UNIQUE,
   name varchar(240) NOT NULL,
   country_code char(2) NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE regions (
 );
 CREATE TABLE categories (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  parent_id uuid REFERENCES categories(id) ON DELETE RESTRICT,
+  parent_id uuid REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   slug varchar(160) NOT NULL UNIQUE,
   name varchar(160) NOT NULL,
   description text,
@@ -45,15 +45,15 @@ CREATE TABLE permissions (
   description text
 );
 CREATE TABLE user_roles (
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
-  assigned_by uuid REFERENCES users(id) ON DELETE SET NULL,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  assigned_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, role_id)
 );
 CREATE TABLE role_permissions (
-  role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
-  permission_id uuid NOT NULL REFERENCES permissions(id) ON DELETE CASCADE,
+  role_id uuid NOT NULL REFERENCES roles(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  permission_id uuid NOT NULL REFERENCES permissions(id) ON DELETE CASCADE ON UPDATE CASCADE,
   PRIMARY KEY (role_id, permission_id)
 );
 CREATE TABLE media_assets (
@@ -70,13 +70,13 @@ CREATE TABLE media_assets (
   license_type varchar(80),
   permission_reference text,
   status varchar(20) NOT NULL DEFAULT 'processing' CHECK (status IN ('processing','ready','failed','archived')),
-  uploaded_by uuid REFERENCES users(id) ON DELETE SET NULL,
+  uploaded_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE places (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  region_id uuid NOT NULL REFERENCES regions(id) ON DELETE RESTRICT,
-  category_id uuid NOT NULL REFERENCES categories(id) ON DELETE RESTRICT,
+  region_id uuid NOT NULL REFERENCES regions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  category_id uuid NOT NULL REFERENCES categories(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   slug varchar(160) NOT NULL UNIQUE,
   name varchar(240) NOT NULL,
   short_description varchar(500) NOT NULL DEFAULT '',
@@ -92,9 +92,9 @@ CREATE TABLE places (
   seo_title varchar(240),
   seo_description varchar(500),
   status varchar(20) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','published','archived')),
-  created_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  updated_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  published_by uuid REFERENCES users(id) ON DELETE SET NULL,
+  created_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  updated_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  published_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   published_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
@@ -103,8 +103,8 @@ CREATE TABLE places (
   CHECK (longitude IS NULL OR longitude BETWEEN -180 AND 180)
 );
 CREATE TABLE place_media (
-  place_id uuid NOT NULL REFERENCES places(id) ON DELETE CASCADE,
-  media_asset_id uuid NOT NULL REFERENCES media_assets(id) ON DELETE RESTRICT,
+  place_id uuid NOT NULL REFERENCES places(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  media_asset_id uuid NOT NULL REFERENCES media_assets(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   sort_order integer NOT NULL DEFAULT 0,
   is_cover boolean NOT NULL DEFAULT false,
   PRIMARY KEY (place_id, media_asset_id)
@@ -112,7 +112,7 @@ CREATE TABLE place_media (
 CREATE UNIQUE INDEX place_media_one_cover_uq ON place_media(place_id) WHERE is_cover;
 CREATE TABLE routes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  region_id uuid NOT NULL REFERENCES regions(id) ON DELETE RESTRICT,
+  region_id uuid NOT NULL REFERENCES regions(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   slug varchar(160) NOT NULL UNIQUE,
   title varchar(240) NOT NULL,
   summary varchar(500) NOT NULL DEFAULT '',
@@ -126,24 +126,24 @@ CREATE TABLE routes (
   seo_title varchar(240),
   seo_description varchar(500),
   status varchar(20) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','published','archived')),
-  created_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  updated_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  published_by uuid REFERENCES users(id) ON DELETE SET NULL,
+  created_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  updated_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
+  published_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   published_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE route_points (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  route_id uuid NOT NULL REFERENCES routes(id) ON DELETE CASCADE,
-  place_id uuid REFERENCES places(id) ON DELETE SET NULL,
+  route_id uuid NOT NULL REFERENCES routes(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  place_id uuid REFERENCES places(id) ON DELETE SET NULL ON UPDATE CASCADE,
   order_index integer NOT NULL CHECK (order_index > 0),
   title varchar(240) NOT NULL,
   description text NOT NULL,
   latitude numeric(9,6),
   longitude numeric(9,6),
   estimated_stop_min integer CHECK (estimated_stop_min IS NULL OR estimated_stop_min >= 0),
-  audio_asset_id uuid REFERENCES media_assets(id) ON DELETE RESTRICT,
+  audio_asset_id uuid REFERENCES media_assets(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   transcript text,
   status varchar(20) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','archived')),
   CHECK ((latitude IS NULL) = (longitude IS NULL)),
@@ -160,7 +160,7 @@ CREATE TABLE feedback_submissions (
   contact varchar(254),
   status varchar(20) NOT NULL DEFAULT 'new' CHECK (status IN ('new','in_review','resolved','rejected')),
   moderation_note text,
-  handled_by uuid REFERENCES users(id) ON DELETE SET NULL,
+  handled_by uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   retention_until timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
@@ -168,7 +168,7 @@ CREATE TABLE feedback_submissions (
 );
 CREATE TABLE audit_logs (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  actor_user_id uuid REFERENCES users(id) ON DELETE SET NULL,
+  actor_user_id uuid REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
   action varchar(120) NOT NULL,
   entity_type varchar(80) NOT NULL,
   entity_id uuid,
