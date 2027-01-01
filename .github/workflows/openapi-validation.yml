@@ -1,5 +1,5 @@
 name: OpenAPI and database contract validation
-# Re-run after Prisma schema validation fix.
+# Validate OpenAPI, Prisma-managed schema parity, seed idempotency and SQL-native invariants.
 on:
   pull_request:
     paths:
@@ -15,6 +15,7 @@ on:
       - '.github/workflows/openapi-validation.yml'
       - 'prisma/**'
       - 'database/migrations/**'
+      - 'database/tests/**'
 jobs:
   validate:
     runs-on: ubuntu-latest
