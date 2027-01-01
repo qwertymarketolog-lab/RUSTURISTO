@@ -102,3 +102,11 @@ test("configuration rejects unsupported database protocols and invalid SSL/pool 
   assert.throws(() => loadConfig({ DATABASE_URL: "postgres://localhost/test", DATABASE_SSL: "yes" }), /DATABASE_SSL must be true or false/);
   assert.throws(() => loadConfig({ DATABASE_URL: "postgres://localhost/test", DATABASE_POOL_MAX: "0" }), /DATABASE_POOL_MAX must be an integer/);
 });
+
+test("production configuration refuses plaintext PostgreSQL connections", () => {
+  assert.throws(() => loadConfig({
+    APP_ENV: "production",
+    DATABASE_URL: "postgresql://app@db.example.net:5432/rusturisto",
+    DATABASE_SSL: "false"
+  }), /DATABASE_SSL=true is required when APP_ENV=production/);
+});
