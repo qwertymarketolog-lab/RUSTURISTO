@@ -1,0 +1,1198 @@
+openapi: 3.1.0
+info:
+  title: RUSTURISTO API
+  version: 1.0.0
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+  description: >-
+    Машиночитаемый контракт MVP. Проектный draft, не свидетельство работающего backend.
+    Перед реализацией подтвердить ADR по стеку, CMS, аутентификации и инфраструктуре.
+servers:
+  - url: https://api.example.invalid/api/v1
+    description: Placeholder; заменить адресом staging/production
+tags:
+  - name: Public
+    description: Публичные read-only endpoints и отправка обратной связи.
+  - name: Admin
+    description: Защищённые операции CMS, доступные по серверным permissions.
+paths:
+  /regions:
+    get:
+      tags: [Public]
+      operationId: listRegions
+      security: []
+      summary: Получить опубликованные регионы
+      responses:
+        '200':
+          description: Список регионов
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {type: array, items: {$ref: '#/components/schemas/Region'}}
+        '400': {$ref: '#/components/responses/Error'}
+  /categories:
+    get:
+      tags: [Public]
+      operationId: listCategories
+      security: []
+      summary: Получить опубликованные категории
+      responses:
+        '200':
+          description: Список категорий
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {type: array, items: {$ref: '#/components/schemas/Category'}}
+        '400': {$ref: '#/components/responses/Error'}
+  /places:
+    get:
+      tags: [Public]
+      operationId: listPlaces
+      security: []
+      summary: Найти и отфильтровать опубликованные объекты
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: region, in: query, schema: {type: string, maxLength: 120}}
+        - {name: category, in: query, schema: {type: string, maxLength: 120}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+        - {name: sort, in: query, schema: {type: string, enum: [relevance, name_asc], default: relevance}}
+      responses:
+        '200':
+          description: Страница опубликованных объектов
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlacePage'}
+        '400': {$ref: '#/components/responses/Error'}
+  /places/{slug}:
+    get:
+      tags: [Public]
+      operationId: getPlace
+      security: []
+      summary: Получить опубликованный объект по slug
+      parameters:
+        - {$ref: '#/components/parameters/Slug'}
+      responses:
+        '200':
+          description: Объект
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/Place'}
+        '404': {$ref: '#/components/responses/Error'}
+  /routes:
+    get:
+      tags: [Public]
+      operationId: listRoutes
+      security: []
+      summary: Найти опубликованные маршруты
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: region, in: query, schema: {type: string, maxLength: 120}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Страница маршрутов
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RoutePage'}
+        '400': {$ref: '#/components/responses/Error'}
+  /routes/{slug}:
+    get:
+      tags: [Public]
+      operationId: getRoute
+      security: []
+      summary: Получить опубликованный маршрут по slug
+      parameters:
+        - {$ref: '#/components/parameters/Slug'}
+      responses:
+        '200':
+          description: Маршрут
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: {$ref: '#/components/schemas/Route'}
+        '404': {$ref: '#/components/responses/Error'}
+  /feedback:
+    post:
+      tags: [Public]
+      operationId: createFeedback
+      security: []
+      summary: Отправить обращение или сообщение об ошибке
+      description: Rate limited; message is plain text; contact is optional.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackCreate'}
+      responses:
+        '201':
+          description: Принято
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    required: [id, status]
+                    properties:
+                      id: {type: string, format: uuid}
+                      status: {type: string, const: received}
+        '400': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /admin/places:
+    get:
+      tags: [Admin]
+      operationId: adminListPlaces
+      summary: Получить список объектов CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: status, in: query, schema: {type: string, enum: [draft, review, published, archived]}}
+        - {name: regionId, in: query, schema: {type: string, format: uuid}}
+        - {name: categoryId, in: query, schema: {type: string, format: uuid}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: CMS objects list
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlacePageResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreatePlace
+      summary: Создать объект в CMS
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlaceCreate'}
+      responses:
+        '201':
+          description: Draft created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdatePlace
+      summary: Обновить объект в CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlacePatch'}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/publish:
+    post:
+      tags: [Admin]
+      operationId: publishPlace
+      summary: Опубликовать объект после проверки
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Published after server-side validation
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/submit-review:
+    post:
+      tags: [Admin]
+      operationId: submitPlaceForReview
+      summary: Передать объект на редакционную проверку
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Place moved to review
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/archive:
+    post:
+      tags: [Admin]
+      operationId: archivePlace
+      summary: Архивировать объект
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Place archived
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminPlaceResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/places/{id}/media:
+    put:
+      tags: [Admin]
+      operationId: setPlaceMedia
+      summary: Заменить набор медиафайлов объекта и порядок отображения
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlaceMediaSet'}
+      responses:
+        '200':
+          description: Media association replaced atomically
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlaceMediaResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/routes:
+    get:
+      tags: [Admin]
+      operationId: adminListRoutes
+      summary: Получить список маршрутов CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: status, in: query, schema: {type: string, enum: [draft, review, published, archived]}}
+        - {name: regionId, in: query, schema: {type: string, format: uuid}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: CMS routes list
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRoutePageResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreateRoute
+      summary: Создать маршрут в CMS
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouteCreate'}
+      responses:
+        '201':
+          description: Draft route created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/points/order:
+    put:
+      tags: [Admin]
+      operationId: reorderRoutePoints
+      summary: Изменить порядок точек маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pointIds]
+              properties:
+                pointIds: {type: array, minItems: 1, uniqueItems: true, items: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Atomically reordered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRoutePointsResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/feedback:
+    get:
+      tags: [Admin]
+      operationId: adminListFeedback
+      summary: Получить очередь модерации обращений
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: status, in: query, schema: {type: string, enum: [new, in_review, resolved, rejected]}}
+        - {name: type, in: query, schema: {type: string, enum: [factual_error, correction, contact, other]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Moderation queue
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminFeedbackPageResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdateRoute
+      summary: Обновить маршрут в CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoutePatch'}
+      responses:
+        '200':
+          description: Updated route
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/publish:
+    post:
+      tags: [Admin]
+      operationId: publishRoute
+      summary: Опубликовать маршрут после проверки
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Published after server-side validation
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/submit-review:
+    post:
+      tags: [Admin]
+      operationId: submitRouteForReview
+      summary: Передать маршрут на редакционную проверку
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Route moved to review
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/archive:
+    post:
+      tags: [Admin]
+      operationId: archiveRoute
+      summary: Архивировать маршрут
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Route archived
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRouteResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/points:
+    get:
+      tags: [Admin]
+      operationId: adminListRoutePoints
+      summary: Получить точки маршрута в CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Route points in orderIndex order
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRoutePointsResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreateRoutePoint
+      summary: Добавить точку маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoutePointCreate'}
+      responses:
+        '201':
+          description: Route point created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRoutePointResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/points/{pointId}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdateRoutePoint
+      summary: Обновить точку маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+        - {name: pointId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoutePointPatch'}
+      responses:
+        '200':
+          description: Route point updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminRoutePointResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+    delete:
+      tags: [Admin]
+      operationId: adminDeleteRoutePoint
+      summary: Удалить точку маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+        - {name: pointId, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '204': {description: Route point deleted}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/media:
+    get:
+      tags: [Admin]
+      operationId: adminListMedia
+      summary: Получить библиотеку медиа
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: status, in: query, schema: {type: string, enum: [processing, ready, failed, archived]}}
+        - {name: mediaType, in: query, schema: {type: string, enum: [image, audio]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Media asset list
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminMediaPageResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreateMediaUpload
+      summary: Создать контролируемую загрузку медиа
+      description: Возвращает upload URL и media asset id; сервер проверяет MIME, размер и права после загрузки.
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MediaUploadCreate'}
+      responses:
+        '201':
+          description: Upload session created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MediaUploadResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+  /admin/media/{id}/complete:
+    post:
+      tags: [Admin]
+      operationId: completeMediaUpload
+      summary: Подтвердить завершение загрузки медиа
+      description: Сервер повторно проверяет наличие объекта, фактический размер и MIME в object storage перед переводом asset в ready.
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Media asset validated and ready
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminMediaResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /admin/media/{id}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdateMediaMetadata
+      summary: Обновить метаданные и атрибуцию медиа
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MediaMetadataPatch'}
+      responses:
+        '200':
+          description: Media metadata updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminMediaResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+    delete:
+      tags: [Admin]
+      operationId: adminDeleteMedia
+      summary: Удалить неиспользуемый медиафайл
+      description: Запрещено удалять медиа, связанное с опубликованным контентом.
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '204': {description: Media deleted}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/feedback/{id}:
+    patch:
+      tags: [Admin]
+      operationId: moderateFeedback
+      summary: Изменить статус обращения и добавить заметку модератора
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackModeration'}
+      responses:
+        '200':
+          description: Feedback moderation updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminFeedbackResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/roles:
+    get:
+      tags: [Admin]
+      operationId: adminListRoles
+      summary: Получить роли и permissions
+      security: [{SessionCookie: []}]
+      responses:
+        '200':
+          description: Role and permission matrix
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RoleMatrixResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/users:
+    get:
+      tags: [Admin]
+      operationId: adminListUsers
+      summary: Получить пользователей для управления доступом
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: status, in: query, schema: {type: string, enum: [active, disabled, locked]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Users page; password hashes and session data are never returned
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminUserPageResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/users/{id}/roles:
+    put:
+      tags: [Admin]
+      operationId: adminSetUserRoles
+      summary: Назначить роли пользователю
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [roleIds]
+              properties:
+                roleIds: {type: array, uniqueItems: true, items: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: User roles replaced
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserRolesResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/audit:
+    get:
+      tags: [Admin]
+      operationId: adminListAudit
+      summary: Получить журнал аудита
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: entityType, in: query, schema: {type: string, maxLength: 80}}
+        - {name: entityId, in: query, schema: {type: string, format: uuid}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Audit entries; secrets and personal contact values are excluded
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AuditPageResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: rusturisto_session
+      description: Placeholder; confirm secure HttpOnly SameSite cookie and CSRF strategy in ADR.
+  parameters:
+    Slug: {name: slug, in: path, required: true, schema: {type: string, minLength: 1, maxLength: 160}}
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+  responses:
+    Error:
+      description: Error without stack trace or secrets
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorResponse'}
+  schemas:
+    Region: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}}}
+    Category: {type: object, required: [slug, name], properties: {slug: {type: string}, name: {type: string}}}
+    Coordinates:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: {type: number, minimum: -90, maximum: 90}
+        longitude: {type: number, minimum: -180, maximum: 180}
+    Media:
+      type: object
+      required: [url, mediaType]
+      properties:
+        url: {type: string, format: uri}
+        mediaType: {type: string, enum: [image, audio]}
+        altText: {type: [string, 'null']}
+        caption: {type: [string, 'null']}
+    PlaceSummary:
+      type: object
+      required: [id, slug, name, shortDescription]
+      properties:
+        id: {type: string, format: uuid}
+        slug: {type: string}
+        name: {type: string}
+        shortDescription: {type: string}
+        coverImage: {oneOf: [{$ref: '#/components/schemas/Media'}, {type: 'null'}]}
+        region: {$ref: '#/components/schemas/Region'}
+        category: {$ref: '#/components/schemas/Category'}
+    Place:
+      allOf:
+        - {$ref: '#/components/schemas/PlaceSummary'}
+        - type: object
+          required: [description]
+          properties:
+            description: {type: string}
+            address: {type: [string, 'null']}
+            coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+            websiteUrl: {type: [string, 'null'], format: uri}
+            media: {type: array, items: {$ref: '#/components/schemas/Media'}}
+    RouteSummary:
+      type: object
+      required: [id, slug, title, summary]
+      properties:
+        id: {type: string, format: uuid}
+        slug: {type: string}
+        title: {type: string}
+        distanceM: {type: [integer, 'null'], minimum: 0}
+        estimatedDurationMin: {type: [integer, 'null'], minimum: 0}
+    RoutePoint:
+      type: object
+      required: [id, orderIndex, title, description]
+      properties:
+        id: {type: string, format: uuid}
+        orderIndex: {type: integer, minimum: 1}
+        title: {type: string}
+        description: {type: string}
+        place: {oneOf: [{$ref: '#/components/schemas/PlaceSummary'}, {type: 'null'}]}
+        coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+        estimatedStopMin: {type: [integer, 'null'], minimum: 0}
+        transcript: {type: [string, 'null']}
+        audioUrl: {type: [string, 'null'], format: uri}
+    Route:
+      allOf:
+        - {$ref: '#/components/schemas/RouteSummary'}
+        - type: object
+          required: [description, points]
+          properties:
+            description: {type: string}
+            region: {$ref: '#/components/schemas/Region'}
+            difficulty: {type: [string, 'null']}
+            safetyNotes: {type: [string, 'null']}
+            points: {type: array, items: {$ref: '#/components/schemas/RoutePoint'}}
+    PageMeta:
+      type: object
+      required: [page, pageSize, total, totalPages]
+      properties:
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+        totalPages: {type: integer, minimum: 0}
+    PlacePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/PlaceSummary'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    RoutePage:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/RouteSummary'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    FeedbackCreate:
+      type: object
+      additionalProperties: false
+      required: [subjectType, type, message]
+      properties:
+        subjectType: {type: string, enum: [place, route, general]}
+        subjectSlug: {type: [string, 'null'], maxLength: 160}
+        type: {type: string, enum: [factual_error, correction, contact, other]}
+        message: {type: string, minLength: 10, maxLength: 2000}
+        contact: {type: [string, 'null'], maxLength: 254}
+    RoutePointWrite:
+      type: object
+      additionalProperties: false
+      required: [title, description]
+      properties:
+        placeId: {type: [string, 'null'], format: uuid}
+        orderIndex: {type: integer, minimum: 1}
+        title: {type: string, minLength: 1, maxLength: 240}
+        description: {type: string}
+        coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+        estimatedStopMin: {type: [integer, 'null'], minimum: 0}
+        audioAssetId: {type: [string, 'null'], format: uuid}
+        transcript: {type: [string, 'null']}
+    MediaUploadCreate:
+      type: object
+      additionalProperties: false
+      required: [filename, mimeType, sizeBytes, mediaType, rightsHolder, licenseType]
+      properties:
+        filename: {type: string, minLength: 1, maxLength: 255}
+        mimeType: {type: string, enum: [image/jpeg, image/png, image/webp, audio/mpeg, audio/mp4, audio/ogg]}
+        sizeBytes: {type: integer, minimum: 1}
+        mediaType: {type: string, enum: [image, audio]}
+        altText: {type: [string, 'null'], maxLength: 500}
+        caption: {type: [string, 'null'], maxLength: 1000}
+        rightsHolder: {type: string, minLength: 1, maxLength: 240}
+        licenseType: {type: string, minLength: 1, maxLength: 80}
+        permissionReference: {type: [string, 'null'], maxLength: 500}
+    FeedbackModeration:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: {type: string, enum: [in_review, resolved, rejected]}
+        moderationNote: {type: [string, 'null'], maxLength: 2000}
+    PlaceWrite:
+      type: object
+      additionalProperties: false
+      properties:
+        slug: {type: string, minLength: 1, maxLength: 160}
+        regionId: {type: string, format: uuid}
+        categoryId: {type: string, format: uuid}
+        name: {type: string, minLength: 1, maxLength: 240}
+        shortDescription: {type: string, maxLength: 500}
+        description: {type: string}
+        address: {type: [string, 'null']}
+        coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+        websiteUrl: {type: [string, 'null'], format: uri}
+        sourceUrl: {type: [string, 'null'], format: uri}
+    RouteWrite:
+      type: object
+      additionalProperties: false
+      properties:
+        slug: {type: string, minLength: 1, maxLength: 160}
+        regionId: {type: string, format: uuid}
+        title: {type: string, minLength: 1, maxLength: 240}
+        description: {type: string}
+        distanceM: {type: [integer, 'null'], minimum: 0}
+        estimatedDurationMin: {type: [integer, 'null'], minimum: 0}
+
+    AdminPlace:
+      allOf:
+        - {$ref: '#/components/schemas/Place'}
+        - type: object
+          required: [status, verificationStatus, createdAt, updatedAt]
+          properties:
+            status: {type: string, enum: [draft, review, published, archived]}
+            verificationStatus: {type: string, enum: [unverified, checked, needs_review]}
+            sourceUrl: {type: [string, 'null'], format: uri}
+            sourceNotes: {type: [string, 'null']}
+            seoTitle: {type: [string, 'null']}
+            seoDescription: {type: [string, 'null']}
+            publishedAt: {type: [string, 'null'], format: date-time}
+            createdAt: {type: string, format: date-time}
+            updatedAt: {type: string, format: date-time}
+    AdminRoute:
+      allOf:
+        - {$ref: '#/components/schemas/Route'}
+        - type: object
+          required: [status, createdAt, updatedAt]
+          properties:
+            status: {type: string, enum: [draft, review, published, archived]}
+            seasonNotes: {type: [string, 'null']}
+            lastVerifiedAt: {type: [string, 'null'], format: date-time}
+            publishedAt: {type: [string, 'null'], format: date-time}
+            createdAt: {type: string, format: date-time}
+            updatedAt: {type: string, format: date-time}
+    AdminRoutePoint:
+      allOf:
+        - {$ref: '#/components/schemas/RoutePoint'}
+        - type: object
+          required: [status]
+          properties:
+            status: {type: string, enum: [draft, published, archived]}
+            audioAssetId: {type: [string, 'null'], format: uuid}
+    AdminFeedback:
+      type: object
+      required: [id, subjectType, type, message, status, createdAt, updatedAt]
+      properties:
+        id: {type: string, format: uuid}
+        subjectType: {type: string, enum: [place, route, general]}
+        subjectId: {type: [string, 'null'], format: uuid}
+        type: {type: string, enum: [factual_error, correction, contact, other]}
+        message: {type: string, minLength: 10, maxLength: 2000}
+        contact: {type: [string, 'null'], maxLength: 254}
+        status: {type: string, enum: [new, in_review, resolved, rejected]}
+        moderationNote: {type: [string, 'null']}
+        handledBy: {type: [string, 'null'], format: uuid}
+        retentionUntil: {type: [string, 'null'], format: date-time}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+    AdminMedia:
+      type: object
+      required: [id, objectKey, mediaType, mimeType, sizeBytes, status, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        objectKey: {type: string}
+        mediaType: {type: string, enum: [image, audio]}
+        mimeType: {type: string}
+        sizeBytes: {type: integer, minimum: 1}
+        durationSeconds: {type: [integer, 'null'], minimum: 0}
+        originalFilename: {type: [string, 'null']}
+        altText: {type: [string, 'null']}
+        caption: {type: [string, 'null']}
+        rightsHolder: {type: [string, 'null']}
+        licenseType: {type: [string, 'null']}
+        permissionReference: {type: [string, 'null']}
+        status: {type: string, enum: [processing, ready, failed, archived]}
+        createdAt: {type: string, format: date-time}
+    AdminRole:
+      type: object
+      required: [id, key, name, permissions]
+      properties:
+        id: {type: string, format: uuid}
+        key: {type: string}
+        name: {type: string}
+        permissions: {type: array, items: {$ref: '#/components/schemas/Permission'}}
+    Permission:
+      type: object
+      required: [id, key]
+      properties:
+        id: {type: string, format: uuid}
+        key: {type: string}
+        description: {type: [string, 'null']}
+    AuditEntry:
+      type: object
+      required: [id, action, entityType, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        actorUserId: {type: [string, 'null'], format: uuid}
+        action: {type: string}
+        entityType: {type: string}
+        entityId: {type: [string, 'null'], format: uuid}
+        beforeSummary: {type: [object, 'null']}
+        afterSummary: {type: [object, 'null']}
+        requestId: {type: [string, 'null']}
+        createdAt: {type: string, format: date-time}
+    AdminPlacePageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminPlace'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    AdminPlaceResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/AdminPlace'}
+    AdminRoutePageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminRoute'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    AdminRouteResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/AdminRoute'}
+    AdminRoutePointsResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminRoutePoint'}}
+    AdminRoutePointResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/AdminRoutePoint'}
+    AdminFeedbackPageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminFeedback'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    AdminFeedbackResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/AdminFeedback'}
+    AdminMediaPageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminMedia'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    MediaUploadResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [asset, upload]
+          properties:
+            asset: {$ref: '#/components/schemas/AdminMedia'}
+            upload:
+              type: object
+              required: [method, url, expiresAt]
+              properties:
+                method: {type: string, enum: [PUT]}
+                url: {type: string, format: uri}
+                expiresAt: {type: string, format: date-time}
+                requiredHeaders: {type: object, additionalProperties: {type: string}}
+    RoleMatrixResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [roles, permissions]
+          properties:
+            roles: {type: array, items: {$ref: '#/components/schemas/AdminRole'}}
+            permissions: {type: array, items: {$ref: '#/components/schemas/Permission'}}
+    UserRolesResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [userId, roleIds]
+          properties:
+            userId: {type: string, format: uuid}
+            roleIds: {type: array, uniqueItems: true, items: {type: string, format: uuid}}
+    AuditPageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AuditEntry'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    PlaceCreate:
+      allOf:
+        - {$ref: '#/components/schemas/PlaceWrite'}
+        - type: object
+          required: [slug, regionId, categoryId, name, description]
+    PlacePatch:
+      allOf:
+        - {$ref: '#/components/schemas/PlaceWrite'}
+    RouteCreate:
+      allOf:
+        - {$ref: '#/components/schemas/RouteWrite'}
+        - type: object
+          required: [slug, regionId, title, description]
+    RoutePatch:
+      allOf:
+        - {$ref: '#/components/schemas/RouteWrite'}
+    RoutePointCreate:
+      allOf:
+        - {$ref: '#/components/schemas/RoutePointWrite'}
+        - type: object
+          required: [orderIndex, title, description]
+    RoutePointPatch:
+      allOf:
+        - {$ref: '#/components/schemas/RoutePointWrite'}
+
+
+    AdminMediaResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/AdminMedia'}
+    PlaceMediaSet:
+      description: Exactly zero or one item may have isCover=true; mediaAssetId values must be unique. The server validates both rules before replacing associations atomically.
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required: [mediaAssetId, sortOrder, isCover]
+            properties:
+              mediaAssetId: {type: string, format: uuid}
+              sortOrder: {type: integer, minimum: 0}
+              isCover: {type: boolean}
+    PlaceMediaResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            required: [mediaAssetId, sortOrder, isCover]
+            properties:
+              mediaAssetId: {type: string, format: uuid}
+              sortOrder: {type: integer, minimum: 0}
+              isCover: {type: boolean}
+
+
+    AdminUser:
+      type: object
+      required: [id, email, displayName, status, roleIds, createdAt, updatedAt]
+      properties:
+        id: {type: string, format: uuid}
+        email: {type: string, format: email, maxLength: 254}
+        displayName: {type: string, maxLength: 160}
+        status: {type: string, enum: [active, disabled, locked]}
+        roleIds: {type: array, uniqueItems: true, items: {type: string, format: uuid}}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+    AdminUserPageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminUser'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    MediaMetadataPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        altText: {type: [string, 'null'], maxLength: 500}
+        caption: {type: [string, 'null'], maxLength: 1000}
+        rightsHolder: {type: [string, 'null'], maxLength: 240}
+        licenseType: {type: [string, 'null'], maxLength: 80}
+        permissionReference: {type: [string, 'null'], maxLength: 500}
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            fields: {type: object, additionalProperties: {type: string}}
+            requestId: {type: string}
