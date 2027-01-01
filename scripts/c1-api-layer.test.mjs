@@ -18,7 +18,7 @@ test("API client resolves relative endpoints under the configured base path", as
     },
   });
 
-  const result = await client.request<{ id: string }>("/places", {
+  const result = await client.request("/places", {
     method: "POST",
     body: { name: "Тест" },
   });
