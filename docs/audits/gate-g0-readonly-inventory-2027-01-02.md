@@ -21,7 +21,7 @@ The repository returned 34 branch refs in the inspected listing. No branches wer
 
 ### C1 findings
 
-The selected C1 ref contains a root `package.json` with Next.js 14.2.15, React 18 and scripts for `next build`, `next start`, and TypeScript checking. It contains no `package-lock.json` at the inspected SHA. The package manifest includes version ranges for several dependencies; a committed lockfile is required before a reproducible `npm ci` build can be claimed.
+The selected C1 ref contains a root `package.json` with Next.js 14.2.15, React 18 and scripts for `next build`, `next start`, and TypeScript checking. It contains no `package-lock.json` at the inspected SHA. The package manifest includes version ranges for several dependencies; a committed lockfile is required before a reproducible `npm ci` build can be claimed. GitHub Actions run #27 for this exact SHA completed successfully on 2026-12-11, but the workflow installs with `npm install` (not `npm ci`) and therefore does not close the lockfile/reproducibility requirement. The workflow does run typecheck, lint, build and responsive QA.
 
 The separate Render frontend currently points at `frontend/react-demo`, whose manifest is Vite 6 / React 19 and whose `frontend/package-lock.json` exists. Render's configured build is static (`npm ci && npm run build -- --base=/`, publish `dist`). This deployed preview is not the selected Next.js C1 and cannot be treated as proof that C1 is deployed or build-verified.
 
