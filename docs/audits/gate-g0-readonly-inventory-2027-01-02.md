@@ -86,18 +86,22 @@ The public schema has 30 indexes, including unique slug/key indexes, a case-inse
 - The observed staging data contains no media rows, so licensing/attribution completeness cannot be assessed from records; only schema capability can be assessed.
 - No ETL was run and no legacy source database was available in the inspected Render/Neon resources.
 
+## Owner confirmation: legacy source availability (2027-01-02)
+
+The project owner confirmed in the project conversation that there is no separate legacy database or SQL dump on Beget. This is recorded as an owner-provided statement, not as independently verified infrastructure evidence. The connected Render/Neon inventory also did not reveal a legacy source, but it cannot establish the absence of local files, other provider accounts, personal workstations, or unconnected storage. Therefore, no legacy source dataset is currently identified or available for ETL; source discovery remains open until the owner confirms whether any other export, archive, or backup exists.
+
 ## Findings / blockers
 
 1. **C1 lockfile blocker confirmed:** selected Next.js C1 SHA has no package-lock.json. The Vite preview's lockfile is not a substitute.
 2. **Frontend deployment mismatch confirmed:** Render preview serves the Vite `frontend/react-demo` branch, not selected Next.js C1.
 3. **Staging is not empty:** categories, roles, permissions, migration metadata and Neon Auth project configuration exist. Any future migration/ETL must preserve these rows and auth-owned schemas.
 4. **Schema extension remains necessary:** M:N region/category relationships and source/provenance attribution are not fully represented in the current public schema.
-5. **No legacy source inventory yet:** connected Render and Neon resources do not prove absence of local, Beget, external-provider or downloadable database dumps.
+5. **No legacy source dataset identified:** owner confirms there is no separate old database or SQL dump on Beget. No other legacy export/archive/backup has yet been identified; connected Render/Neon inspection is not exhaustive.
 6. **No ETL evidence:** no isolated source copy, mapping execution, reconciliation, or dry-run was performed.
 
 ## Recommended next actions (still read-only until separately approved)
 
-- Locate and inventory the legacy SQL source and all available dumps/backups; record origin, date, size and checksum.
+- Confirm whether any legacy export, archive, backup, or local source files exist outside Beget; if none exist, formally close legacy-source discovery as 'no source supplied/identified' rather than inventing a source dataset.
 - Compare the deployed staging schema with the exact `prisma/schema.prisma` and `prisma/migrations` at the backend SHA.
 - Build the selected Next.js C1 lockfile in an isolated checkout/CI branch and run install, typecheck and build; do not substitute the Vite lockfile.
 - Design additive Prisma model/migration changes for M:N category/region relations and media source attribution, with explicit compatibility mapping.
