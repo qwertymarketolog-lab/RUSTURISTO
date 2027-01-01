@@ -27,8 +27,9 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Commit generated lockfile
         run: |
-          if git diff --quiet -- package-lock.json; then
-            echo "package-lock.json is already current; nothing to commit."
+          test -f package-lock.json
+          if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
+            echo "package-lock.json is already tracked; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
