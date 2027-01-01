@@ -10,18 +10,23 @@
 | Каталог маршрутов | GET /routes | routes, regions, route_points | В API добавить theme filter, если тематические фильтры остаются в UX |
 | Страница маршрута | GET /routes/{slug} | routes, route_points, places, media_assets | Точки по order_index; карта не обязательна; аудио без autoplay; текстовый fallback |
 | Форма обращения | POST /feedback | feedback_submissions | Контакт необязателен; rate limit; retention и consent определить юридически |
-| CMS: объекты | GET/POST/PATCH /admin/places, publish | places, users, audit_logs | Контракт пока неполон: archive, review transition, media assignment |
-| CMS: маршруты | POST /admin/routes, reorder points | routes, route_points | Не хватает list/update/publish и CRUD points |
-| CMS: медиа | Требуется добавить endpoints | media_assets | Upload lifecycle, rights, delete guard, metadata |
-| CMS: модерация | GET /admin/feedback | feedback_submissions, users | Не хватает resolve/reject/update endpoint |
-| CMS: роли и аудит | Требуется добавить endpoints | users, roles, permissions, user_roles, role_permissions, audit_logs | Не хватает admin API контрактов |
+| CMS: объекты | GET/POST/PATCH /admin/places, submit-review, publish, archive, media association | places, place_media, media_assets, users, audit_logs | Server-side validation, RBAC, atomic media association; one cover maximum |
+| CMS: маршруты | GET/POST/PATCH /admin/routes, submit-review, publish, archive, CRUD points, reorder | routes, route_points | Order is unique and positive; reordering is atomic; point media via audioAssetId |
+| CMS: медиа | GET/POST /admin/media, complete upload, DELETE /admin/media/{id} | media_assets | Signed upload lifecycle, post-upload MIME/size verification, rights metadata, delete guard |
+| CMS: модерация | GET/PATCH /admin/feedback | feedback_submissions, users | Status transitions and moderation note; filtered paginated queue |
+| CMS: роли и аудит | GET /admin/roles, PUT /admin/users/{id}/roles, GET /admin/audit | users, roles, permissions, user_roles, role_permissions, audit_logs | Server-side permission checks; audit payload excludes secrets/contact data |
 
 ## Несоответствия, которые необходимо закрыть до реализации
 1. Добавить в OpenAPI фильтр маршрутов `theme` либо убрать тематический фильтр из UX.
-2. Определить единый error envelope и requestId для всех endpoints.
-3. Расширить OpenAPI на CMS CRUD, workflow, media, feedback moderation, roles и audit.
-4. Согласовать схему Place: одна категория в MVP; если UX требует несколько — добавить join table до первой миграции.
-5. Определить модель audio track locale/version до наполнения аудиоконтентом.
-6. Согласовать поля источников/проверки/SEO из требований с Prisma schema и публичным serializer.
-7. Подготовить mobile и CMS макеты; desktop-only дизайн не является достаточным UI handoff.
+2. Проверить единообразие error envelope/requestId на уровне будущих implementation contract tests.
+3. Согласовать схему Place: одна категория в MVP; если UX требует несколько — добавить join table до первой миграции.
+4. Определить модель audio track locale/version до наполнения аудиоконтентом.
+5. Сверить поля источников/проверки/SEO из требований с публичным serializer на этапе реализации.
+6. Подготовить mobile и CMS макеты; desktop-only дизайн не является достаточным UI handoff.
+
+## Дополнение по CMS OpenAPI — 2027-01-02
+
+В `docs/handoff/openapi-v1.yaml` добавлены типизированные response schemas для списков и mutation endpoints CMS, create/patch request schemas, фильтры и pagination для CMS lists, workflow submit-review/publish/archive для объектов и маршрутов, атомарная замена media associations объекта и завершение upload lifecycle. Права на медиа задаются при создании upload session; backend обязан повторно проверить фактический объект в storage до status=ready.
+
+Это contract baseline, а не реализованный backend. Перед production нужны executable contract tests, проверка CSRF/RBAC и e2e acceptance scenarios.
 
