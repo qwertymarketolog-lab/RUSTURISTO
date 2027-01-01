@@ -26,6 +26,9 @@ on:
       - "Dockerfile"
       - "docker-compose.yml"
       - "render.yaml"
+      - "compose.beget.yaml"
+      - ".env.beget.example"
+      - "ops/beget/**"
       - ".github/workflows/handoff-prisma-ci.yml"
 
 permissions:
