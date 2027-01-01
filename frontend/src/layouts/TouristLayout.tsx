@@ -1,4 +1,4 @@
-import { CalendarDays, Heart, LayoutDashboard, LogOut, MessageSquare, Settings, UserRound } from 'lucide-react'
+import { CalendarDays, Heart, LayoutDashboard, LogOut, MessageSquare, Settings } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { Brand } from '../components/ui'
 const items=[[LayoutDashboard,'Обзор','/profile'],[CalendarDays,'Мои бронирования','/profile/bookings'],[Heart,'Избранное','/profile/favorites'],[MessageSquare,'Мои отзывы','/profile/reviews'],[Settings,'Настройки','/profile/settings']] as const
