@@ -70,6 +70,7 @@
 - [24 — Prisma и PostgreSQL: parity](24-prisma-sql-parity.md)
 - [25 — Готовность AT-01…AT-18 к исполнению](25-test-execution-readiness.md)
 - [26 — Консолидированный пакет передачи подрядчику](26-contractor-handoff-package.md)
+- [27 — ТЗ на независимый аудит и мастер-промпт](27-audit-terms-of-reference-and-master-prompt.md)
 - [Prisma и запуск seed](../../prisma/README.md)
 - [SQL migration 0001](../../database/migrations/0001_init.sql)
 - [Автоматическая проверка OpenAPI и Prisma](../../.github/workflows/openapi-validation.yml)
