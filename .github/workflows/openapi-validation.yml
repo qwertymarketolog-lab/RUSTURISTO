@@ -52,6 +52,11 @@ jobs:
         run: |
           npx prisma validate --schema prisma/schema.prisma
           npx prisma generate --schema prisma/schema.prisma
+      - name: Check Prisma-managed schema parity against PostgreSQL
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rusturisto
+        run: |
+          npx prisma migrate diff --from-schema-datamodel prisma/schema.prisma --to-schema-datasource prisma/schema.prisma --exit-code
       - name: Run seed twice and verify idempotency
         env:
           APP_ENV: test
