@@ -1,4 +1,5 @@
 name: OpenAPI and database contract validation
+# Re-run after Prisma schema validation fix.
 on:
   pull_request:
     paths:
