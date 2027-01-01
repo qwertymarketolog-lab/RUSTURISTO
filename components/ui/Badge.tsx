@@ -4,9 +4,9 @@ type Tone = "neutral" | "primary" | "success" | "warning" | "danger";
 const tones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-muted",
   primary: "bg-primary/10 text-primary",
-  success: "bg-emerald-50 text-emerald-700",
-  warning: "bg-amber-50 text-amber-800",
-  danger: "bg-red-50 text-red-700",
+  success: "bg-success-soft text-success",
+  warning: "bg-warning-soft text-warning",
+  danger: "bg-danger-soft text-danger",
 };
 
 export function Badge({ tone = "neutral", className = "", ...props }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone }) {
