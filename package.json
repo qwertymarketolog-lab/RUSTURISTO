@@ -10,7 +10,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
-    "check": "node --check src/config.js && node --check src/catalog.js && node --check src/app.js && node --check src/server.js && node --check src/db/pool.js && node --check src/db/migrate.js && node --check tests/api.test.js",
+    "check": "node --check src/config.js && node --check src/catalog.js && node --check src/app.js && node --check src/server.js && node --check src/db/pool.js && node --check prisma/seed.js && node --check tests/api.test.js",
     "db:migrate": "prisma migrate deploy",
     "prisma:validate": "prisma validate",
     "prisma:generate": "prisma generate",
