@@ -22,6 +22,7 @@ These instructions apply to GitHub Copilot suggestions, code generation, and cod
 - Do not reintroduce `usePathname()`-based zone selection or route-specific shell logic in the root layout.
 - Keep public, tourist, and partner concerns isolated. Do not assume authentication, authorization, partner capabilities, or backend endpoints that are not implemented and documented.
 - Keep UI components, domain/data-source adapters, and transport concerns in their respective layers. Do not put network or business logic directly into presentation components.
+- The architecture reference `docs/architecture/C1-UI-ARCHITECTURE.md` may exist only on a separate or not-yet-merged branch. Check that it exists in the current checkout before relying on it; do not assume an unmerged document is available or create a duplicate automatically.
 
 ## 3. Design system, themes, and accessibility
 
@@ -59,6 +60,7 @@ Before proposing a change, inspect the relevant files, existing tests, and curre
 4. `npm run build`
 5. `node scripts/c1-visual-qa.mjs` when UI, routes, layouts, or responsive behavior are affected
 
+- These are the exact commands currently defined by `package.json` and the C1 workflow; re-check the manifest/workflow if scripts change.
 - Use Node.js 22 for the established C1 CI workflow.
 - Report checks that were not run; never claim they passed without fresh results.
 - Open pull requests as Draft by default. Include scope, changed files/behavior, tests and results, and any known limitations.
