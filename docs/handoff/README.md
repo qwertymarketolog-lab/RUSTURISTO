@@ -66,5 +66,7 @@
 - [20 — Тестовые данные](20-test-fixtures.md)
 - [21 — Prisma schema](../../prisma/schema.prisma)
 - [22 — Seed script](../../prisma/seed.ts)
+- [23 — Отчёт готовности передачи](23-handoff-readiness-report.md)
+- [Prisma и запуск seed](../../prisma/README.md)
 - [SQL migration 0001](../../database/migrations/0001_init.sql)
 - [Автоматическая проверка OpenAPI и Prisma](../../.github/workflows/openapi-validation.yml)
