@@ -6,6 +6,7 @@ on:
       - work/fe-0-foundation
       - work/c1-improved-2026-12-12
       - work/c1-design-system
+      - work/c1-api-layer
   pull_request:
     branches:
       - work/fe-0-foundation
@@ -33,6 +34,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Typecheck
         run: npm run typecheck
+      - name: API transport and resource-state tests
+        run: npm run test:api
       - name: Lint
         run: npm run lint
       - name: Build
