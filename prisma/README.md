@@ -56,3 +56,7 @@ CI выполняет prisma migrate diff --from-schema-datamodel ... --to-schem
 ### Текущие границы подтверждения
 
 Успешный prisma validate и prisma generate доказывают валидность Prisma schema и генерацию клиента. Они сами по себе не доказывают полную эквивалентность SQL baseline. Для полного handoff нужны оба набора CI checks: Prisma-managed parity и SQL-native invariants.
+
+## Отрицательные тесты PostgreSQL constraints
+
+Файл database/tests/constraints.sql запускается CI после двойного seed на отдельной PostgreSQL 16 test database. Он проверяет, что БД отклоняет case-insensitive duplicate email, второй cover для одного place, media asset с нулевым размером, координаты за диапазоном, отрицательную длину маршрута, нулевой order_index точки и слишком короткое feedback message. Скрипт не оставляет тестовых записей: ожидаемые ошибки откатывают соответствующие statement subtransactions.
