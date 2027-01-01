@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "dataset_status": "DEMO_ONLY",
+  "disclaimer": "Публикации синтетические и не сообщают о реальных событиях. Источники и внешние ссылки намеренно отсутствуют.",
+  "items": [
+    {
+      "id": "demo_article_001",
+      "title": "Как устроен промышленный туризм Урала: демонстрационная подборка",
+      "summary": "Пример редакционной карточки, которая в будущем сможет вести к объектам промышленного наследия.",
+      "article_type": "GUIDE",
+      "region": "Свердловская область",
+      "published_at": null,
+      "event_start": null,
+      "event_end": null,
+      "source_name": "DEMO — источник не задан",
+      "source_url": null,
+      "related_place_ids": [
+        "demo_place_001",
+        "demo_place_002"
+      ],
+      "verification_status": "DEMO",
+      "editorial_status": "DEMO_ONLY",
+      "internal_path": "/demo/catalog/demo_place_001",
+      "is_demo": true
+    },
+    {
+      "id": "demo_article_002",
+      "title": "Идеи культурных выходных: пример тематической подборки",
+      "summary": "Демонстрация связи редакционного материала с экскурсиями и музеями каталога.",
+      "article_type": "SEASONAL_IDEA",
+      "region": "Свердловская область",
+      "published_at": null,
+      "event_start": null,
+      "event_end": null,
+      "source_name": "DEMO — источник не задан",
+      "source_url": null,
+      "related_place_ids": [
+        "demo_place_005",
+        "demo_place_007"
+      ],
+      "verification_status": "DEMO",
+      "editorial_status": "DEMO_ONLY",
+      "internal_path": "/demo/catalog/demo_place_005",
+      "is_demo": true
+    },
+    {
+      "id": "demo_article_003",
+      "title": "Природные маршруты: как будет выглядеть подборка",
+      "summary": "Макет публикации о природных направлениях. Не является рекомендацией к посещению конкретного места.",
+      "article_type": "GUIDE",
+      "region": "Свердловская область",
+      "published_at": null,
+      "event_start": null,
+      "event_end": null,
+      "source_name": "DEMO — источник не задан",
+      "source_url": null,
+      "related_place_ids": [
+        "demo_place_009",
+        "demo_place_011"
+      ],
+      "verification_status": "DEMO",
+      "editorial_status": "DEMO_ONLY",
+      "internal_path": "/demo/catalog/demo_place_009",
+      "is_demo": true
+    },
+    {
+      "id": "demo_article_004",
+      "title": "Календарь туристических событий — демонстрационный формат",
+      "summary": "Пример анонса будущей событийной ленты. Дата, организатор и место проведения не заданы.",
+      "article_type": "EVENT_ANNOUNCEMENT",
+      "region": "Свердловская область",
+      "published_at": null,
+      "event_start": null,
+      "event_end": null,
+      "source_name": "DEMO — источник не задан",
+      "source_url": null,
+      "related_place_ids": [],
+      "verification_status": "DEMO",
+      "editorial_status": "DEMO_ONLY",
+      "internal_path": "/demo/events/demo_article_004",
+      "is_demo": true
+    },
+    {
+      "id": "demo_article_005",
+      "title": "Где остановиться: структура подборки размещения",
+      "summary": "Демонстрация перехода из редакционного блока к карточкам размещения без цен и доступности.",
+      "article_type": "GUIDE",
+      "region": "Свердловская область",
+      "published_at": null,
+      "event_start": null,
+      "event_end": null,
+      "source_name": "DEMO — источник не задан",
+      "source_url": null,
+      "related_place_ids": [
+        "demo_place_013",
+        "demo_place_014"
+      ],
+      "verification_status": "DEMO",
+      "editorial_status": "DEMO_ONLY",
+      "internal_path": "/demo/catalog/demo_place_013",
+      "is_demo": true
+    },
+    {
+      "id": "demo_article_006",
+      "title": "Новые места на карте: пример карточки обновления",
+      "summary": "Макет новости о пополнении каталога. Не утверждает, что реальные объекты добавлены или проверены.",
+      "article_type": "NEWS",
+      "region": "Свердловская область",
+      "published_at": null,
+      "event_start": null,
+      "event_end": null,
+      "source_name": "DEMO — источник не задан",
+      "source_url": null,
+      "related_place_ids": [
+        "demo_place_003",
+        "demo_place_010"
+      ],
+      "verification_status": "DEMO",
+      "editorial_status": "DEMO_ONLY",
+      "internal_path": "/demo/catalog/demo_place_003",
+      "is_demo": true
+    }
+  ]
+}
