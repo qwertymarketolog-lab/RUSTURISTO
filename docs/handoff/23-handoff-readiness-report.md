@@ -126,3 +126,15 @@ GitHub Actions run [53185193960](https://github.com/qwertymarketolog-lab/RUSTURI
 - PR #10 остаётся Draft/open; не сливать его автоматически. Merge и production readiness требуют отдельного решения владельца.
 
 **Итог:** технический baseline OpenAPI + Prisma + SQL migration + seed для передачи в реализацию подтверждён CI. Полный production handoff пока не заявляется: этап 5 и часть этапа 6 требуют готового приложения, тестового окружения и продуктово-инфраструктурных решений.
+
+## Дополнение к CMS contract и AT readiness — 2027-01-02
+
+После подтверждённого baseline run 53187260933 расширен CMS OpenAPI contract:
+
+- GET /admin/users — безопасный пагинированный список без password hashes и session data;
+- PATCH /admin/media/{id} — редактирование alt text, caption и rights metadata;
+- дополнены CMS media/user schemas и API-data-UI matrix.
+
+Для проверки приёмки добавлен документ docs/handoff/25-test-execution-readiness.md: AT-01…AT-18 сопоставлены с целевыми API/browser/resilience tests и текущими блокерами. Он явно отделяет уже работающие OpenAPI/DB checks от ещё не исполняемых application-level tests.
+
+**Проверка последнего расширения OpenAPI:** run 53187442121 (commit fdaef55a3ab000e5b35e3a06d2240ff3facb169c) выполняется. До его завершения новые user/media metadata endpoints не считать подтверждёнными lint.
