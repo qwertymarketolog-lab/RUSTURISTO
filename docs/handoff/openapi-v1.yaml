@@ -590,6 +590,28 @@ paths:
         '409': {$ref: '#/components/responses/Error'}
         '422': {$ref: '#/components/responses/Error'}
   /admin/media/{id}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdateMediaMetadata
+      summary: Обновить метаданные и атрибуцию медиа
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MediaMetadataPatch'}
+      responses:
+        '200':
+          description: Media metadata updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminMediaResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
     delete:
       tags: [Admin]
       operationId: adminDeleteMedia
@@ -639,6 +661,25 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/RoleMatrixResponse'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/users:
+    get:
+      tags: [Admin]
+      operationId: adminListUsers
+      summary: Получить пользователей для управления доступом
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: status, in: query, schema: {type: string, enum: [active, disabled, locked]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Users page; password hashes and session data are never returned
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminUserPageResponse'}
         '401': {$ref: '#/components/responses/Error'}
         '403': {$ref: '#/components/responses/Error'}
   /admin/users/{id}/roles:
@@ -1113,6 +1154,35 @@ components:
               mediaAssetId: {type: string, format: uuid}
               sortOrder: {type: integer, minimum: 0}
               isCover: {type: boolean}
+
+
+    AdminUser:
+      type: object
+      required: [id, email, displayName, status, roleIds, createdAt, updatedAt]
+      properties:
+        id: {type: string, format: uuid}
+        email: {type: string, format: email, maxLength: 254}
+        displayName: {type: string, maxLength: 160}
+        status: {type: string, enum: [active, disabled, locked]}
+        roleIds: {type: array, uniqueItems: true, items: {type: string, format: uuid}}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+    AdminUserPageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AdminUser'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    MediaMetadataPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        altText: {type: [string, 'null'], maxLength: 500}
+        caption: {type: [string, 'null'], maxLength: 1000}
+        rightsHolder: {type: [string, 'null'], maxLength: 240}
+        licenseType: {type: [string, 'null'], maxLength: 80}
+        permissionReference: {type: [string, 'null'], maxLength: 500}
 
     ErrorResponse:
       type: object
