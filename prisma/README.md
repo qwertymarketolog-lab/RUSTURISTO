@@ -51,7 +51,7 @@ SQL-owned objects:
 - CHECK constraints на допустимые значения status/type, положительный размер media, неотрицательные duration/distance/stop duration, route_points.order_index > 0, парность и диапазоны координат;
 - feedback CHECK constraints на тип/длину сообщения и согласованность subject_type с subject_id.
 
-CI выполняет prisma migrate diff --from-schema-datamodel ... --to-schema-datasource ... --exit-code для проверки отсутствия drift в Prisma-managed subset. Это сравнение не заменяет проверки SQL-native objects: expression/partial indexes и CHECK constraints проверяются отдельными SQL assertions. Не генерировать production migration только из Prisma schema без ручного переноса этих объектов.
+CI выполняет prisma migrate diff --from-schema-datamodel ... --to-schema-datasource ... --script и завершает шаг ошибкой, если сгенерированный SQL diff не пустой. Это сравнение не заменяет проверки SQL-native objects: expression/partial indexes и CHECK constraints проверяются отдельными SQL assertions. Не генерировать production migration только из Prisma schema без ручного переноса этих объектов.
 
 ### Текущие границы подтверждения
 
