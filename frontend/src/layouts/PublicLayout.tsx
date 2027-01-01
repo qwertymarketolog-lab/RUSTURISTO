@@ -1,0 +1,9 @@
+import { Compass, Heart, Menu, UserRound, X } from 'lucide-react'
+import { useState } from 'react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Brand } from '../components/ui'
+export default function PublicLayout() {
+ const [open,setOpen]=useState(false)
+ const nav=[['Направления','/catalog'],['Маршруты','/catalog'],['О проекте','/about']]
+ return <div className="public-shell"><header className="public-header"><Brand/><nav className={open?'public-nav open':'public-nav'}>{nav.map(([label,path])=><NavLink key={label} to={path} onClick={()=>setOpen(false)}>{label}</NavLink>)}</nav><div className="header-actions"><Link className="icon-link" to="/profile"><Heart size={18}/><span>Избранное</span></Link><Link className="button button-primary header-login" to="/profile"><UserRound size={17}/> Кабинет</Link><button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Меню">{open?<X/>:<Menu/>}</button></div></header><Outlet/><footer className="public-footer"><div className="footer-main"><Brand/><p>Открываем Россию вместе. Находи впечатления, планируй поездки и знакомься с удивительными местами.</p></div><div><b>Путешествия</b><Link to="/catalog">Каталог туров</Link><Link to="/catalog">Направления</Link><Link to="/about">О проекте</Link></div><div><b>Партнёрам</b><Link to="/partner">Кабинет партнёра</Link><a href="mailto:partners@rusturisto.ru">Стать партнёром</a></div><div><b>Информация</b><a href="https://дом.рф/" target="_blank" rel="noreferrer">ДОМ.РФ — официальный сайт</a><a href="mailto:hello@rusturisto.ru">Связаться с нами</a></div><div className="footer-bottom">© 2027 РУСТУРИСТО · Демонстрационная версия. Данные и цены условные.</div></footer></div>
+}
