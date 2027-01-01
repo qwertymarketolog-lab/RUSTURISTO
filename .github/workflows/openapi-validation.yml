@@ -11,8 +11,10 @@ on:
     paths:
       - 'docs/handoff/openapi-v1.yaml'
       - '.github/workflows/openapi-validation.yml'
+      - 'prisma/**'
+      - 'database/migrations/**'
 jobs:
-  lint:
+  validate:
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -33,13 +35,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install pinned Prisma toolchain
+        run: |
+          npm init -y
+          npm install --save-exact prisma@6.19.0 @prisma/client@6.19.0 tsx@4.20.6
       - name: Validate OpenAPI 3.1
-        run: npx --yes @redocly/cli@latest lint docs/handoff/openapi-v1.yaml --extends=recommended
+        run: npx --yes @redocly/cli@1.34.5 lint docs/handoff/openapi-v1.yaml --extends=recommended
       - name: Apply initial PostgreSQL migration
         env:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -f database/migrations/0001_init.sql
-      - name: Validate Prisma schema
+      - name: Validate and generate Prisma Client
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rusturisto
-        run: npx --yes prisma@6.19.0 validate --schema prisma/schema.prisma
+        run: |
+          npx prisma validate --schema prisma/schema.prisma
+          npx prisma generate --schema prisma/schema.prisma
+      - name: Run seed twice and verify idempotency
+        env:
+          APP_ENV: test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rusturisto
+          PGPASSWORD: postgres
+        run: |
+          npx tsx prisma/seed.ts
+          npx tsx prisma/seed.ts
+          psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -c "DO \\$\\$ BEGIN IF (SELECT count(*) FROM places) <> 8 THEN RAISE EXCEPTION 'expected 8 seed places'; END IF; IF (SELECT count(*) FROM routes) <> 2 THEN RAISE EXCEPTION 'expected 2 seed routes'; END IF; IF (SELECT count(*) FROM feedback_submissions) <> 4 THEN RAISE EXCEPTION 'expected 4 seed feedback rows'; END IF; IF (SELECT count(*) FROM users WHERE status <> 'disabled') <> 0 THEN RAISE EXCEPTION 'seed users must remain disabled'; END IF; END \\$\\$;"
+      - name: Check critical database constraints
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rusturisto
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -c "INSERT INTO places (region_id,category_id,slug,name,description,latitude,longitude) SELECT id,(SELECT id FROM categories LIMIT 1),'invalid-coordinate-test','Invalid coordinates','test',91,0 FROM regions LIMIT 1;" && exit 1 || test $? -eq 1
+          psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -c "INSERT INTO place_media(place_id,media_asset_id,is_cover) SELECT id,(SELECT id FROM media_assets LIMIT 1),true FROM places LIMIT 1; INSERT INTO place_media(place_id,media_asset_id,is_cover) SELECT id,(SELECT id FROM media_assets OFFSET 1 LIMIT 1),true FROM places LIMIT 1;" && exit 1 || test $? -eq 1
