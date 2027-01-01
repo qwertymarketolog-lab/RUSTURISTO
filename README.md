@@ -8,6 +8,8 @@ Travel & Industrial Tourism Platform.
 
 **Консолидированный пакет подрядчику:** [docs/handoff/26-contractor-handoff-package.md](docs/handoff/26-contractor-handoff-package.md).
 
+**ТЗ на независимый аудит:** [docs/handoff/27-audit-terms-of-reference-and-master-prompt.md](docs/handoff/27-audit-terms-of-reference-and-master-prompt.md).
+
 В пакет входят:
 - паспорт проекта и границы MVP;
 - PRD / техническое задание;
