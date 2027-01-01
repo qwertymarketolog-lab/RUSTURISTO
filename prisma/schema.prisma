@@ -228,7 +228,7 @@ model FeedbackSubmission {
   type           String @db.VarChar(30)
   message        String              @db.VarChar(2000)
   contact        String?             @db.VarChar(254)
-  status         String      @default("new") @db.VarChar(20) @db.VarChar(20)
+  status         String      @default("new") @db.VarChar(20)
   moderationNote String?             @map("moderation_note")
   handledBy      String?             @map("handled_by") @db.Uuid
   retentionUntil DateTime?           @map("retention_until") @db.Timestamptz(6)
