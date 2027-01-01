@@ -26,6 +26,10 @@ function loadConfig(env = process.env) {
   }
 
   const databaseSsl = parseBoolean(env.DATABASE_SSL, "DATABASE_SSL");
+  const appEnv = env.APP_ENV || "development";
+  if (appEnv === "production" && !databaseSsl) {
+    throw new Error("DATABASE_SSL=true is required when APP_ENV=production");
+  }
   const databasePoolMax = Number(env.DATABASE_POOL_MAX || 10);
   if (!Number.isInteger(databasePoolMax) || databasePoolMax < 1 || databasePoolMax > 50) {
     throw new Error("DATABASE_POOL_MAX must be an integer between 1 and 50");
@@ -33,7 +37,7 @@ function loadConfig(env = process.env) {
 
   return Object.freeze({
     nodeEnv: env.NODE_ENV || "development",
-    appEnv: env.APP_ENV || "development",
+    appEnv,
     host: env.HOST || "0.0.0.0",
     port,
     databaseUrl: env.DATABASE_URL,
