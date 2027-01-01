@@ -210,6 +210,15 @@ paths:
         '409': {$ref: '#/components/responses/Error'}
         '422': {$ref: '#/components/responses/Error'}
   /admin/routes:
+    get:
+      tags: [Admin]
+      operationId: adminListRoutes
+      summary: Получить список маршрутов CMS
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: CMS routes list}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
     post:
       tags: [Admin]
       operationId: adminCreateRoute
@@ -254,31 +263,6 @@ paths:
       security: [{SessionCookie: []}]
       responses:
         '200': {description: Moderation queue}
-        '401': {$ref: '#/components/responses/Error'}
-        '403': {$ref: '#/components/responses/Error'}
-  /admin/routes:
-    get:
-      tags: [Admin]
-      operationId: adminListRoutes
-      summary: Получить список маршрутов CMS
-      security: [{SessionCookie: []}]
-      responses:
-        '200': {description: CMS routes list}
-        '401': {$ref: '#/components/responses/Error'}
-        '403': {$ref: '#/components/responses/Error'}
-    post:
-      tags: [Admin]
-      operationId: adminCreateRoute
-      summary: Создать маршрут в CMS
-      security: [{SessionCookie: []}]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: {$ref: '#/components/schemas/RouteWrite'}
-      responses:
-        '201': {description: Draft route created}
-        '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
         '403': {$ref: '#/components/responses/Error'}
   /admin/routes/{id}:
