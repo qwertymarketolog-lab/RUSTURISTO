@@ -1,0 +1,33 @@
+name: Staging database migration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      NODE_ENV: production
+      APP_ENV: staging
+      DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+      DATABASE_SSL: "true"
+      SEED_ALLOWED_DATABASE_HOSTS: ${{ secrets.STAGING_SEED_ALLOWED_HOSTS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: implementation/handoff-prisma-backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prisma:validate
+      - name: Apply approved Prisma migrations
+        run: npm run db:migrate
+      - name: Seed approved reference data twice
+        run: |
+          npm run db:seed
+          npm run db:seed
