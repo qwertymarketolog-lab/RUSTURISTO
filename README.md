@@ -1,22 +1,41 @@
-# RusTuristo
+# RUSTURISTO
 
-RusTuristo — туристическая цифровая платформа. Репозиторий содержит мобильный визуальный прототип и развиваемый backend.
+RusTuristo — туристическая цифровая платформа. Репозиторий содержит мобильный визуальный прототип и backend API.
 
 ## Backend
 
 - Node.js 22, Express 5, PostgreSQL 17.
-- Запуск: `docker compose up --build`.
+- Целевая модель БД: `prisma/schema.prisma`.
+- Единственная активная migration chain: `prisma/migrations/` (Prisma Migrate).
+- Установка зависимостей: `npm ci`.
+- Локальный запуск API + PostgreSQL: `docker compose up --build`.
 - API: `http://localhost:4000/api/v1`.
-- Readiness: `GET /api/v1/ready`.
+- Health: `GET /api/v1/health`; readiness: `GET /api/v1/ready`.
 - Каталог: `GET /api/v1/places`, `GET /api/v1/places/:slugOrId`.
 - Справочники: `GET /api/v1/regions`, `GET /api/v1/categories`.
 
-Документация: [Этап 1 — фундамент](docs/STAGE_1_FOUNDATION.md), [Этап 2 — туристический каталог](docs/STAGE_2_TOURISM_CATALOG.md), [дорожная карта](docs/PRODUCT_DEVELOPMENT_ROADMAP_v1.0.md).
+## Database and seed
 
-## Данные
+- Express legacy migrations/importer are not used by this backend branch.
+- Prisma migration baseline is based on the approved handoff SQL schema.
+- Reference seed is idempotent and only inserts categories, roles and permissions. It never creates places, users or published tourism content.
+- Seed refuses to run unless `APP_ENV` is development/test/staging and the parsed database hostname is explicitly listed in `SEED_ALLOWED_DATABASE_HOSTS`.
+- Never run seed or migrations against an unknown or production database.
 
-Категории — системный справочник. Регионы и реальные туристические объекты добавляются из проверяемых источников. Демонстрационные данные не выдаются за реальные. Публичный API возвращает только записи со статусом публикации `published`.
+## Staging
+
+`render.yaml` describes a manual, non-auto-deploying Render staging Web Service. It does not create a database or configure secrets. Configure a dedicated empty staging PostgreSQL database and the Render environment variables only after reviewing the PR.
+
+The manually triggered GitHub Actions workflow `.github/workflows/staging-database-migrate.yml` expects GitHub Environment `staging` secrets:
+- `STAGING_DATABASE_URL`
+- `STAGING_SEED_ALLOWED_HOSTS`
+
+The staging workflow applies Prisma migrations and the guarded reference seed. It does not deploy the Render service.
 
 ## Prototype
 
-Мобильный визуальный прототип находится в `prototype/index.html`; он отделён от backend и не является production-каталогом.
+The mobile visual prototype is in `prototype/index.html`; it is separate from the backend and is not a production service.
+
+## Scope
+
+This branch aligns the tourism catalogue read API with the handoff Prisma schema. It does not implement CMS authentication/authorization, CRUD, production data import, or production deployment. Those remain separate workstreams.
