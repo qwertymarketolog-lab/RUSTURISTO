@@ -1,0 +1,103 @@
+name: Handoff Prisma backend CI
+
+on:
+  push:
+    branches: [implementation/handoff-prisma-backend]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "prisma/**"
+      - "package.json"
+      - "package-lock.json"
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - "render.yaml"
+      - ".github/workflows/handoff-prisma-ci.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "prisma/**"
+      - "package.json"
+      - "package-lock.json"
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - "render.yaml"
+      - ".github/workflows/handoff-prisma-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: rusturisto
+          POSTGRES_USER: rusturisto
+          POSTGRES_PASSWORD: rusturisto
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rusturisto -d rusturisto"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      NODE_ENV: test
+      APP_ENV: test
+      PORT: 4000
+      DATABASE_URL: postgresql://rusturisto:rusturisto@localhost:5432/rusturisto
+      DATABASE_SSL: "false"
+      SEED_ALLOWED_DATABASE_HOSTS: localhost
+      CORS_ORIGIN: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bootstrap dependency lock (first run only)
+        run: npm install --no-audit --no-fund
+      - name: Verify clean locked install
+        run: npm ci --no-audit --no-fund
+      - name: Validate Prisma schema
+        run: npm run prisma:validate
+      - name: Deploy migrations to empty PostgreSQL
+        run: npm run db:migrate
+      - name: Run guarded seed twice
+        run: |
+          npm run db:seed
+          npm run db:seed
+      - name: Verify schema, constraints, indexes and seed invariants
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN
+            IF (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE') <> 14 THEN RAISE EXCEPTION 'unexpected application table count'; END IF;
+            IF (SELECT count(*) FROM categories) <> 8 THEN RAISE EXCEPTION 'category seed count mismatch'; END IF;
+            IF (SELECT count(*) FROM roles) <> 3 THEN RAISE EXCEPTION 'role seed count mismatch'; END IF;
+            IF (SELECT count(*) FROM permissions) <> 6 THEN RAISE EXCEPTION 'permission seed count mismatch'; END IF;
+            IF (SELECT count(*) FROM places) <> 0 THEN RAISE EXCEPTION 'seed must not create or publish places'; END IF;
+            IF to_regclass('public.place_media_one_cover_uq') IS NULL THEN RAISE EXCEPTION 'partial cover index missing'; END IF;
+            IF to_regclass('public.users_email_lower_uq') IS NULL THEN RAISE EXCEPTION 'case-insensitive email index missing'; END IF;
+          END \$\$;"
+      - name: Check JavaScript and tests
+        run: |
+          npm run check
+          npm test
+      - name: Verify live API against PostgreSQL
+        run: |
+          npm start > /tmp/rusturisto-api.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:4000/api/v1/ready; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://localhost:4000/api/v1/categories > /tmp/categories.json
+          node -e "const data=require('/tmp/categories.json'); if(data.data.length!==8) process.exit(1)"
+      - name: Upload generated package lock for initial bootstrap
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
