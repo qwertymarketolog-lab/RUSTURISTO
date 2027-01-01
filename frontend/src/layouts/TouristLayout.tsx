@@ -1,0 +1,5 @@
+import { CalendarDays, Heart, LayoutDashboard, LogOut, MessageSquare, Settings } from 'lucide-react'
+import { NavLink, Outlet } from 'react-router-dom'
+import { Brand } from '../components/ui'
+const items=[[LayoutDashboard,'Обзор','/profile'],[CalendarDays,'Мои бронирования','/profile/bookings'],[Heart,'Избранное','/profile/favorites'],[MessageSquare,'Мои отзывы','/profile/reviews'],[Settings,'Настройки','/profile/settings']] as const
+export default function TouristLayout(){return <div className="account-shell"><aside className="tourist-sidebar"><Brand/><div className="account-label">ЛИЧНЫЙ КАБИНЕТ</div><nav>{items.map(([Icon,label,to])=><NavLink end={to==='/profile'} key={to} to={to}><Icon size={18}/>{label}</NavLink>)}</nav><div className="sidebar-bottom"><NavLink to="/"><LogOut size={17}/>На главную</NavLink></div></aside><main className="account-main"><div className="account-top"><div><span className="muted">Личный кабинет</span><b>Здравствуйте, Александр!</b></div><div className="avatar">АС</div></div><Outlet/></main></div>}
