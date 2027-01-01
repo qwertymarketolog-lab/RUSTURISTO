@@ -20,8 +20,8 @@ paths:
     get:
       tags: [Public]
       operationId: listRegions
+      security: []
       summary: Получить опубликованные регионы
-      summary: Опубликованные регионы
       responses:
         '200':
           description: Список регионов
@@ -36,8 +36,8 @@ paths:
     get:
       tags: [Public]
       operationId: listCategories
+      security: []
       summary: Получить опубликованные категории
-      summary: Опубликованные категории
       responses:
         '200':
           description: Список категорий
@@ -52,8 +52,8 @@ paths:
     get:
       tags: [Public]
       operationId: listPlaces
+      security: []
       summary: Найти и отфильтровать опубликованные объекты
-      summary: Поиск и фильтрация объектов
       parameters:
         - {name: q, in: query, schema: {type: string, maxLength: 120}}
         - {name: region, in: query, schema: {type: string, maxLength: 120}}
@@ -72,8 +72,8 @@ paths:
     get:
       tags: [Public]
       operationId: getPlace
+      security: []
       summary: Получить опубликованный объект по slug
-      summary: Карточка опубликованного объекта
       parameters:
         - {$ref: '#/components/parameters/Slug'}
       responses:
@@ -91,8 +91,8 @@ paths:
     get:
       tags: [Public]
       operationId: listRoutes
+      security: []
       summary: Найти опубликованные маршруты
-      summary: Поиск маршрутов
       parameters:
         - {name: q, in: query, schema: {type: string, maxLength: 120}}
         - {name: region, in: query, schema: {type: string, maxLength: 120}}
@@ -108,8 +108,8 @@ paths:
     get:
       tags: [Public]
       operationId: getRoute
+      security: []
       summary: Получить опубликованный маршрут по slug
-      summary: Маршрут и точки в порядке orderIndex
       parameters:
         - {$ref: '#/components/parameters/Slug'}
       responses:
@@ -127,8 +127,8 @@ paths:
     post:
       tags: [Public]
       operationId: createFeedback
+      security: []
       summary: Отправить обращение или сообщение об ошибке
-      summary: Отправить обращение
       description: Rate limited; message is plain text; contact is optional.
       requestBody:
         required: true
@@ -256,6 +256,233 @@ paths:
         '200': {description: Moderation queue}
         '401': {$ref: '#/components/responses/Error'}
         '403': {$ref: '#/components/responses/Error'}
+  /admin/routes:
+    get:
+      tags: [Admin]
+      operationId: adminListRoutes
+      summary: Получить список маршрутов CMS
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: CMS routes list}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreateRoute
+      summary: Создать маршрут в CMS
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouteWrite'}
+      responses:
+        '201': {description: Draft route created}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdateRoute
+      summary: Обновить маршрут в CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouteWrite'}
+      responses:
+        '200': {description: Updated route}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/publish:
+    post:
+      tags: [Admin]
+      operationId: publishRoute
+      summary: Опубликовать маршрут после проверки
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200': {description: Published after server-side validation}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/points:
+    get:
+      tags: [Admin]
+      operationId: adminListRoutePoints
+      summary: Получить точки маршрута в CMS
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200': {description: Route points in orderIndex order}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreateRoutePoint
+      summary: Добавить точку маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoutePointWrite'}
+      responses:
+        '201': {description: Route point created}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/routes/{id}/points/{pointId}:
+    patch:
+      tags: [Admin]
+      operationId: adminUpdateRoutePoint
+      summary: Обновить точку маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+        - {name: pointId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoutePointWrite'}
+      responses:
+        '200': {description: Route point updated}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+    delete:
+      tags: [Admin]
+      operationId: adminDeleteRoutePoint
+      summary: Удалить точку маршрута
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+        - {name: pointId, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '204': {description: Route point deleted}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/media:
+    get:
+      tags: [Admin]
+      operationId: adminListMedia
+      summary: Получить библиотеку медиа
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: Media asset list}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      tags: [Admin]
+      operationId: adminCreateMediaUpload
+      summary: Создать контролируемую загрузку медиа
+      description: Возвращает upload URL и media asset id; сервер проверяет MIME, размер и права после загрузки.
+      security: [{SessionCookie: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MediaUploadCreate'}
+      responses:
+        '201': {description: Upload session created}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+  /admin/media/{id}:
+    delete:
+      tags: [Admin]
+      operationId: adminDeleteMedia
+      summary: Удалить неиспользуемый медиафайл
+      description: Запрещено удалять медиа, связанное с опубликованным контентом.
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '204': {description: Media deleted}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/feedback/{id}:
+    patch:
+      tags: [Admin]
+      operationId: moderateFeedback
+      summary: Изменить статус обращения и добавить заметку модератора
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackModeration'}
+      responses:
+        '200': {description: Feedback moderation updated}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /admin/roles:
+    get:
+      tags: [Admin]
+      operationId: adminListRoles
+      summary: Получить роли и permissions
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: Role and permission matrix}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/users/{id}/roles:
+    put:
+      tags: [Admin]
+      operationId: adminSetUserRoles
+      summary: Назначить роли пользователю
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/Id'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [roleIds]
+              properties:
+                roleIds: {type: array, uniqueItems: true, items: {type: string, format: uuid}}
+      responses:
+        '200': {description: User roles replaced}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/audit:
+    get:
+      tags: [Admin]
+      operationId: adminListAudit
+      summary: Получить журнал аудита
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: entityType, in: query, schema: {type: string, maxLength: 80}}
+        - {name: entityId, in: query, schema: {type: string, format: uuid}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200': {description: Audit entries; secrets and personal contact values are excluded}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
 components:
   securitySchemes:
     SessionCookie:
@@ -318,7 +545,6 @@ components:
         id: {type: string, format: uuid}
         slug: {type: string}
         title: {type: string}
-        summary: {type: string}
         distanceM: {type: [integer, 'null'], minimum: 0}
         estimatedDurationMin: {type: [integer, 'null'], minimum: 0}
     RoutePoint:
@@ -375,6 +601,40 @@ components:
         type: {type: string, enum: [factual_error, correction, contact, other]}
         message: {type: string, minLength: 10, maxLength: 2000}
         contact: {type: [string, 'null'], maxLength: 254}
+    RoutePointWrite:
+      type: object
+      additionalProperties: false
+      required: [title, description]
+      properties:
+        placeId: {type: [string, 'null'], format: uuid}
+        orderIndex: {type: integer, minimum: 1}
+        title: {type: string, minLength: 1, maxLength: 240}
+        description: {type: string}
+        coordinates: {oneOf: [{$ref: '#/components/schemas/Coordinates'}, {type: 'null'}]}
+        estimatedStopMin: {type: [integer, 'null'], minimum: 0}
+        audioAssetId: {type: [string, 'null'], format: uuid}
+        transcript: {type: [string, 'null']}
+    MediaUploadCreate:
+      type: object
+      additionalProperties: false
+      required: [filename, mimeType, sizeBytes, mediaType]
+      properties:
+        filename: {type: string, minLength: 1, maxLength: 255}
+        mimeType: {type: string, enum: [image/jpeg, image/png, image/webp, audio/mpeg, audio/mp4, audio/ogg]}
+        sizeBytes: {type: integer, minimum: 1}
+        mediaType: {type: string, enum: [image, audio]}
+        altText: {type: [string, 'null'], maxLength: 500}
+        caption: {type: [string, 'null'], maxLength: 1000}
+        rightsHolder: {type: string, minLength: 1, maxLength: 240}
+        licenseType: {type: string, minLength: 1, maxLength: 80}
+        permissionReference: {type: [string, 'null'], maxLength: 500}
+    FeedbackModeration:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: {type: string, enum: [in_review, resolved, rejected]}
+        moderationNote: {type: [string, 'null'], maxLength: 2000}
     PlaceWrite:
       type: object
       additionalProperties: false
@@ -396,7 +656,6 @@ components:
         slug: {type: string, minLength: 1, maxLength: 160}
         regionId: {type: string, format: uuid}
         title: {type: string, minLength: 1, maxLength: 240}
-        summary: {type: string, maxLength: 500}
         description: {type: string}
         distanceM: {type: [integer, 'null'], minimum: 0}
         estimatedDurationMin: {type: [integer, 'null'], minimum: 0}
