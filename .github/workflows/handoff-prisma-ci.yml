@@ -30,6 +30,7 @@ on:
       - ".env.beget.example"
       - "ops/beget/**"
       - ".github/workflows/handoff-prisma-ci.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
