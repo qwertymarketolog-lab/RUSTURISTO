@@ -7,6 +7,7 @@ on:
       - '.github/workflows/openapi-validation.yml'
       - 'prisma/**'
       - 'database/migrations/**'
+      - 'database/tests/**'
   push:
     branches: [handoff/site-development-spec-v1]
     paths:
@@ -80,6 +81,10 @@ jobs:
             IF (SELECT count(*) FROM users WHERE status <> 'disabled') <> 0 THEN RAISE EXCEPTION 'seed users must remain disabled'; END IF;
           END $$;
           SQL
+      - name: Exercise SQL-native constraints with invalid data
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d rusturisto -v ON_ERROR_STOP=1 -f database/tests/constraints.sql
       - name: Check critical database constraints
         env:
           PGPASSWORD: postgres
@@ -93,11 +98,8 @@ jobs:
             IF NOT EXISTS (SELECT 1 FROM pg_indexes WHERE schemaname='public' AND indexname='place_media_one_cover_uq') THEN
               RAISE EXCEPTION 'missing one-cover-per-place partial unique index';
             END IF;
-            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='places'::regclass AND contype='c') THEN
-              RAISE EXCEPTION 'missing place coordinate checks';
-            END IF;
-            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='feedback_submissions'::regclass AND contype='c') THEN
-              RAISE EXCEPTION 'missing feedback checks';
+            IF EXISTS (SELECT 1 FROM unnest(ARRAY['regions','categories','users','media_assets','places','routes','route_points','feedback_submissions']) AS t(table_name) WHERE NOT EXISTS (SELECT 1 FROM pg_constraint c WHERE c.conrelid = to_regclass('public.' || t.table_name) AND c.contype='c')) THEN
+              RAISE EXCEPTION 'missing one or more expected CHECK constraints';
             END IF;
           END $$;
           SQL
