@@ -25,7 +25,7 @@
 | feedback_submissions | FeedbackSubmission |
 | audit_logs | AuditLog |
 
-Колонки, типы, nullability, defaults, FK relations и Prisma-managed indexes описаны в schema.prisma. Автоматическая проверка этой части выполняется Prisma migrate diff against the migrated PostgreSQL database в CI.
+Колонки, типы, nullability, defaults, FK relations и Prisma-managed indexes описаны в schema.prisma. Для FK SQL baseline явно использует ON UPDATE CASCADE, соответствующий Prisma default. Автоматическая проверка этой части выполняется Prisma migrate diff against the migrated PostgreSQL database в CI.
 
 ## 2. SQL-native objects
 
@@ -57,7 +57,7 @@ CI должен выполнять проверки в следующем пор
 5. Проверить наличие SQL-native indexes и CHECK constraints.
 6. Для критичных CHECK/unique rules выполнить отрицательные тесты вставки/обновления, подтверждающие отклонение некорректных данных.
 
-Успешный run 53185193960 подтверждает пункты 1, 2, 4 и исходные assertions пункта 5. Новый parity step и negative constraint tests должны быть подтверждены отдельным run до закрытия полной сверки.
+Успешный run 53185193960 подтверждает пункты 1, 2, 4 и исходные assertions пункта 5. Первый запуск parity step выявил несовпадение referential update action: Prisma ожидает ON UPDATE CASCADE, а SQL baseline использовал PostgreSQL default NO ACTION. Все 24 FK определения в SQL baseline приведены к ON UPDATE CASCADE. Исправление должно быть подтверждено новым run; negative constraint tests также остаются открытыми.
 
 ## 5. Правило сопровождения
 
