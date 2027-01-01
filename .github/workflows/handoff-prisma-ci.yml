@@ -77,7 +77,7 @@ jobs:
       - name: Verify schema, constraints, indexes and seed invariants
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN
-            IF (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE') <> 14 THEN RAISE EXCEPTION 'unexpected application table count'; END IF;
+            IF (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE') <> 15 THEN RAISE EXCEPTION 'unexpected application table count'; END IF;
             IF (SELECT count(*) FROM categories) <> 8 THEN RAISE EXCEPTION 'category seed count mismatch'; END IF;
             IF (SELECT count(*) FROM roles) <> 3 THEN RAISE EXCEPTION 'role seed count mismatch'; END IF;
             IF (SELECT count(*) FROM permissions) <> 6 THEN RAISE EXCEPTION 'permission seed count mismatch'; END IF;
