@@ -9,7 +9,7 @@ const SORTS = {
 
 function parsePositiveInteger(value, fallback, maximum) {
   if (value === undefined) return fallback;
-  if (!/^\\d+$/.test(String(value))) return null;
+  if (!/^\d+$/.test(String(value))) return null;
   const number = Number(value);
   return Number.isSafeInteger(number) && number > 0 && number <= maximum ? number : null;
 }
