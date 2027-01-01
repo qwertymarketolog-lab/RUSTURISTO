@@ -161,6 +161,13 @@ paths:
       operationId: adminListPlaces
       summary: Получить список объектов CMS
       security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: status, in: query, schema: {type: string, enum: [draft, review, published, archived]}}
+        - {name: regionId, in: query, schema: {type: string, format: uuid}}
+        - {name: categoryId, in: query, schema: {type: string, format: uuid}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
       responses:
         '200':
           description: CMS objects list
@@ -295,6 +302,12 @@ paths:
       operationId: adminListRoutes
       summary: Получить список маршрутов CMS
       security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: status, in: query, schema: {type: string, enum: [draft, review, published, archived]}}
+        - {name: regionId, in: query, schema: {type: string, format: uuid}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
       responses:
         '200':
           description: CMS routes list
@@ -353,6 +366,11 @@ paths:
       operationId: adminListFeedback
       summary: Получить очередь модерации обращений
       security: [{SessionCookie: []}]
+      parameters:
+        - {name: status, in: query, schema: {type: string, enum: [new, in_review, resolved, rejected]}}
+        - {name: type, in: query, schema: {type: string, enum: [factual_error, correction, contact, other]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
       responses:
         '200':
           description: Moderation queue
@@ -517,6 +535,11 @@ paths:
       operationId: adminListMedia
       summary: Получить библиотеку медиа
       security: [{SessionCookie: []}]
+      parameters:
+        - {name: status, in: query, schema: {type: string, enum: [processing, ready, failed, archived]}}
+        - {name: mediaType, in: query, schema: {type: string, enum: [image, audio]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+        - {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
       responses:
         '200':
           description: Media asset list
@@ -797,7 +820,7 @@ components:
     MediaUploadCreate:
       type: object
       additionalProperties: false
-      required: [filename, mimeType, sizeBytes, mediaType]
+      required: [filename, mimeType, sizeBytes, mediaType, rightsHolder, licenseType]
       properties:
         filename: {type: string, minLength: 1, maxLength: 255}
         mimeType: {type: string, enum: [image/jpeg, image/png, image/webp, audio/mpeg, audio/mp4, audio/ogg]}
@@ -1061,6 +1084,7 @@ components:
       properties:
         data: {$ref: '#/components/schemas/AdminMedia'}
     PlaceMediaSet:
+      description: Exactly zero or one item may have isCover=true; mediaAssetId values must be unique. The server validates both rules before replacing associations atomically.
       type: object
       additionalProperties: false
       required: [items]
