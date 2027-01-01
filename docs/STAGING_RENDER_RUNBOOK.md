@@ -38,7 +38,7 @@ The platform-provided `PORT` is used automatically.
 2. Add the three GitHub Environment secrets. Keep the connection URL private.
 3. In Render, create a Blueprint from this repository and select branch `implementation/handoff-prisma-backend`. Review the plan before applying it. Confirm the Web Service is named `rusturisto-api-staging` and auto-deploy remains disabled.
 4. Set Render's `DATABASE_URL` and `CORS_ORIGIN`; save without exposing values.
-5. In GitHub Actions, manually run **Staging database migration** against Environment `staging`. It validates target identity, deploys Prisma migrations and runs the guarded reference seed twice.
+5. Before manual dispatch, merge the one-file workflow entrypoint PR #30 into the repository default branch. GitHub only exposes `workflow_dispatch` when the workflow file exists on the default branch. Then manually run **Staging database migration** against Environment `staging`. It checks target identity, deploys Prisma migrations and runs the guarded reference seed twice.
 6. Only after the migration workflow succeeds, manually deploy the Render Web Service.
 7. Verify `https://YOUR_RENDER_SERVICE.onrender.com/api/v1/ready` returns HTTP 200 with database connected, and `/api/v1/categories` returns the seeded categories.
 8. Record the Render service URL, database provider/region, migration run, health check, and backup/restore evidence in the staging register. Do not record secrets.
