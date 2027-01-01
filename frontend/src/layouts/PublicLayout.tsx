@@ -1,4 +1,4 @@
-import { Compass, Heart, Menu, UserRound, X } from 'lucide-react'
+import { Heart, Menu, UserRound, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { Brand } from '../components/ui'
