@@ -32,6 +32,16 @@ The manually triggered GitHub Actions workflow `.github/workflows/staging-databa
 
 The staging workflow applies Prisma migrations and the guarded reference seed. It does not deploy the Render service.
 
+## Provider-portable deployment
+
+- The API image is built from the repository Dockerfile and includes the Prisma schema and migration history required at runtime.
+- Local development: `docker compose up --build`; the local Compose profile applies migrations and the guarded reference seed to its isolated development database.
+- Beget VPS template: `compose.beget.yaml`, `.env.beget.example`, and `ops/beget/README.md`.
+- Production PostgreSQL is external to the API container; use a restricted network path and TLS. Production configuration refuses plaintext PostgreSQL connections.
+- Production migrations are a separate, reviewed release step. The reference seed is never run in production.
+- The API container runs as a non-root user, exposes its port only on VPS loopback in the Beget Compose profile, and provides a database-aware readiness check.
+- No Beget resources, DNS records or production data are created or changed by this repository configuration.
+
 ## Prototype
 
 The mobile visual prototype is in `prototype/index.html`; it is separate from the backend and is not a production service.
