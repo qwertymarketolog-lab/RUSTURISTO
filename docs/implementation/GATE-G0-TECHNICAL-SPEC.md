@@ -1,6 +1,6 @@
 # Техническое задание — Gate G0: архитектурная консолидация РУСТУРИСТО
 
-- **Статус:** Ready for owner decision; implementation not started
+- **Статус:** Architecture decisions approved by owner; Gate G0 remains BLOCKED pending technical evidence
 - **Дата:** 2027-01-02
 - **Основание:** независимый технический аудит от 2027-01-02 и PR #34
 - **ADR:** [ADR-002 — Целевая архитектура платформы](../adr/ADR-007-architecture-reconciliation.md)
@@ -27,11 +27,11 @@
 
 ### G0.1 — Зафиксировать архитектурные решения
 
-- [ ] Утвердить или отклонить ADR-002.
-- [ ] Сверить handoff ADR-001 и письменно определить: supersede, amend или оставить без изменений.
-- [ ] Подтвердить Express 5 как единственный backend runtime.
-- [ ] Подтвердить Prisma Migrate как единственный schema migration authority.
-- [ ] Подтвердить Next.js C1 как целевую frontend линию.
+- [x] Владелец утвердил ADR-007 2027-01-02.
+- [x] Владелец утвердил разделение Next.js C1 frontend + Express 5 backend; конфликтующая граница runtime из handoff ADR-001 заменена ADR-007.
+- [x] Express 5 утверждён как отдельный backend API runtime.
+- [x] Prisma Migrate утверждён как единственная цепочка миграций; SQL-native constraints остаются внутри Prisma migration SQL.
+- [x] Next.js C1 утверждён как целевая frontend линия.
 - [ ] Зафиксировать правила использования Prisma Client и parameterized raw SQL.
 - [ ] Зафиксировать, что нецелевые frontend/SQL линии не удаляются до отдельного плана архивирования.
 
@@ -103,13 +103,13 @@
 
 ## 5. Критерии приёмки Gate G0
 
-**Gate G0 нельзя закрыть только созданием документов.** По текущим доказательствам статус остаётся BLOCKED / owner decision pending: необходимо письменное решение по ADR-001/ADR-002, проверка возможных существующих БД и данных, согласование расширения схемы, фиксация C1 SHA и воспроизводимости, а также dry-run ETL на изолированной копии. Никаких production/staging изменений в этом пакете не выполнялось.
+**Gate G0 нельзя закрыть только созданием документов.** Архитектурные решения владельцем утверждены (ADR-007 Accepted). Статус Gate G0 остаётся **BLOCKED — technical evidence pending**: необходимы проверка существующих БД и данных, schema extension design, фиксация C1 SHA и lockfile/CI, а также ETL dry-run на изолированной копии. Никаких production/staging изменений в этом пакете не выполнялось.
 
 
 Gate G0 считается завершённым только если:
 
-1. ADR-002 явно утверждён владельцем или возвращён на доработку.
-2. Legacy ADR-001 reconciled и нет двух противоречащих активных архитектурных решений.
+1. ADR-007 принят владельцем; конфликтующие положения handoff ADR-001/ADR-002 reconciled.
+2. Нет двух противоречащих активных архитектурных решений.
 3. Назначены ровно одна целевая backend линия, одна frontend линия и один schema authority.
 4. Подтверждены актуальные commit SHA и staging baseline.
 5. Есть schema parity report и route/OpenAPI gap inventory.
