@@ -45,3 +45,21 @@
 - Полноту UX/UI и доступность CMS/mobile макетов.
 - Рабочую аутентификацию/RBAC, upload pipeline и модерацию: это контракт, не реализация.
 - Юридическое разрешение на коммерческий запуск, платежи, бронирование или торговлю.
+
+
+## Повторная проверка Prisma и seed — обновление 2027-01-01
+
+В ветке выполнены дополнительные изменения:
+
+- Исправлены дублирующиеся Prisma native type attributes у Category.status, Place.status и FeedbackSubmission.status.
+- Для Route.status и RoutePoint.status явно задано соответствие varchar(20) из SQL.
+- CI расширен: установка фиксированной версии Prisma 6.19.0 и tsx, prisma validate, prisma generate, двойной запуск seed на чистой PostgreSQL 16, проверка количества seed-записей и disabled-состояния тестовых пользователей.
+- Добавлены проверки наличия SQL-native индексов users_email_lower_uq, place_media_one_cover_uq и CHECK constraints.
+
+**Текущий статус:** новые GitHub Actions runs запущены, но на момент этого обновления ещё выполняют инициализацию PostgreSQL service. Успешный результат Prisma validate, seed и constraint checks пока не подтверждён. До завершения run считать этап 2 и 3 закрытыми нельзя.
+
+Запуски:
+- [Run 53181761994](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53181761994)
+- [Run 53181755842](https://github.com/qwertymarketolog-lab/RUSTURISTO/actions/runs/53181755842)
+
+**Примечание по сверке схем:** Prisma не описывает expression index users_email_lower_uq, partial unique index place_media_one_cover_uq и все PostgreSQL CHECK constraints. Эти объекты остаются частью SQL baseline и защищаются отдельными CI assertions; при последующем создании миграций их нельзя терять.
