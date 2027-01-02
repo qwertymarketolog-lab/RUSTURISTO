@@ -36,6 +36,8 @@ jobs:
         run: npm run typecheck
       - name: API transport and resource-state tests
         run: npm run test:api
+      - name: Tourist trip domain tests
+        run: npm run test:trips
       - name: Lint
         run: npm run lint
       - name: Build
