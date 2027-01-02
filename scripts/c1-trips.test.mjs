@@ -70,3 +70,24 @@ test("removes a stop without mutating the original trip", () => {
   assert.equal(removeTripItem(result, "missing"), result);
   assert.equal(original.items.length, 3);
 });
+
+
+test("removes the final stop and allows adding a place again", () => {
+  const original = {
+    ...trip(),
+    items: [{ id: "last", placeId: "place-last", dayNumber: 2 }],
+  };
+
+  const empty = removeTripItem(original, "last");
+  assert.deepEqual(empty.items, []);
+  assert.equal(empty.dayCount, 2);
+
+  const restored = addTripPlace(empty, "place-again", 2, "again");
+  assert.deepEqual(restored.items, [
+    { id: "again", placeId: "place-again", dayNumber: 2 },
+  ]);
+  assert.equal(restored.items.length, 1);
+  assert.deepEqual(original.items, [
+    { id: "last", placeId: "place-last", dayNumber: 2 },
+  ]);
+});
