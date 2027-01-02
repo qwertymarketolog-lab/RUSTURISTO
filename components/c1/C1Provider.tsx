@@ -1,7 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import type { DemoNotification, DemoPreferences, DemoTrip } from "@/lib/c1/types";
+import type { DemoNotification, DemoPreferences } from "@/lib/c1/types";
+import {
+  addTripDay as addTripDayModel,
+  addTripPlace,
+  createDemoTrip,
+  moveTripItem as moveTripItemModel,
+  removeTripItem as removeTripItemModel,
+  reorderTripItem as reorderTripItemModel,
+  type DemoTrip,
+} from "@/features/account/trips/model";
 
 interface C1ContextValue {
   trips: DemoTrip[];
@@ -14,6 +23,7 @@ interface C1ContextValue {
   addPlaceToTrip: (tripId: string, placeId: string, dayNumber: number) => void;
   addTripDay: (tripId: string) => void;
   moveTripItem: (tripId: string, itemId: string, dayNumber: number) => void;
+  removeTripItem: (tripId: string, itemId: string) => void;
   reorderTripItem: (tripId: string, itemId: string, direction: -1 | 1) => void;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
@@ -37,7 +47,7 @@ export function C1Provider({ children }: { children: ReactNode }) {
 
   const createTrip = useCallback((input: Omit<DemoTrip, "id" | "items" | "dayCount">) => {
     const id = "demo-trip-" + Date.now().toString(36);
-    setTrips((current) => [...current, { ...input, id, dayCount: 1, items: [] }]);
+    setTrips((current) => [...current, createDemoTrip(input, id)]);
     return id;
   }, []);
 
@@ -46,37 +56,25 @@ export function C1Provider({ children }: { children: ReactNode }) {
   }, []);
 
   const addPlaceToTrip = useCallback((tripId: string, placeId: string, dayNumber: number) => {
-    setTrips((current) => current.map((trip) => {
-      if (trip.id !== tripId || trip.items.some((item) => item.placeId === placeId) || dayNumber < 1 || dayNumber > trip.dayCount) return trip;
-      return { ...trip, items: [...trip.items, { id: "item-" + Date.now().toString(36), placeId, dayNumber }] };
-    }));
+    setTrips((current) => current.map((trip) => trip.id === tripId
+      ? addTripPlace(trip, placeId, dayNumber, "item-" + Date.now().toString(36))
+      : trip));
   }, []);
 
   const addTripDay = useCallback((tripId: string) => {
-    setTrips((current) => current.map((trip) => trip.id === tripId ? { ...trip, dayCount: trip.dayCount + 1 } : trip));
+    setTrips((current) => current.map((trip) => trip.id === tripId ? addTripDayModel(trip) : trip));
   }, []);
 
   const moveTripItem = useCallback((tripId: string, itemId: string, dayNumber: number) => {
-    setTrips((current) => current.map((trip) => {
-      if (trip.id !== tripId || dayNumber < 1 || dayNumber > trip.dayCount) return trip;
-      return { ...trip, items: trip.items.map((item) => item.id === itemId ? { ...item, dayNumber } : item) };
-    }));
+    setTrips((current) => current.map((trip) => trip.id === tripId ? moveTripItemModel(trip, itemId, dayNumber) : trip));
   }, []);
 
   const reorderTripItem = useCallback((tripId: string, itemId: string, direction: -1 | 1) => {
-    setTrips((current) => current.map((trip) => {
-      if (trip.id !== tripId) return trip;
-      const item = trip.items.find((entry) => entry.id === itemId);
-      if (!item) return trip;
-      const dayItems = trip.items.filter((entry) => entry.dayNumber === item.dayNumber);
-      const index = dayItems.findIndex((entry) => entry.id === itemId);
-      const target = index + direction;
-      if (target < 0 || target >= dayItems.length) return trip;
-      const reordered = [...dayItems];
-      [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
-      let position = 0;
-      return { ...trip, items: trip.items.map((entry) => entry.dayNumber === item.dayNumber ? reordered[position++] : entry) };
-    }));
+    setTrips((current) => current.map((trip) => trip.id === tripId ? reorderTripItemModel(trip, itemId, direction) : trip));
+  }, []);
+
+  const removeTripItem = useCallback((tripId: string, itemId: string) => {
+    setTrips((current) => current.map((trip) => trip.id === tripId ? removeTripItemModel(trip, itemId) : trip));
   }, []);
 
   const markNotificationRead = useCallback((id: string) => {
@@ -93,7 +91,7 @@ export function C1Provider({ children }: { children: ReactNode }) {
 
   const requestDemoDeletion = useCallback(() => setDeletionRequested(true), []);
 
-  const value = useMemo(() => ({ trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion }), [trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion]);
+  const value = useMemo(() => ({ trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, removeTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion }), [trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, removeTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion]);
 
   return <C1Context.Provider value={value}>{children}</C1Context.Provider>;
 }
