@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { getPlaces } from "@/lib/content";
 import { useC1 } from "@/components/c1/C1Provider";
 import { TripsList } from "@/features/account/trips/TripsList";
 import { TripRouteEditor } from "@/features/account/trips/TripRouteEditor";
+import { Favorites } from "@/features/account/favorites/Favorites";
 
 const titles: Record<string, string> = {
   home: "Главная", trips: "Мои поездки", newTrip: "Создание поездки", details: "Детали поездки", edit: "Редактор маршрута",
@@ -25,7 +26,6 @@ export function C1Page({ sections = [] }: { sections?: string[] }) {
   const router = useRouter();
   const state = useC1();
   const places = getPlaces();
-  const [selectedPlace, setSelectedPlace] = useState(places[0]?.id ?? "");
   const [showDelete, setShowDelete] = useState(false);
   const [deletePhrase, setDeletePhrase] = useState("");
   const [tripTitle, setTripTitle] = useState("");
@@ -38,7 +38,6 @@ export function C1Page({ sections = [] }: { sections?: string[] }) {
   const isEdit = section === "trips" && sections.length === 3 && sections[2] === "edit";
   const tripId = section === "trips" && sections[1] && sections[1] !== "new" ? sections[1] : "";
   const trip = state.trips.find((item) => item.id === tripId);
-  const favoritePlaces = useMemo(() => places.filter((place) => state.favorites.includes(place.id)), [places, state.favorites]);
   const title = isNew ? titles.newTrip : isEdit ? titles.edit : tripId ? titles.details : (titles[section] ?? titles.home);
 
   function createTrip(event: FormEvent<HTMLFormElement>) {
@@ -77,7 +76,18 @@ export function C1Page({ sections = [] }: { sections?: string[] }) {
 
   if (section === "trips") return <><PageHeading title={title} description="Ваши поездки в рамках текущей демонстрационной сессии." action={createAction} />{state.trips.length ? <TripsList trips={state.trips} /> : <EmptyState title="Поездок пока нет" text="Создайте первую поездку — она будет доступна только в этой сессии." href="/account/trips/new" action="Создать поездку" />}</>;
 
-  if (section === "favorites") return <><PageHeading title={title} description="Избранные объекты из синтетического каталога." /><section className="rt-c1-panel"><label className="rt-c1-field">Добавить объект<select value={selectedPlace} onChange={(event) => setSelectedPlace(event.target.value)}><option value="">Выберите объект</option>{places.map((place) => <option key={place.id} value={place.id}>{place.name}</option>)}</select></label><button className="rt-c1-button" disabled={!selectedPlace} onClick={() => selectedPlace && state.toggleFavorite(selectedPlace)}>Добавить в избранное</button></section>{favoritePlaces.length ? <div className="rt-c1-card-grid">{favoritePlaces.map((place) => <article className="rt-c1-panel" key={place.id}><h2>{place.name}</h2><p>{place.description}</p><div className="rt-c1-actions"><Link className="rt-c1-text-link" href={"/place/" + place.slug}>Карточка объекта</Link><button className="rt-c1-button is-secondary" onClick={() => state.toggleFavorite(place.id)}>Убрать</button></div></article>)}</div> : <EmptyState title="Избранное пока пусто" text="Выберите объект из демонстрационного каталога выше или откройте каталог." href="/catalog" action="Открыть каталог" />}</>;
+  if (section === "favorites") {
+    return (
+      <>
+        <PageHeading title={title} description="Избранные объекты из синтетического каталога." />
+        <Favorites
+          places={places}
+          favoriteIds={state.favorites}
+          onToggleFavorite={state.toggleFavorite}
+        />
+      </>
+    );
+  }
 
   if (section === "reviews") return <><PageHeading title={title} description="Раздел личных отзывов в прототипе." /><EmptyState title="Отзывов пока нет" text="Публикация отзывов и рейтингов не реализована. Мы не показываем вымышленные отзывы и оценки." /></>;
 
