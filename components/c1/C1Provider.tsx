@@ -23,6 +23,7 @@ interface C1ContextValue {
   addPlaceToTrip: (tripId: string, placeId: string, dayNumber: number) => void;
   addTripDay: (tripId: string) => void;
   moveTripItem: (tripId: string, itemId: string, dayNumber: number) => void;
+  removeTripItem: (tripId: string, itemId: string) => void;
   reorderTripItem: (tripId: string, itemId: string, direction: -1 | 1) => void;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
