@@ -1,7 +1,18 @@
-import type { DemoTrip as LegacyDemoTrip, TripItem as LegacyTripItem } from "@/lib/c1/types";
+export interface TripItem {
+  id: string;
+  placeId: string;
+  dayNumber: number;
+}
 
-export type TripItem = LegacyTripItem;
-export type DemoTrip = LegacyDemoTrip;
+export interface DemoTrip {
+  id: string;
+  title: string;
+  destination: string;
+  startDate: string;
+  endDate: string;
+  dayCount: number;
+  items: TripItem[];
+}
 
 export type NewDemoTrip = Omit<DemoTrip, "id" | "items" | "dayCount">;
 
