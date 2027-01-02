@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test:api": "node --experimental-strip-types --test scripts/c1-api-layer.test.mjs"
+    "test:api": "node --experimental-strip-types --test scripts/c1-api-layer.test.mjs",
+    "test:trips": "node --experimental-strip-types --test scripts/c1-trips.test.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^4.7.1",
