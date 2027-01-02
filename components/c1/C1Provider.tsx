@@ -90,7 +90,7 @@ export function C1Provider({ children }: { children: ReactNode }) {
 
   const requestDemoDeletion = useCallback(() => setDeletionRequested(true), []);
 
-  const value = useMemo(() => ({ trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, removeTripItem, removeTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion }), [trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion]);
+  const value = useMemo(() => ({ trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, removeTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion }), [trips, favorites, notifications, preferences, deletionRequested, createTrip, toggleFavorite, addPlaceToTrip, addTripDay, moveTripItem, removeTripItem, reorderTripItem, markNotificationRead, markAllNotificationsRead, updatePreference, requestDemoDeletion]);
 
   return <C1Context.Provider value={value}>{children}</C1Context.Provider>;
 }
