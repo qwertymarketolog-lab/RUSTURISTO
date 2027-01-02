@@ -25,6 +25,8 @@ function trip() {
   };
 }
 
+const invalidDayNumbers = [1.5, NaN, Infinity, -Infinity, 0, -1, 3];
+
 test("creates an empty one-day demo trip", () => {
   assert.deepEqual(createDemoTrip({ title: "Поездка", destination: "", startDate: "", endDate: "" }, "new"), {
     id: "new", title: "Поездка", destination: "", startDate: "", endDate: "", dayCount: 1, items: [],
@@ -36,7 +38,9 @@ test("adds a place once and rejects invalid day numbers", () => {
   const added = addTripPlace(original, "place-d", 2, "d");
   assert.equal(added.items.length, 4);
   assert.equal(addTripPlace(added, "place-d", 2, "duplicate"), added);
-  assert.equal(addTripPlace(added, "place-e", 3, "e"), added);
+  invalidDayNumbers.forEach((dayNumber, index) => {
+    assert.equal(addTripPlace(original, `invalid-place-${index}`, dayNumber, `invalid-${index}`), original);
+  });
   assert.equal(original.items.length, 3);
 });
 
@@ -50,7 +54,9 @@ test("moves a route item between valid days only", () => {
   const original = trip();
   const moved = moveTripItem(original, "a", 2);
   assert.equal(moved.items.find((item) => item.id === "a")?.dayNumber, 2);
-  assert.equal(moveTripItem(moved, "a", 3), moved);
+  invalidDayNumbers.forEach((dayNumber) => {
+    assert.equal(moveTripItem(moved, "a", dayNumber), moved);
+  });
   assert.equal(moveTripItem(moved, "missing", 1), moved);
   assert.equal(original.items[0].dayNumber, 1);
 });
@@ -82,9 +88,9 @@ test("removes the final stop and allows adding a place again", () => {
   assert.deepEqual(empty.items, []);
   assert.equal(empty.dayCount, 2);
 
-  const restored = addTripPlace(empty, "place-again", 2, "again");
+  const restored = addTripPlace(empty, "place-last", 2, "again");
   assert.deepEqual(restored.items, [
-    { id: "again", placeId: "place-again", dayNumber: 2 },
+    { id: "again", placeId: "place-last", dayNumber: 2 },
   ]);
   assert.equal(restored.items.length, 1);
   assert.deepEqual(original.items, [

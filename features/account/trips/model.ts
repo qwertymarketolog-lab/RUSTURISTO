@@ -21,7 +21,7 @@ export function createDemoTrip(input: NewDemoTrip, id: string): DemoTrip {
 }
 
 export function addTripPlace(trip: DemoTrip, placeId: string, dayNumber: number, itemId: string): DemoTrip {
-  if (!placeId || !itemId || dayNumber < 1 || dayNumber > trip.dayCount) return trip;
+  if (!placeId || !itemId || !Number.isInteger(dayNumber) || dayNumber < 1 || dayNumber > trip.dayCount) return trip;
   if (trip.items.some((item) => item.placeId === placeId)) return trip;
   return { ...trip, items: [...trip.items, { id: itemId, placeId, dayNumber }] };
 }
@@ -31,7 +31,7 @@ export function addTripDay(trip: DemoTrip): DemoTrip {
 }
 
 export function moveTripItem(trip: DemoTrip, itemId: string, dayNumber: number): DemoTrip {
-  if (dayNumber < 1 || dayNumber > trip.dayCount) return trip;
+  if (!Number.isInteger(dayNumber) || dayNumber < 1 || dayNumber > trip.dayCount) return trip;
   if (!trip.items.some((item) => item.id === itemId)) return trip;
   return { ...trip, items: trip.items.map((item) => item.id === itemId ? { ...item, dayNumber } : item) };
 }
