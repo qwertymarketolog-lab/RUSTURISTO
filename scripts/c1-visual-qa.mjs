@@ -79,9 +79,30 @@ try {
     await page.getByLabel("Объект каталога").selectOption(nextPlace.value);
     await page.getByRole("button", { name: "＋ Добавить в День 2" }).click();
     await page.getByRole("button", { name: "Переместить выше: " + nextPlace.label }).click();
-    const firstRouteItem = await page.locator(".rt-c1-day").nth(1).locator(".rt-c1-route-item").first().innerText();
+    const secondDayItems = page.locator(".rt-c1-day").nth(1).locator(".rt-c1-route-item");
+    const firstRouteItem = await secondDayItems.first().innerText();
     if (!firstRouteItem.includes(nextPlace.label)) throw new Error(viewport.name + ": reordering route items failed");
+    await page.getByRole("button", { name: "Удалить остановку: " + nextPlace.label }).click();
+    if (await secondDayItems.count() !== 1) throw new Error(viewport.name + ": deleting a route stop did not leave exactly one item in day 2");
+    if ((await secondDayItems.first().innerText()).includes(nextPlace.label)) throw new Error(viewport.name + ": deleted route stop is still visible");
+    report.checks.push({ viewport: viewport.name, check: "trip-route-stop-delete", passed: true });
     await capture(page, "C1-05-route-editor", viewport.name);
+    if (viewport.name === "mobile") {
+      const detailsLink = page.getByRole("link", { name: "← К деталям поездки" });
+      await detailsLink.scrollIntoViewIfNeeded();
+      const visibility = await page.evaluate(() => {
+        const link = [...document.querySelectorAll(".rt-c1-main a")].find((element) => element.textContent?.includes("К деталям поездки"));
+        const nav = document.querySelector(".rt-c1-bottom-nav");
+        if (!link || !nav) return null;
+        const linkRect = link.getBoundingClientRect();
+        const navRect = nav.getBoundingClientRect();
+        return { linkTop: linkRect.top, linkBottom: linkRect.bottom, navTop: navRect.top, navVisible: navRect.height > 0 && navRect.top < window.innerHeight };
+      });
+      if (!visibility || !visibility.navVisible || visibility.linkBottom > visibility.navTop) {
+        throw new Error("mobile: trip details link is obscured by the fixed bottom navigation: " + JSON.stringify(visibility));
+      }
+      report.checks.push({ viewport: viewport.name, check: "trip-details-link-visible-above-bottom-nav", passed: true, ...visibility });
+    }
     for (const item of routes.slice(3)) {
       await page.goto(baseURL + item[1], { waitUntil: "networkidle" });
       if (item[0] === "C1-06-favorites") {
